@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeNet Vision 3D — 3D 안전 시나리오 시뮬레이션 &amp; TBM 5분 안전교육 일지 | 장지석 EHS 포트폴리오</title>
+  <meta name="description" content="서경대학교 캠퍼스 4대 취약구역을 three.js 3D 공간으로 구성한 가상 시나리오 시뮬레이션과 TBM 5분 안전교육 일지 출력. 실시간 AI 영상 분석이 아닌 시연용 가상 시나리오입니다." />
+  <meta name="theme-color" content="#0b1424" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://jiseok8250.github.io/safety-portfolio/vision/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="장지석 · EHS Safety Portfolio" />
+  <meta property="og:title" content="SafeNet Vision 3D — 3D 안전 시나리오 시뮬레이션 &amp; TBM 일지" />
+  <meta property="og:description" content="4개 취약구역 three.js 3D 가상 시나리오, 안전 개선 상태 미리보기(보기 전용), 3D 스냅샷이 포함된 TBM 5분 안전교육 일지 출력." />
+  <meta property="og:url" content="https://jiseok8250.github.io/safety-portfolio/vision/" />
+  <meta property="og:image" content="https://jiseok8250.github.io/safety-portfolio/assets/og-image.png" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../assets/base.css" />
+  <style>
+    body { background: var(--slate-50); }
+    .hidden { display: none !important; }
+
+    /* ---------- App header ---------- */
+    .app-header { background: var(--navy-900); color: #fff; border-bottom: 1px solid rgba(148, 163, 184, .16); }
+    .app-header-inner { max-width: 1400px; margin: 0 auto; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .app-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .app-logo { width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(140deg, var(--blue-600), #1e3a8a); box-shadow: 0 10px 22px -12px rgba(37, 99, 235, .95); }
+    .app-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .app-title-row h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+    .app-sub { font-size: 11.5px; color: var(--slate-400); margin-top: 2px; line-height: 1.5; }
+    .app-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .header-clock { padding: 7px 11px; border-radius: 11px; background: var(--navy-800); border: 1px solid rgba(148, 163, 184, .22); font-size: 11.5px; font-weight: 800; color: var(--slate-200); }
+    .app-main { max-width: 1400px; margin: 0 auto; padding: 18px 20px 0; display: flex; flex-direction: column; gap: 16px; }
+
+    .demo-banner { display: flex; gap: 10px; align-items: flex-start; background: #fff8e8; border: 1px solid #f3dcae; color: #6b4a10; border-radius: 14px; padding: 12px 15px; font-size: 12px; line-height: 1.65; }
+    .demo-banner .ic { width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; background: var(--amber-500); color: #1f1300; font-weight: 900; font-size: 12px; }
+    .demo-banner b { color: #4a3208; }
+
+    /* ---------- KPI ---------- */
+    .kpi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .kpi-card { background: #fff; border: 1px solid var(--slate-200); border-radius: 18px; padding: 18px; box-shadow: var(--shadow-sm); }
+    .kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--slate-500); }
+    .kpi-icon { width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; }
+    .kpi-row { display: flex; align-items: baseline; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .kpi-val { font-size: 28px; font-weight: 800; letter-spacing: -0.035em; line-height: 1.1; color: var(--slate-900); }
+    .kpi-val.rose { color: var(--rose-600); }
+    .kpi-val.blue { color: var(--blue-600); }
+    .kpi-val.emerald { color: var(--emerald-600); }
+    .kpi-val.amber { color: var(--amber-600); }
+    .kpi-sub { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--slate-100); color: var(--slate-600); line-height: 1.5; }
+    .kpi-note { font-size: 11px; color: var(--slate-500); margin-top: 11px; padding-top: 9px; border-top: 1px solid var(--slate-100); line-height: 1.5; }
+    .kpi-bar { width: 100%; height: 8px; border-radius: 999px; background: var(--slate-100); overflow: hidden; margin-top: 10px; }
+    .kpi-bar > i { display: block; height: 100%; border-radius: 999px; background: var(--emerald-500); transition: width .45s ease; }
+
+    /* ---------- Layout ---------- */
+    .vision-grid { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+    /* ---------- Viewport card ---------- */
+    .viewport-card { padding: 18px; }
+    .vp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--slate-100); padding-bottom: 12px; margin-bottom: 12px; }
+    .vp-head h2 { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; }
+    .vp-head p { font-size: 11.5px; color: var(--slate-500); margin-top: 3px; line-height: 1.5; }
+    .vp-controls { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .seg { display: inline-flex; background: var(--slate-100); border-radius: 11px; padding: 3px; }
+    .seg-btn { border: 0; background: transparent; padding: 6px 10px; border-radius: 8px; font-size: 11px; font-weight: 800; color: var(--slate-600); white-space: nowrap; transition: background-color .15s, color .15s; }
+    .seg-btn:hover { color: var(--slate-900); }
+    .seg-btn.active { background: var(--slate-900); color: #fff; box-shadow: var(--shadow-sm); }
+
+    .cam-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+    .cam-card { text-align: left; padding: 11px 12px; border-radius: 13px; background: #fff; border: 1.5px solid var(--slate-200); transition: border-color .15s, background-color .15s; }
+    .cam-card:hover { border-color: var(--slate-400); }
+    .cam-card.active { background: #f0fdf4; border-color: var(--emerald-500); }
+    .cam-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 4px; }
+    .cam-num { font-size: 10.5px; font-weight: 800; }
+    .cam-badge { font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 999px; white-space: nowrap; line-height: 1.4; }
+    .cam-badge.danger { background: var(--rose-600); color: #fff; animation: pulseBadge 1.3s infinite; }
+    .cam-badge.done { background: var(--emerald-100); color: var(--emerald-700); }
+    @keyframes pulseBadge { 0%, 100% { opacity: 1; } 50% { opacity: .58; } }
+    .cam-name { font-size: 12px; font-weight: 800; color: var(--slate-900); line-height: 1.35; }
+    .cam-desc { display: block; font-size: 10.5px; color: var(--slate-500); margin-top: 2px; line-height: 1.4; }
+
+    .viewport { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #0f172a; border: 2px solid var(--slate-200); user-select: none; }
+    .viewport.alarm-active { animation: alarmPulse 1.15s infinite; }
+    @keyframes alarmPulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(244, 63, 94, .6), 0 10px 24px rgba(244, 63, 94, .18); }
+      50% { box-shadow: 0 0 0 5px rgba(244, 63, 94, .25), 0 6px 14px rgba(244, 63, 94, .08); }
+    }
+    #webgl-container { width: 100%; height: 100%; }
+    #webgl-container canvas { display: block; width: 100% !important; height: 100% !important; touch-action: none; }
+    .webgl-fallback { display: flex; align-items: center; justify-content: center; text-align: center; padding: 28px; height: 100%; color: #cbd5e1; font-size: 12.5px; line-height: 1.7; }
+
+    .hud-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .hud-quad { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; pointer-events: auto; }
+    .hud-quad-cell { pointer-events: auto; cursor: pointer; border: 1px solid rgba(255, 255, 255, .22); display: flex; flex-direction: column; justify-content: flex-start; padding: 9px; }
+    .hud-quad-cell:hover { background: rgba(16, 185, 129, .1); }
+    .hud-quad-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: rgba(2, 6, 23, .78); color: #fff; padding: 5px 9px; border-radius: 8px; font-size: 10.5px; font-weight: 800; }
+    .hud-quad-badge { padding: 2px 6px; border-radius: 5px; font-size: 10px; white-space: nowrap; }
+    .hud-quad-badge.danger { background: var(--rose-600); color: #fff; }
+    .hud-quad-badge.done { background: var(--emerald-600); color: #fff; }
+    .hud-box { position: absolute; border: 2px solid; border-radius: 12px; transition: all .075s linear; }
+    .hud-box.danger { border-color: #f43f5e; box-shadow: 0 0 15px rgba(244, 63, 94, .65); }
+    .hud-box.safe { border-color: #34d399; }
+    .hud-box-label { position: absolute; top: -24px; left: 0; white-space: nowrap; color: #fff; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 6px; box-shadow: var(--shadow-sm); line-height: 1.5; }
+    .hud-box-label.danger { background: var(--rose-600); }
+    .hud-box-label.safe { background: var(--emerald-600); }
+
+    .single-hud { position: absolute; top: 0; left: 0; right: 0; z-index: 3; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 14px; background: rgba(2, 6, 23, .74); color: #fff; pointer-events: none; backdrop-filter: blur(4px); }
+    .hud-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .rec-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .rec-dot.danger { background: #fb7185; animation: pulseBadge 1.1s infinite; }
+    .rec-dot.safe { background: #34d399; }
+    .hud-title { font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hud-right { display: flex; align-items: center; gap: 8px; font-size: 10.5px; font-weight: 700; color: #cbd5e1; flex-shrink: 0; }
+    .hud-hint { background: rgba(255, 255, 255, .12); padding: 2px 7px; border-radius: 5px; }
+
+    .live-alert { position: absolute; top: 44px; left: 12px; right: 12px; z-index: 3; background: rgba(225, 29, 72, .94); color: #fff; padding: 8px 12px; border-radius: 12px; box-shadow: var(--shadow-lg); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; pointer-events: none; }
+    .la-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    .la-badge { background: #fff; color: var(--rose-600); font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 6px; white-space: nowrap; }
+    #live-alert-text { font-size: 12px; font-weight: 800; }
+    .la-action { font-size: 10.5px; font-weight: 700; background: rgba(136, 19, 55, .9); padding: 3px 8px; border-radius: 7px; }
+
+    .vp-toggle { position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 4; display: flex; gap: 5px; padding: 5px; background: rgba(2, 6, 23, .86); border: 1px solid rgba(255, 255, 255, .16); border-radius: 14px; box-shadow: var(--shadow-lg); backdrop-filter: blur(6px); max-width: calc(100% - 20px); }
+    .vp-toggle-btn { border: 0; background: transparent; color: #cbd5e1; font-size: 11px; font-weight: 800; padding: 7px 11px; border-radius: 10px; white-space: nowrap; transition: background-color .15s, color .15s; }
+    .vp-toggle-btn:hover { color: #fff; }
+    .vp-toggle-btn.active-danger { background: var(--rose-600); color: #fff; }
+    .vp-toggle-btn.active-safe { background: var(--emerald-600); color: #fff; }
+    .vp-caption { font-size: 11px; color: var(--slate-500); line-height: 1.6; margin-top: 10px; }
+    .vp-caption b { color: var(--slate-700); }
+
+    /* ---------- Edu (TBM) card ---------- */
+    .edu-card { padding: 18px; }
+    .edu-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--slate-100); padding-bottom: 13px; margin-bottom: 14px; }
+    .edu-head h3 { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; margin-top: 6px; }
+    .edu-head p { font-size: 11.5px; color: var(--slate-500); margin-top: 3px; line-height: 1.5; }
+    .edu-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+    .edu-photo { grid-column: span 5; background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; }
+    .edu-photo-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; color: var(--slate-500); margin-bottom: 7px; }
+    .danger-txt { color: var(--rose-600); }
+    .edu-photo-frame { border-radius: 11px; overflow: hidden; border: 1px solid var(--slate-300); background: #0f172a; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; }
+    .edu-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .edu-photo-foot { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 11px; font-weight: 800; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--slate-200); }
+    .edu-text { grid-column: span 7; display: flex; flex-direction: column; gap: 11px; min-width: 0; }
+    .edu-what { background: var(--rose-50); border: 1px solid #fecdd3; border-radius: 14px; padding: 14px; }
+    .edu-what h4 { font-size: 13.5px; font-weight: 800; color: var(--slate-900); margin-top: 7px; line-height: 1.4; }
+    .edu-what p { font-size: 12px; color: var(--slate-700); margin-top: 6px; line-height: 1.65; }
+    .mini-badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 800; }
+    .mini-badge.rose { background: var(--rose-100); color: #9f1239; }
+    .mini-badge.emerald { background: var(--emerald-100); color: #065f46; }
+    .edu-rules { background: var(--emerald-50); border: 1px solid #a7f3d0; border-radius: 14px; padding: 14px; flex: 1; }
+    .edu-rules-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .link-btn { border: 0; background: transparent; color: var(--emerald-700); font-size: 11px; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+    #edu-rules-list { display: flex; flex-direction: column; gap: 6px; }
+    #edu-rules-list li { font-size: 12px; color: var(--slate-800); line-height: 1.6; font-weight: 600; }
+
+    /* ---------- Alert aside ---------- */
+    .alert-panel { display: flex; flex-direction: column; overflow: hidden; position: sticky; top: 62px; }
+    .alert-head { padding: 16px; border-bottom: 1px solid var(--slate-100); background: var(--slate-50); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .alert-head h2 { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; }
+    .alert-head p { font-size: 11px; color: var(--slate-500); margin-top: 3px; line-height: 1.5; }
+    .alert-head .select { font-size: 11px; font-weight: 700; padding: 6px 9px; border-radius: 9px; border: 1px solid var(--slate-200); background: #fff; color: var(--slate-700); }
+    .alert-list { padding: 12px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; max-height: 760px; }
+    .alert-card { cursor: pointer; padding: 13px; border-radius: 15px; border: 1px solid var(--slate-200); background: #fff; transition: border-color .15s, background-color .15s; }
+    .alert-card:hover { border-color: var(--slate-300); }
+    .alert-card.selected { background: #f0fdf4; border-color: var(--emerald-500); box-shadow: var(--shadow-sm); }
+    .ac-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .ac-status { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .ac-status.need { background: var(--rose-50); color: var(--rose-700); }
+    .ac-status.done { background: var(--emerald-50); color: var(--emerald-700); }
+    .ac-time { font-size: 10.5px; color: var(--slate-400); font-weight: 700; }
+    .ac-zone { font-size: 11px; font-weight: 800; color: var(--slate-600); }
+    .ac-title-row { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; margin-top: 2px; }
+    .ac-title { font-size: 13px; font-weight: 800; color: var(--slate-900); line-height: 1.4; }
+    .ac-pct { font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 6px; background: var(--slate-100); color: var(--slate-700); white-space: nowrap; flex-shrink: 0; }
+    .ac-resp { font-size: 11.5px; color: var(--slate-500); line-height: 1.55; margin-top: 5px; }
+    .ac-action { margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--slate-100); }
+    .ac-done-btn { width: 100%; padding: 8px 10px; border-radius: 10px; border: 0; background: var(--emerald-600); color: #fff; font-size: 11.5px; font-weight: 800; box-shadow: 0 8px 16px -10px rgba(5, 150, 105, .8); }
+    .ac-done-btn:hover { background: var(--emerald-700); }
+    .ac-hint { font-size: 10px; color: var(--slate-400); margin-top: 5px; text-align: center; line-height: 1.4; }
+    .ac-done-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 10.5px; font-weight: 800; color: var(--emerald-700); margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--slate-100); }
+    .ac-reopen { border: 0; background: transparent; color: var(--slate-400); font-size: 10.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .ac-reopen:hover { color: var(--slate-700); }
+    .empty-state { padding: 24px 12px; text-align: center; font-size: 12px; color: var(--slate-400); }
+
+    /* ---------- TBM print sheet ---------- */
+    .tbm-sheet { color: var(--slate-900); }
+    .tbm-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; border-bottom: 2px solid var(--slate-900); padding-bottom: 13px; }
+    .tbm-kicker { font-size: 10.5px; font-weight: 800; color: var(--slate-500); letter-spacing: .02em; }
+    .tbm-title { font-size: 21px; font-weight: 800; letter-spacing: -0.03em; margin-top: 4px; line-height: 1.3; }
+    .tbm-meta { font-size: 11.5px; color: var(--slate-700); margin-top: 5px; }
+    .tbm-approval { border: 1px solid var(--slate-900); border-collapse: collapse; font-size: 11px; text-align: center; flex-shrink: 0; }
+    .tbm-approval th, .tbm-approval td { border: 1px solid var(--slate-900); padding: 5px 12px; }
+    .tbm-approval th { background: var(--slate-100); font-weight: 800; }
+    .tbm-approval tr.h-sign td { height: 42px; color: var(--slate-500); }
+    .tbm-approval td.ok { color: var(--emerald-700); font-weight: 800; }
+    .tbm-snap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center; border: 1px solid var(--slate-300); border-radius: 13px; padding: 13px; background: var(--slate-50); margin-top: 14px; }
+    .tbm-snap img { width: 100%; border-radius: 9px; border: 1px solid var(--slate-400); display: block; }
+    .tbm-snap-cap { font-size: 11px; font-weight: 800; color: var(--rose-700); margin-bottom: 5px; }
+    .tbm-snap-meta { display: flex; flex-direction: column; gap: 8px; font-size: 11.5px; line-height: 1.55; }
+    .tbm-snap-meta .lbl { display: block; font-weight: 800; color: var(--slate-500); font-size: 10.5px; }
+    .tbm-rules-box { border: 1px solid var(--slate-900); border-radius: 12px; padding: 13px; margin-top: 14px; }
+    .tbm-rules-box h4 { font-size: 13px; font-weight: 800; margin-bottom: 7px; }
+    .tbm-rules-box ul { display: flex; flex-direction: column; gap: 5px; }
+    .tbm-rules-box li { font-size: 11.5px; color: var(--slate-800); line-height: 1.55; }
+    .tbm-attend { margin-top: 14px; }
+    .tbm-attend-cap { font-size: 11px; font-weight: 800; color: var(--slate-800); margin-bottom: 6px; }
+    .tbm-attend table { width: 100%; border: 1px solid var(--slate-900); font-size: 11px; text-align: center; border-collapse: collapse; }
+    .tbm-attend th, .tbm-attend td { border: 1px solid var(--slate-400); padding: 7px 6px; }
+    .tbm-attend th { background: var(--slate-100); border-color: var(--slate-900); font-weight: 800; }
+    .tbm-attend tr.row td { height: 30px; }
+    .tbm-foot { margin-top: 12px; font-size: 10.5px; color: var(--slate-600); line-height: 1.55; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .tbm-foot b { color: var(--slate-800); }
+
+    @media print {
+      body { background: #fff !important; }
+      body * { visibility: hidden !important; }
+      #edu-print-modal, #edu-print-modal * { visibility: visible !important; }
+      #edu-print-modal {
+        position: absolute !important; inset: 0 auto auto 0 !important;
+        display: flex !important; width: 100% !important; height: auto !important;
+        padding: 0 !important; background: #fff !important; overflow: visible !important;
+        align-items: flex-start !important; justify-content: flex-start !important;
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      }
+      #edu-print-modal .modal-card { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; animation: none !important; }
+      #edu-print-modal .modal-body { padding: 0 !important; }
+      #edu-print-modal .no-print { display: none !important; }
+      #edu-print-modal .tbm-attend tr, #edu-print-modal .tbm-snap, #edu-print-modal .tbm-rules-box { page-break-inside: avoid; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1180px) {
+      .vision-grid { grid-template-columns: 1fr; }
+      .alert-panel { position: static; }
+      .alert-list { max-height: none; }
+    }
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .cam-grid { grid-template-columns: 1fr 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .edu-photo, .edu-text { grid-column: auto; }
+      .tbm-snap { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .app-header-inner { padding: 13px 14px; }
+      .app-main { padding: 14px 12px 0; }
+      .viewports, .viewport-card, .edu-card { padding: 14px; }
+      .edu-card { padding: 14px; }
+      .hud-hint { display: none; }
+      .vp-toggle-btn { font-size: 10px; padding: 6px 8px; }
+      .live-alert { top: 40px; left: 8px; right: 8px; padding: 7px 9px; }
+      #live-auto-action { display: none; }
+      .single-hud { padding: 6px 10px; }
+      .hud-title { font-size: 10.5px; }
+      .cam-desc { display: none; }
+      .edu-head .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="subnav no-print" aria-label="포트폴리오 프로젝트">
+    <div class="subnav-inner">
+      <a class="subnav-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.5-7 10-4-1.5-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span>장지석 · EHS Portfolio<small>SAFETY MANAGEMENT · SHE</small></span>
+      </a>
+      <div class="subnav-links">
+        <a href="../index.html">홈</a>
+        <a href="../safenet/index.html">SafeNet</a>
+        <a href="../safepass/index.html">SafePass</a>
+        <a href="../vision/index.html" class="is-active" aria-current="page">Vision 3D</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="app-header no-print">
+    <div class="app-header-inner">
+      <div class="app-brand">
+        <div class="app-logo" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+        </div>
+        <div>
+          <div class="app-title-row">
+            <h1>SafeNet Vision 3D</h1>
+            <span class="badge badge-blue">3D 시나리오 시뮬레이션</span>
+            <span class="badge badge-dark">가상 시나리오 · 시연용</span>
+          </div>
+          <p class="app-sub">서경대학교 캠퍼스 4대 취약구역 · three.js 3D 공간 시각화 · 작업 전 5분 안전교육(TBM) 일지</p>
+        </div>
+      </div>
+      <div class="app-actions">
+        <div class="header-clock tabular" id="header-clock">----</div>
+        <button type="button" class="btn btn-blue btn-sm" onclick="openEduPrintModal()">🖨️ TBM 5분 안전교육 일지 (A4)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+
+    <div class="demo-banner">
+      <span class="ic" aria-hidden="true">i</span>
+      <div><b>시연용 가상 시나리오 안내 —</b> 이 화면은 취업 포트폴리오 시연을 위해 미리 정의한 4개 구역 가상 시나리오를 3D로 재생하는 시뮬레이션입니다. 실시간 CCTV 영상이나 AI 영상 분석·관제 시스템이 아니며, 실제 기관·학교의 공식 안전 기록이 아닙니다.</div>
+    </div>
+
+    <!-- KPI 3종 -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-label">오늘 시나리오 감지 (가상)</div>
+            <div class="kpi-row">
+              <span id="stat-total-count" class="kpi-val rose tabular">4건</span>
+              <span class="kpi-sub">미리 정의된 가상 시나리오</span>
+            </div>
+          </div>
+          <div class="kpi-icon" style="background: var(--rose-50); color: var(--rose-600);">🚨</div>
+        </div>
+        <div class="kpi-note">실시간 영상 분석 결과가 아니라 시연용 가상 시나리오 4건입니다.</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-label">현장 조치 완료율 (기록 기준)</div>
+            <div class="kpi-row">
+              <span id="stat-resolve-rate" class="kpi-val amber tabular">—</span>
+              <span id="stat-resolve-sub" class="kpi-sub">—</span>
+            </div>
+          </div>
+          <div class="kpi-icon" style="background: var(--emerald-50); color: var(--emerald-600);">✅</div>
+        </div>
+        <div class="kpi-bar"><i id="stat-resolve-bar" style="width: 0%"></i></div>
+        <div class="kpi-note">샘플 초기 상태(1/4 기록)에서 시작 · '조치 완료 기록' 버튼의 변경은 이 브라우저(localStorage)에 저장됩니다.</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <div>
+            <div class="kpi-label">시나리오상 대응 시간 (가상 설정값)</div>
+            <div class="kpi-row">
+              <span class="kpi-val tabular">18초</span>
+              <span class="kpi-sub">가상 설정값 · 실제 측정 아님</span>
+            </div>
+          </div>
+          <div class="kpi-icon" style="background: var(--blue-50); color: var(--blue-600);">📢</div>
+        </div>
+        <div class="kpi-note">시나리오 안내방송·조치까지 걸리는 시간을 가상으로 설정한 값입니다.</div>
+      </div>
+    </div>
+
+    <div class="vision-grid">
+      <!-- 좌측: 3D 뷰포트 + TBM -->
+      <div class="stack">
+
+        <section class="card viewport-card" aria-label="3D 시나리오 뷰포트">
+          <div class="vp-head no-print">
+            <div>
+              <h2>서경대학교 4대 취약구역 3D 시나리오 화면 (가상)</h2>
+              <p>화면을 마우스나 손가락으로 드래그하면 입체 각도를 회전해 살펴볼 수 있습니다.</p>
+            </div>
+            <div class="vp-controls">
+              <div class="seg" role="group" aria-label="카메라 시점">
+                <button type="button" id="btn-angle-cctv" class="seg-btn active" onclick="setCameraAnglePreset('cctv')">CCTV 시점</button>
+                <button type="button" id="btn-angle-quarter" class="seg-btn" onclick="setCameraAnglePreset('quarter')">입체 쿼터뷰</button>
+              </div>
+              <div class="seg" role="group" aria-label="화면 분할">
+                <button type="button" id="btn-mode-single" class="seg-btn active" onclick="setLayoutMode('single')">한 화면 크게보기</button>
+                <button type="button" id="btn-mode-quad" class="seg-btn" onclick="setLayoutMode('quad')">4개 구역 한눈에 보기</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4개 구역 선택 카드 -->
+          <div class="cam-grid no-print">
+            <button type="button" onclick="selectCamera(0)" id="cam-card-0" class="cam-card active">
+              <div class="cam-top"><span class="cam-num" style="color: var(--emerald-700);">1번 카메라</span><span id="cam-badge-0" class="cam-badge danger">시나리오 위험</span></div>
+              <div class="cam-name">은주관 실험실</div>
+              <span class="cam-desc">화학물질 비산·보호구 시나리오</span>
+            </button>
+            <button type="button" onclick="selectCamera(1)" id="cam-card-1" class="cam-card">
+              <div class="cam-top"><span class="cam-num" style="color: var(--amber-700);">2번 카메라</span><span id="cam-badge-1" class="cam-badge danger">시나리오 위험</span></div>
+              <div class="cam-name">스콘 스퀘어</div>
+              <span class="cam-desc">안전펜스 침범·낙하물 시나리오</span>
+            </button>
+            <button type="button" onclick="selectCamera(2)" id="cam-card-2" class="cam-card">
+              <div class="cam-top"><span class="cam-num" style="color: var(--rose-700);">3번 카메라</span><span id="cam-badge-2" class="cam-badge danger">시나리오 위험</span></div>
+              <div class="cam-name">폭풍의 언덕</div>
+              <span class="cam-desc">젖은 경사로 미끄럼·전도 시나리오</span>
+            </button>
+            <button type="button" onclick="selectCamera(3)" id="cam-card-3" class="cam-card">
+              <div class="cam-top"><span class="cam-num" style="color: var(--blue-700);">4번 카메라</span><span id="cam-badge-3" class="cam-badge danger">시나리오 위험</span></div>
+              <div class="cam-name">유담관 회차로</div>
+              <span class="cam-desc">1164·2115 버스 사각지대 시나리오</span>
+            </button>
+          </div>
+
+          <div id="viewport-wrapper" class="viewport alarm-active">
+            <div id="webgl-container"></div>
+            <div id="hud-boxes-layer" class="hud-layer"></div>
+
+            <div id="single-top-hud" class="single-hud">
+              <div class="hud-left">
+                <span id="hud-rec-dot" class="rec-dot danger"></span>
+                <span id="hud-cam-title" class="hud-title">1번 카메라 · 은주관 화학·분석 실험실</span>
+              </div>
+              <div class="hud-right">
+                <span class="hud-hint">드래그 시점 회전</span>
+                <span id="hud-cam-time" class="tabular">--:--:--</span>
+              </div>
+            </div>
+
+            <div id="live-alert-banner" class="live-alert">
+              <div class="la-left">
+                <span class="la-badge">시나리오 위험</span>
+                <span id="live-alert-text">화학물질 안구 비산 감지 · 시나리오 위험도 97%</span>
+              </div>
+              <span id="live-auto-action" class="la-action">시나리오상 대응: 실험실 음성 안내방송 및 비상세안기 유도</span>
+            </div>
+
+            <div id="vp-toggle" class="vp-toggle no-print" role="group" aria-label="화면 표시 전환 (보기 전용)">
+              <button type="button" id="btn-state-hazard" class="vp-toggle-btn active-danger" onclick="setPreviewMode(false)">🚨 기록 상태 보기</button>
+              <button type="button" id="btn-state-safe" class="vp-toggle-btn" onclick="setPreviewMode(true)">🛡️ 안전 개선 상태 미리보기</button>
+            </div>
+          </div>
+
+          <p class="vp-caption">※ 위 토글은 <b>보기 전용 미리보기</b>이며 조치 기록·KPI를 바꾸지 않습니다. 조치 완료는 우측 알림 카드의 <b>'조치 완료 기록'</b> 버튼으로 저장됩니다.</p>
+        </section>
+
+        <!-- TBM 5분 안전교육 연계 카드 -->
+        <section class="card edu-card no-print" aria-label="TBM 5분 안전교육 연계">
+          <div class="edu-head">
+            <div>
+              <span class="badge badge-emerald">3D 시나리오 장면 → 5분 안전교육 연결</span>
+              <h3>포착 장면으로 만드는 작업 전 5분 안전교육 (TBM)</h3>
+              <p>3D 시나리오 화면의 스냅샷과 핵심 안전수칙 3가지를 시연용 교육 일지로 출력합니다.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openEduPrintModal()">📄 5분 안전교육 일지 출력 (A4)</button>
+          </div>
+
+          <div class="edu-grid">
+            <div class="edu-photo">
+              <div>
+                <div class="edu-photo-top">
+                  <span class="danger-txt">● 3D 시나리오 스냅샷 (가상)</span>
+                  <span id="edu-photo-time">--:-- 포착</span>
+                </div>
+                <div class="edu-photo-frame">
+                  <img id="edu-photo-img" alt="3D 시나리오 포착 스냅샷" />
+                </div>
+              </div>
+              <div class="edu-photo-foot">
+                <span id="edu-photo-loc">1번 카메라 · 은주관 실험실</span>
+                <span id="edu-photo-conf" class="danger-txt">시나리오 위험도 97%</span>
+              </div>
+            </div>
+
+            <div class="edu-text">
+              <div class="edu-what">
+                <span class="mini-badge rose">무엇이 위험했나요? (가상 시나리오)</span>
+                <h4 id="edu-what-title">-</h4>
+                <p id="edu-what-desc">-</p>
+              </div>
+              <div class="edu-rules">
+                <div class="edu-rules-head">
+                  <span class="mini-badge emerald">오늘 꼭 지켜야 할 3가지 약속</span>
+                  <button type="button" class="link-btn" onclick="copyEduScript()">안내 문구 복사</button>
+                </div>
+                <ul id="edu-rules-list"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- 우측: 시나리오 위험 알림 + 조치 기록 -->
+      <aside class="card alert-panel no-print" aria-label="시나리오 위험 알림 및 조치 기록">
+        <div class="alert-head">
+          <div>
+            <h2>시나리오 위험 알림 및 조치 기록 현황</h2>
+            <p>각 구역의 '조치 완료 기록' 버튼을 누르면 KPI에 반영되고 브라우저에 저장됩니다.</p>
+          </div>
+          <select id="alert-status-filter" onchange="renderAlertCards()" aria-label="알림 상태 필터">
+            <option value="all">전체 보기</option>
+            <option value="즉시 확인 필요">미조치 (즉시 확인 필요)</option>
+            <option value="조치 완료">조치 완료</option>
+          </select>
+        </div>
+        <div id="alert-cards-list" class="alert-list"></div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- TBM 일지 인쇄 모달 (scroll-safe) -->
+  <div id="edu-print-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="eduPrintTitle">
+    <div class="modal-card" style="max-width: 1000px;">
+      <div class="modal-head no-print">
+        <span class="badge badge-emerald">TBM 5분 안전교육 일지 (시연용) · 인쇄 미리보기</span>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button type="button" class="btn btn-blue btn-sm" onclick="window.print()">인쇄 / PDF 저장</button>
+          <button type="button" class="btn btn-soft btn-sm" onclick="closeEduPrintModal()">닫기</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="edu-print-area" class="tbm-sheet"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite">
+    <span class="dot"></span>
+    <span id="toast-msg">알림</span>
+  </div>
+
+  <footer class="site-footer no-print">
+    <div class="site-footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">장지석 <span>·</span> SafeNet Vision 3D — 3D 안전 시나리오 시뮬레이션 &amp; TBM 일지</div>
+          <div class="footer-links">
+            <a href="https://github.com/jiseok8250" target="_blank" rel="noopener">github.com/jiseok8250</a>
+            <a href="mailto:wkdwltjr4@gmail.com">wkdwltjr4@gmail.com</a>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="포트폴리오 바로가기">
+          <a href="../index.html">포트폴리오 홈</a>
+          <a href="../safenet/index.html">SafeNet</a>
+          <a href="../safepass/index.html">SafePass</a>
+        </nav>
+      </div>
+      <p class="footer-disclaimer">본 포트폴리오의 데이터·시나리오·영상은 취업 포트폴리오 시연용 가상 자료이며, 실제 기관·학교의 공식 안전 기록이 아닙니다.</p>
+      <div class="footer-copy">ⓒ 2027 장지석. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="../assets/vendor/three.min.js"></script>
+  <script>
+    // =========================================================================
+    // 1. 4대 캠퍼스 시나리오 데이터 (가상 시나리오)
+    // =========================================================================
+    const cameraScenarios = [
+      {
+        camNumber: '1번 카메라',
+        shortName: '은주관 실험실',
+        zoneName: '은주관 화학·분석 실험실',
+        alertHeadline: '화학물질 안구 비산 감지',
+        judgePct: '97%',
+        autoAction: '실험실 음성 안내방송 및 비상세안기 유도 중',
+        whatDesc: '은주관 화학·분석 실험실 중앙 아일랜드 작업대에서 보안경과 내화학 니트릴 장갑을 착용하지 않은 상태로 시약 비커에 접근하던 중 산성 용액 방울이 안면부로 비산되는 위험 상황이 포착되었습니다.',
+        rules: [
+          '1. 실험실 출입 시 실험복(가운), 보안경, 내화학 니트릴 장갑 3대 개인보호구 반드시 착용하기',
+          '2. 유해·휘발성 시약 취급 시 국소배기장치(흄후드) 내부에서 작업하고 새시 높이 30cm 이하 유지하기',
+          '3. 화학물질 비산 사고 발생 시 즉시 15초 내 비상세안기·비상샤워기로 15분 이상 세척하기'
+        ],
+        cctvCam: { pos: [0.6, 4.9, 10.6], target: [0.0, 1.5, 0.2], fov: 50 },
+        quarterCam: { pos: [7.8, 6.4, 9.5], target: [0.0, 1.4, 0.0], fov: 50 }
+      },
+      {
+        camNumber: '2번 카메라',
+        shortName: '스콘 스퀘어',
+        zoneName: '혜인관 앞 스콘 스퀘어 작업구역',
+        alertHeadline: '안전펜스 내 낙하물 충돌 감지',
+        judgePct: '98%',
+        autoAction: '상부 트러스 작업 즉시 중단 및 현장 경보방송 송출',
+        whatDesc: '혜인관 앞 스콘 스퀘어 행사·시설 트러스 설치 구역에서 노랑·검정 안전펜스를 넘어 통제 반경 내부로 진입한 보행자 머리 위로 상부 장비 상자가 낙하하는 중대 위험이 포착되었습니다.',
+        rules: [
+          '1. 안전펜스와 라바콘으로 구획된 작업 반경 내부로는 비인가 학생 및 보행자 절대 출입 금지',
+          '2. 고소·트러스 작업 구간 하부에는 낙하물 방지망 설치 및 하부 통제 유도요원 배치하기',
+          '3. 작업구역 내 모든 인원은 턱끈을 체결한 안전모와 고시인성 반사 안전조끼 필수 착용하기'
+        ],
+        cctvCam: { pos: [0.4, 5.2, 11.4], target: [0.0, 2.0, -1.0], fov: 52 },
+        quarterCam: { pos: [8.4, 6.8, 10.6], target: [0.0, 1.8, -0.8], fov: 52 }
+      },
+      {
+        camNumber: '3번 카메라',
+        shortName: '폭풍의 언덕',
+        zoneName: '폭풍의 언덕 젖은 경사로',
+        alertHeadline: '경사로 미끄럼·전도 굴러떨어짐 감지',
+        judgePct: '95%',
+        autoAction: '경사로 미끄럼 주의 음성경보 및 논슬립 보행로 안내',
+        whatDesc: '난간이 없는 가파른 폭풍의 언덕 오르막 경사로에서 빗물 웅덩이를 밟은 보행자가 미끄러져 중심을 잃고 경사로 아래 방향으로 굴러떨어지는 전도 사고가 포착되었습니다.',
+        rules: [
+          '1. 우천·결로로 노면이 젖어 있을 때는 반드시 노랑·검정 미끄럼방지(논슬립) 패드 보행로 이용하기',
+          '2. 가파른 경사로 이동 시 주머니에 손을 넣거나 스마트폰을 보지 않고 보폭을 줄여 천천히 걷기',
+          '3. 물웅덩이 발견 시 우회 통행하고 건물 진입 전 입구 매트에서 신발 바닥 물기 완전히 제거하기'
+        ],
+        cctvCam: { pos: [6.8, 5.6, 12.2], target: [-0.2, 2.0, -0.5], fov: 50 },
+        quarterCam: { pos: [-7.5, 6.5, 11.8], target: [0.2, 2.0, -0.5], fov: 50 }
+      },
+      {
+        camNumber: '4번 카메라',
+        shortName: '유담관 회차로',
+        zoneName: '유담관 앞 1164·2115 마을버스 회차로',
+        alertHeadline: '마을버스 사각지대 보행자 충돌 감지',
+        judgePct: '99%',
+        autoAction: '회차로 접근 긴급 경고음 및 버스 정차 유도 신호 송출',
+        whatDesc: '유담관 앞 회차 교차로에서 1164·2115번 마을버스가 선회하는 동안 운전석 사각지대 횡단보도 구역으로 보행자가 진입해 차량 전면부와 충돌하는 위험 상황이 포착되었습니다.',
+        rules: [
+          '1. 1164·2115 마을버스 회차 선회 중에는 차량 전·후방 및 우측 사각지대 횡단보도 진입 절대 금지',
+          '2. 인도 연석 뒤 안전 대기선에서 볼록 반사경과 버스 방향지시등을 확인한 후 보행하기',
+          '3. 등하교 혼잡 시간대에는 유담관 앞 보행 광장 외곽 동선 및 안전요원 수신호 준수하기'
+        ],
+        cctvCam: { pos: [0.5, 5.8, 12.8], target: [0.0, 1.8, -1.5], fov: 50 },
+        quarterCam: { pos: [8.8, 7.2, 11.8], target: [0.0, 1.8, -1.2], fov: 50 }
+      }
+    ];
+
+    // =========================================================================
+    // 1-B. 상태 · 저장소 (조치 완료 기록만 저장, 미리보기는 저장하지 않음)
+    // =========================================================================
+    const VISION_STORE_KEY = 'safenet_vision_v2';
+    const DEFAULT_SAMPLE_RESOLVED = { 1: false, 2: true, 3: false, 4: false }; // 샘플 초기 상태: 1/4 조치 완료 기록
+
+    let activeCam = 0;
+    let layoutMode = 'single'; // 'single' | 'quad'
+    let anglePreset = 'cctv';  // 'cctv' | 'quarter'
+    let previewMode = false;   // 보기 전용 안전 개선 상태 미리보기 (기록 변경 없음)
+    let selectedAlertId = 1;
+
+    function vPad2(n) { return String(n).padStart(2, '0'); }
+    function vTodayISO(d) { d = d || new Date(); return `${d.getFullYear()}-${vPad2(d.getMonth() + 1)}-${vPad2(d.getDate())}`; }
+    function vTodayKo(d) { d = d || new Date(); return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일`; }
+    function vEsc(v) {
+      return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function loadResolvedMap() {
+      try {
+        const raw = localStorage.getItem(VISION_STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && parsed.resolved && typeof parsed.resolved === 'object') {
+            return Object.assign({}, DEFAULT_SAMPLE_RESOLVED, parsed.resolved);
+          }
+        }
+      } catch (e) { console.warn('vision storage load fallback', e); }
+      return Object.assign({}, DEFAULT_SAMPLE_RESOLVED);
+    }
+
+    function saveResolvedMap() {
+      const map = {};
+      alertList.forEach(a => { map[a.id] = !!a.resolved; });
+      try {
+        localStorage.setItem(VISION_STORE_KEY, JSON.stringify({ resolved: map, savedAt: new Date().toISOString() }));
+      } catch (e) { console.warn('vision storage save warning', e); }
+    }
+
+    function buildInitialAlertList() {
+      const resolvedMap = loadResolvedMap();
+      const now = new Date();
+      const offsetsMin = [3, 6, 9, 12]; // 현재 시각 기준 -3/−6/−9/−12분
+      return cameraScenarios.map((sc, i) => {
+        const d = new Date(now.getTime() - offsetsMin[i] * 60000);
+        const id = i + 1;
+        const isRes = !!resolvedMap[id];
+        return {
+          id,
+          camIdx: i,
+          time: `${vPad2(d.getHours())}:${vPad2(d.getMinutes())}`,
+          title: sc.alertHeadline,
+          judgePct: sc.judgePct,
+          status: isRes ? '조치 완료' : '즉시 확인 필요',
+          resolved: isRes,
+          autoResponse: isRes ? '현장 안내방송 송출 및 안전조치 이행 확인 완료' : sc.autoAction,
+          snapshot: ''
+        };
+      });
+    }
+
+    let alertList = buildInitialAlertList();
+
+        // =========================================================================
+    // 2. 프로시저럴 캔버스 텍스처 생성기 (외부 이미지 의존성 0%)
+    // =========================================================================
+    function makeCanvasTex(w, h, drawFn, repeatX = 1, repeatY = 1) {
+      const c = document.createElement('canvas');
+      c.width = w;
+      c.height = h;
+      const ctx = c.getContext('2d');
+      drawFn(ctx, w, h);
+      const tex = new THREE.CanvasTexture(c);
+      if (repeatX > 1 || repeatY > 1) {
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(repeatX, repeatY);
+      }
+      return tex;
+    }
+
+    // 세라믹 실험실 타일 텍스처
+    const labTileTex = makeCanvasTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(0, 0, w, h);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(0, 0, w / 2, h / 2);
+      ctx.strokeRect(w / 2, 0, w / 2, h / 2);
+      ctx.strokeRect(0, h / 2, w / 2, h / 2);
+      ctx.strokeRect(w / 2, h / 2, w / 2, h / 2);
+    }, 8, 8);
+
+    // 스콘 스퀘어 초록 인조잔디 코트 텍스처
+    const turfTex = makeCanvasTex(512, 512, (ctx, w, h) => {
+      ctx.fillStyle = '#22a06b';
+      ctx.fillRect(0, 0, w, h);
+      for (let i = 0; i < 16; i += 2) {
+        ctx.fillStyle = 'rgba(255,255,255,0.04)';
+        ctx.fillRect(0, (h / 16) * i, w, h / 16);
+      }
+      ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(24, 24, w - 48, h - 48);
+      ctx.beginPath();
+      ctx.moveTo(w / 2, 24);
+      ctx.lineTo(w / 2, h - 24);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, 58, 0, Math.PI * 2);
+      ctx.stroke();
+    }, 1, 1);
+
+    // 폭풍의 언덕 원형 오링(O-ring) 미끄럼방지 콘크리트 패턴 텍스처
+    const oringSlopeTex = makeCanvasTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#334155';
+      ctx.fillRect(0, 0, w, h);
+      const step = 32;
+      for (let y = step / 2; y < h; y += step) {
+        for (let x = step / 2; x < w; x += step) {
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(x, y, 10, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#64748b';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.arc(x - 1, y - 1, 9, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+    }, 6, 10);
+
+    // 노란·검정 미끄럼방지(논슬립) 패드 텍스처
+    const gripPadTex = makeCanvasTex(128, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#facc15';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = '#0f172a';
+      for (let y = 0; y < h; y += 32) {
+        ctx.fillRect(0, y, w, 16);
+      }
+    }, 1, 6);
+
+    // 붉은 벽돌 텍스처
+    const redBrickTex = makeCanvasTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#7c2d12';
+      ctx.fillRect(0, 0, w, h);
+      const rows = 8, cols = 4;
+      const rh = h / rows, cw = w / cols;
+      for (let r = 0; r < rows; r++) {
+        const offset = (r % 2) * (cw / 2);
+        for (let c = -1; c <= cols; c++) {
+          ctx.fillStyle = (r + c) % 3 === 0 ? '#9a3412' : '#7f1d1d';
+          ctx.fillRect(c * cw + offset + 2, r * rh + 2, cw - 4, rh - 4);
+        }
+      }
+    }, 4, 3);
+
+    // 혜인관 원형 전원 버튼 엠블럼 텍스처
+    const powerEmblemTex = makeCanvasTex(256, 256, (ctx, w, h) => {
+      ctx.fillStyle = '#cbd5e1';
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2, 120, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#475569';
+      ctx.lineWidth = 10;
+      ctx.stroke();
+
+      ctx.strokeStyle = '#10b981';
+      ctx.lineWidth = 18;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(w / 2, h / 2 + 6, 58, -Math.PI * 0.32, Math.PI * 1.32);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(w / 2, h / 2 - 70);
+      ctx.lineTo(w / 2, h / 2 - 12);
+      ctx.stroke();
+    });
+
+    // 간판/표지판 텍스트 텍스처 생성기
+    function makeSignTex(bg, fg, text1, text2 = '', border = null) {
+      return makeCanvasTex(512, 192, (ctx, w, h) => {
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+        if (border) {
+          ctx.strokeStyle = border;
+          ctx.lineWidth = 14;
+          ctx.strokeRect(7, 7, w - 14, h - 14);
+        }
+        ctx.fillStyle = fg;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        if (text2) {
+          ctx.font = '900 54px Pretendard, sans-serif';
+          ctx.fillText(text1, w / 2, h * 0.36);
+          ctx.font = '800 42px Pretendard, sans-serif';
+          ctx.fillText(text2, w / 2, h * 0.72);
+        } else {
+          ctx.font = '900 62px Pretendard, sans-serif';
+          ctx.fillText(text1, w / 2, h / 2);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 3. 픽사·닌텐도 토이 스타일 귀여운 3D 치비 캐릭터 & 안전냥이 빌더
+    // =========================================================================
+    function createChibiCharacter(opts = {}) {
+      const {
+        outfit = 'student', // 'lab' | 'worker' | 'student'
+        shirtColor = 0x3b82f6,
+        pantsColor = 0x1e293b,
+        hairColor = 0x1e293b,
+        hasGoggles = false,
+        hasGloves = false,
+        hasHelmet = false,
+        hasBackpack = false
+      } = opts;
+
+      const root = new THREE.Group();
+
+      const skinMat = new THREE.MeshStandardMaterial({ color: 0xffe4c4, roughness: 0.45 });
+      const hairMat = new THREE.MeshStandardMaterial({ color: hairColor, roughness: 0.55 });
+      const pantsMat = new THREE.MeshStandardMaterial({ color: pantsColor, roughness: 0.65 });
+      const shoeMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 });
+      const soleMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.7 });
+
+      // 다리 & 둥근 운동화
+      function makeLeg(sideX) {
+        const legGroup = new THREE.Group();
+        legGroup.position.set(sideX, 0.56, 0);
+        const legMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.10, 0.44, 14), pantsMat);
+        legMesh.position.y = -0.22;
+        legMesh.castShadow = true;
+        legGroup.add(legMesh);
+
+        const shoe = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.14, 0.34), shoeMat);
+        shoe.position.set(0, -0.46, 0.05);
+        shoe.castShadow = true;
+        legGroup.add(shoe);
+
+        const sole = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.04, 0.35), soleMat);
+        sole.position.set(0, -0.53, 0.05);
+        legGroup.add(sole);
+        return legGroup;
+      }
+
+      const leftLeg = makeLeg(-0.15);
+      const rightLeg = makeLeg(0.15);
+      root.add(leftLeg, rightLeg);
+
+      // 몸통
+      const torsoGroup = new THREE.Group();
+      torsoGroup.position.set(0, 0.56, 0);
+      root.add(torsoGroup);
+
+      if (outfit === 'lab') {
+        const labMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.35 });
+        const innerMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.5 });
+        const coat = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.32, 0.68, 16), labMat);
+        coat.position.y = 0.34;
+        coat.castShadow = true;
+        torsoGroup.add(coat);
+
+        const vNeck = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.24, 0.06), innerMat);
+        vNeck.position.set(0, 0.52, 0.23);
+        torsoGroup.add(vNeck);
+
+        const pen = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.12, 8), new THREE.MeshStandardMaterial({ color: 0x2563eb }));
+        pen.position.set(0.13, 0.48, 0.26);
+        torsoGroup.add(pen);
+      } else if (outfit === 'worker') {
+        const shirtMat = new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.5 });
+        const vestMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.45 });
+        const stripMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, emissive: 0x334155, roughness: 0.3 });
+
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.27, 0.62, 16), shirtMat);
+        body.position.y = 0.31;
+        body.castShadow = true;
+        torsoGroup.add(body);
+
+        const vest = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.285, 0.50, 16), vestMat);
+        vest.position.y = 0.32;
+        torsoGroup.add(vest);
+
+        const strip = new THREE.Mesh(new THREE.CylinderGeometry(0.265, 0.285, 0.08, 16), stripMat);
+        strip.position.y = 0.24;
+        torsoGroup.add(strip);
+      } else {
+        const hoodieMat = new THREE.MeshStandardMaterial({ color: shirtColor, roughness: 0.55 });
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.62, 16), hoodieMat);
+        body.position.y = 0.31;
+        body.castShadow = true;
+        torsoGroup.add(body);
+
+        const pocket = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.16, 0.06), hoodieMat);
+        pocket.position.set(0, 0.18, 0.25);
+        torsoGroup.add(pocket);
+
+        if (hasBackpack) {
+          const packMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.6 });
+          const pack = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.44, 0.22), packMat);
+          pack.position.set(0, 0.34, -0.28);
+          pack.castShadow = true;
+          torsoGroup.add(pack);
+        }
+      }
+
+      // 팔 & 손 (니트릴 장갑 옵션)
+      const sleeveColor = outfit === 'lab' ? 0xffffff : shirtColor;
+      const sleeveMat = new THREE.MeshStandardMaterial({ color: sleeveColor, roughness: 0.5 });
+      const handMat = new THREE.MeshStandardMaterial({
+        color: hasGloves ? 0x0ea5e9 : 0xffe4c4,
+        roughness: hasGloves ? 0.3 : 0.45
+      });
+
+      function makeArm(sideX) {
+        const armGroup = new THREE.Group();
+        armGroup.position.set(sideX, 0.54, 0);
+        const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.075, 0.36, 12), sleeveMat);
+        sleeve.position.y = -0.18;
+        sleeve.castShadow = true;
+        armGroup.add(sleeve);
+
+        const hand = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 12), handMat);
+        hand.position.y = -0.38;
+        armGroup.add(hand);
+        return armGroup;
+      }
+
+      const leftArm = makeArm(-0.32);
+      const rightArm = makeArm(0.32);
+      torsoGroup.add(leftArm, rightArm);
+
+      // 귀여운 큰 머리 (치비 비율)
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 0.98, 0);
+      torsoGroup.add(headGroup);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.36, 24, 24), skinMat);
+      head.castShadow = true;
+      headGroup.add(head);
+
+      // 반짝이는 듀얼 캐치라이트 눈 & 핑크 볼터치
+      const eyeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.15 });
+      const catchMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+      const blushMat = new THREE.MeshBasicMaterial({ color: 0xfb7185, transparent: true, opacity: 0.55 });
+
+      [-0.13, 0.13].forEach(ex => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.052, 12, 12), eyeMat);
+        eye.position.set(ex, -0.02, 0.325);
+        headGroup.add(eye);
+
+        const c1 = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), catchMat);
+        c1.position.set(ex - 0.016, 0.0, 0.37);
+        headGroup.add(c1);
+
+        const c2 = new THREE.Mesh(new THREE.SphereGeometry(0.01, 8, 8), catchMat);
+        c2.position.set(ex + 0.018, -0.025, 0.37);
+        headGroup.add(c2);
+
+        const blush = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), blushMat);
+        blush.scale.set(1.2, 0.65, 0.3);
+        blush.position.set(ex * 1.55, -0.09, 0.32);
+        headGroup.add(blush);
+      });
+
+      // 입 (기본 미소 vs 놀란 입)
+      const smileMouth = new THREE.Mesh(
+        new THREE.TorusGeometry(0.045, 0.012, 8, 16, Math.PI),
+        new THREE.MeshBasicMaterial({ color: 0x9f1239 })
+      );
+      smileMouth.rotation.z = Math.PI;
+      smileMouth.position.set(0, -0.11, 0.34);
+      headGroup.add(smileMouth);
+
+      const surprisedMouth = new THREE.Mesh(
+        new THREE.SphereGeometry(0.052, 12, 12),
+        new THREE.MeshBasicMaterial({ color: 0xe11d48 })
+      );
+      surprisedMouth.scale.set(0.9, 1.25, 0.4);
+      surprisedMouth.position.set(0, -0.13, 0.34);
+      surprisedMouth.visible = false;
+      headGroup.add(surprisedMouth);
+
+      // 입체 헤어스타일
+      const hairCap = new THREE.Mesh(
+        new THREE.SphereGeometry(0.375, 22, 18, 0, Math.PI * 2, 0, Math.PI * 0.56),
+        hairMat
+      );
+      hairCap.rotation.x = -0.18;
+      headGroup.add(hairCap);
+
+      [-0.14, 0, 0.14].forEach((bx, idx) => {
+        const bang = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.16, 8), hairMat);
+        bang.position.set(bx, 0.16, 0.34 - Math.abs(idx - 1) * 0.03);
+        bang.rotation.x = Math.PI * 0.88;
+        headGroup.add(bang);
+      });
+
+      // 푸른 보안경 (실험실 안전모드)
+      const gogglesGroup = new THREE.Group();
+      const frameMat = new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.3 });
+      const lensMat = new THREE.MeshStandardMaterial({
+        color: 0xbae6fd,
+        transparent: true,
+        opacity: 0.55,
+        roughness: 0.1
+      });
+      const gFrame = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.14, 0.12), frameMat);
+      gFrame.position.set(0, -0.01, 0.34);
+      const gLens = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.11, 0.13), lensMat);
+      gLens.position.set(0, -0.01, 0.345);
+      gogglesGroup.add(gFrame, gLens);
+      gogglesGroup.visible = hasGoggles;
+      headGroup.add(gogglesGroup);
+
+      // 나뭇잎 엠블럼 안전모 (작업구역)
+      const helmetGroup = new THREE.Group();
+      const helmetMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.3 });
+      const dome = new THREE.Mesh(
+        new THREE.SphereGeometry(0.395, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.52),
+        helmetMat
+      );
+      dome.position.y = 0.04;
+      const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.03, 20), helmetMat);
+      brim.position.set(0, 0.04, 0.05);
+      const leafBadge = new THREE.Mesh(
+        new THREE.SphereGeometry(0.06, 10, 10),
+        new THREE.MeshStandardMaterial({ color: 0x10b981 })
+      );
+      leafBadge.scale.set(1.2, 0.8, 0.4);
+      leafBadge.position.set(0, 0.22, 0.36);
+      helmetGroup.add(dome, brim, leafBadge);
+      helmetGroup.visible = hasHelmet;
+      headGroup.add(helmetGroup);
+
+      root.userData = {
+        leftLeg,
+        rightLeg,
+        leftArm,
+        rightArm,
+        torsoGroup,
+        headGroup,
+        smileMouth,
+        surprisedMouth,
+        gogglesGroup,
+        helmetGroup
+      };
+
+      return root;
+    }
+
+    // 초록 나뭇잎 안전모를 쓴 귀여운 '안전냥이' 마스코트
+    function createSafetyCatMascot() {
+      const cat = new THREE.Group();
+      const furMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.45 });
+      const stripeMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.5 });
+      const leafMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.35 });
+      const sproutMat = new THREE.MeshStandardMaterial({ color: 0x4ade80, roughness: 0.3 });
+
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.30, 18, 18), furMat);
+      body.scale.set(1.05, 1.15, 0.95);
+      body.position.y = 0.32;
+      body.castShadow = true;
+      cat.add(body);
+
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.32, 20, 20), furMat);
+      head.position.y = 0.74;
+      head.castShadow = true;
+      cat.add(head);
+
+      // 고양이 귀
+      [-0.19, 0.19].forEach(ex => {
+        const ear = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.20, 8), stripeMat);
+        ear.position.set(ex, 1.00, 0);
+        ear.rotation.z = ex < 0 ? 0.25 : -0.25;
+        cat.add(ear);
+      });
+
+      // 초록 나뭇잎 안전모 + 새싹
+      const leafCap = new THREE.Mesh(
+        new THREE.SphereGeometry(0.34, 18, 14, 0, Math.PI * 2, 0, Math.PI * 0.48),
+        leafMat
+      );
+      leafCap.position.y = 0.78;
+      cat.add(leafCap);
+
+      const sprout = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 10), sproutMat);
+      sprout.scale.set(1.5, 0.5, 0.8);
+      sprout.position.set(0.04, 1.14, 0);
+      sprout.rotation.z = 0.3;
+      cat.add(sprout);
+
+      // 눈 & 코
+      const eyeMat = new THREE.MeshBasicMaterial({ color: 0x0f172a });
+      [-0.11, 0.11].forEach(ex => {
+        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 10), eyeMat);
+        eye.position.set(ex, 0.74, 0.29);
+        cat.add(eye);
+      });
+      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.03, 8, 8), new THREE.MeshBasicMaterial({ color: 0xfb7185 }));
+      nose.position.set(0, 0.69, 0.31);
+      cat.add(nose);
+
+      // 꼬리
+      const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.38, 10), stripeMat);
+      tail.position.set(0, 0.36, -0.32);
+      tail.rotation.x = -0.6;
+      cat.add(tail);
+
+      cat.userData = { head, tail };
+      return cat;
+    }
+
+    // 한국형 소나무 빌더
+    function createPineTree(scale = 1) {
+      const tree = new THREE.Group();
+      const trunkMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.85 });
+      const needleMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.7 });
+
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 2.2, 10), trunkMat);
+      trunk.position.y = 1.1;
+      trunk.rotation.z = 0.08;
+      trunk.castShadow = true;
+      tree.add(trunk);
+
+      [
+        [0, 2.3, 0, 1.15, 0.45],
+        [-0.45, 2.0, 0.2, 0.85, 0.38],
+        [0.45, 2.5, -0.15, 0.80, 0.36]
+      ].forEach(([px, py, pz, rx, ry]) => {
+        const crown = new THREE.Mesh(new THREE.SphereGeometry(1, 14, 12), needleMat);
+        crown.scale.set(rx, ry, rx);
+        crown.position.set(px, py, pz);
+        crown.castShadow = true;
+        tree.add(crown);
+      });
+
+      tree.scale.setScalar(scale);
+      return tree;
+    }
+
+    // =========================================================================
+    // 4. Three.js WebGL 엔진 및 4대 캠퍼스 현장 구축
+    // =========================================================================
+    let renderer, scene3D, camera3D;
+    let sceneGroups = [];
+    let sceneActors = [];
+    let isDragging = false;
+    let prevPointer = { x: 0, y: 0 };
+    let orbitOffset = { theta: 0, phi: 0 };
+
+    function initThreeEngine() {
+      const container = document.getElementById('webgl-container');
+      scene3D = new THREE.Scene();
+      scene3D.background = new THREE.Color(0x0f172a);
+
+      camera3D = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 160);
+
+      renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      container.innerHTML = '';
+      container.appendChild(renderer.domElement);
+
+      // 조명
+      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x475569, 0.88);
+      scene3D.add(hemiLight);
+
+      const dirLight = new THREE.DirectionalLight(0xffffff, 0.85);
+      dirLight.position.set(12, 22, 16);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.width = 1024;
+      dirLight.shadow.mapSize.height = 1024;
+      dirLight.shadow.camera.near = 1;
+      dirLight.shadow.camera.far = 65;
+      const d = 18;
+      dirLight.shadow.camera.left = -d;
+      dirLight.shadow.camera.right = d;
+      dirLight.shadow.camera.top = d;
+      dirLight.shadow.camera.bottom = -d;
+      scene3D.add(dirLight);
+
+      // 4개 구역 3D 씬 생성
+      sceneGroups[0] = buildLabScene();
+      sceneGroups[1] = buildSconSquareScene();
+      sceneGroups[2] = buildStormHillScene();
+      sceneGroups[3] = buildYudamBusScene();
+
+      sceneGroups.forEach((g, idx) => {
+        g.visible = (idx === 0);
+        scene3D.add(g);
+      });
+
+      // 마우스 & 터치 드래그 시점 회전
+      const dom = renderer.domElement;
+      dom.addEventListener('pointerdown', e => {
+        isDragging = true;
+        prevPointer = { x: e.clientX, y: e.clientY };
+      });
+      window.addEventListener('pointermove', e => {
+        if (!isDragging) return;
+        const dx = e.clientX - prevPointer.x;
+        const dy = e.clientY - prevPointer.y;
+        prevPointer = { x: e.clientX, y: e.clientY };
+        orbitOffset.theta = Math.max(-0.85, Math.min(0.85, orbitOffset.theta - dx * 0.006));
+        orbitOffset.phi = Math.max(-0.22, Math.min(0.45, orbitOffset.phi + dy * 0.005));
+      });
+      window.addEventListener('pointerup', () => { isDragging = false; });
+
+      window.addEventListener('resize', onViewportResize);
+      applyCameraPose(0);
+    }
+
+    function onViewportResize() {
+      const container = document.getElementById('webgl-container');
+      if (!container || !renderer) return;
+      const w = container.clientWidth;
+      const h = container.clientHeight;
+      if (w > 0 && h > 0) {
+        renderer.setSize(w, h);
+        camera3D.aspect = w / h;
+        camera3D.updateProjectionMatrix();
+      }
+    }
+
+    function applyCameraPose(camIdx) {
+      if (!camera3D) return;
+      const sc = cameraScenarios[camIdx];
+      const base = anglePreset === 'quarter' ? sc.quarterCam : sc.cctvCam;
+      camera3D.fov = base.fov;
+      camera3D.updateProjectionMatrix();
+
+      const tx = base.target[0], ty = base.target[1], tz = base.target[2];
+      const dx = base.pos[0] - tx;
+      const dy = base.pos[1] - ty;
+      const dz = base.pos[2] - tz;
+      const radius = Math.sqrt(dx * dx + dz * dz);
+      const baseTheta = Math.atan2(dx, dz) + orbitOffset.theta;
+      const newY = Math.max(1.8, dy + orbitOffset.phi * 8);
+
+      camera3D.position.set(
+        tx + Math.sin(baseTheta) * radius,
+        ty + newY,
+        tz + Math.cos(baseTheta) * radius
+      );
+      camera3D.lookAt(tx, ty, tz);
+    }
+
+    // -------------------------------------------------------------------------
+    // [Scene 1] 은주관 화학·분석 실험실 3D 구축
+    // -------------------------------------------------------------------------
+    function buildLabScene() {
+      const g = new THREE.Group();
+
+      // 세라믹 타일 바닥
+      const floor = new THREE.Mesh(
+        new THREE.PlaneGeometry(24, 20),
+        new THREE.MeshStandardMaterial({ map: labTileTex, roughness: 0.45 })
+      );
+      floor.rotation.x = -Math.PI / 2;
+      floor.receiveShadow = true;
+      g.add(floor);
+
+      // 벽체 & 천장 LED 조명
+      const wallMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.7 });
+      const backWall = new THREE.Mesh(new THREE.BoxGeometry(24, 7.5, 0.3), wallMat);
+      backWall.position.set(0, 3.75, -7.5);
+      g.add(backWall);
+
+      const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.3, 7.5, 20), wallMat);
+      leftWall.position.set(-11.8, 3.75, 0);
+      g.add(leftWall);
+
+      // 알루미늄 창틀 너머 캠퍼스 녹지 뷰
+      const winFrame = new THREE.Mesh(new THREE.BoxGeometry(4.2, 2.4, 0.2), new THREE.MeshStandardMaterial({ color: 0x64748b }));
+      winFrame.position.set(-4.8, 3.8, -7.3);
+      const winView = new THREE.Mesh(new THREE.PlaneGeometry(3.9, 2.1), new THREE.MeshBasicMaterial({ color: 0x86efac }));
+      winView.position.set(-4.8, 3.8, -7.18);
+      g.add(winFrame, winView);
+
+      // 국소배기장치 (흄후드)
+      const hoodGroup = new THREE.Group();
+      hoodGroup.position.set(-6.5, 0, -4.6);
+      const hoodBase = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.3, 1.4), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+      hoodBase.position.y = 0.65;
+      const hoodUpper = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.4, 1.4), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
+      hoodUpper.position.y = 2.5;
+      const hoodSash = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.2, 1.2),
+        new THREE.MeshStandardMaterial({ color: 0xbae6fd, transparent: true, opacity: 0.45 })
+      );
+      hoodSash.position.set(0, 2.2, 0.71);
+      const duct = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.35, 3.2, 14), new THREE.MeshStandardMaterial({ color: 0x94a3b8 }));
+      duct.position.y = 5.2;
+      hoodGroup.add(hoodBase, hoodUpper, hoodSash, duct);
+      g.add(hoodGroup);
+
+      // 중앙 아일랜드 실험대 + 3단 시약 선반 + 회전증발농축기 + 전자저울 + 원심분리기
+      const benchGroup = new THREE.Group();
+      benchGroup.position.set(0.0, 0, -0.8);
+      const benchBody = new THREE.Mesh(new THREE.BoxGeometry(4.6, 1.15, 1.7), new THREE.MeshStandardMaterial({ color: 0xe2e8f0 }));
+      benchBody.position.y = 0.575;
+      benchBody.castShadow = true;
+      const benchTop = new THREE.Mesh(new THREE.BoxGeometry(4.8, 0.10, 1.85), new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.3 }));
+      benchTop.position.y = 1.20;
+      benchGroup.add(benchBody, benchTop);
+
+      // 3단 시약 선반
+      for (let tier = 0; tier < 3; tier++) {
+        const shelf = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.06, 0.46), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
+        shelf.position.set(-0.3, 1.65 + tier * 0.48, 0);
+        benchGroup.add(shelf);
+
+        const bottleColors = [0x78350f, 0x0284c7, 0xdc2626, 0x16a34a, 0xd97706];
+        for (let b = 0; b < 5; b++) {
+          const bottle = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.08, 0.08, 0.24, 10),
+            new THREE.MeshStandardMaterial({ color: bottleColors[(b + tier) % bottleColors.length] })
+          );
+          bottle.position.set(-1.4 + b * 0.55, 1.80 + tier * 0.48, 0);
+          benchGroup.add(bottle);
+        }
+      }
+
+      // 실험대 위 시약 비커 (우측 연구원 앞)
+      const acidBeaker = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.14, 0.14, 0.28, 14),
+        new THREE.MeshStandardMaterial({ color: 0xa3e635, transparent: true, opacity: 0.85, emissive: 0x4d7c0f })
+      );
+      acidBeaker.position.set(1.55, 1.39, 0.35);
+      benchGroup.add(acidBeaker);
+
+      // 전자저울 & 원심분리기
+      const scale = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.32, 0.42), new THREE.MeshStandardMaterial({ color: 0xf8fafc }));
+      scale.position.set(0.8, 1.41, 0.45);
+      const centrifuge = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.28, 0.34, 16), new THREE.MeshStandardMaterial({ color: 0xcbd5e1 }));
+      centrifuge.position.set(-1.6, 1.42, 0.45);
+      benchGroup.add(scale, centrifuge);
+
+      // 바닥 스테인리스 용매 캔
+      [-1.4, -0.8].forEach(cx => {
+        const can = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.62, 0.38), new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.5 }));
+        can.position.set(cx, 0.31, 1.25);
+        benchGroup.add(can);
+      });
+      g.add(benchGroup);
+
+      // 노란 인화성 시약장
+      const cab = new THREE.Mesh(new THREE.BoxGeometry(1.7, 2.8, 0.9), new THREE.MeshStandardMaterial({ color: 0xfacc15 }));
+      cab.position.set(4.8, 1.4, -5.8);
+      g.add(cab);
+
+      // 초록 비상샤워기 & 세안기
+      const showerGroup = new THREE.Group();
+      showerGroup.position.set(7.4, 0, -4.8);
+      const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.6, 10), new THREE.MeshStandardMaterial({ color: 0x10b981 }));
+      pipe.position.y = 1.8;
+      const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.16, 0.18, 14), new THREE.MeshStandardMaterial({ color: 0x10b981 }));
+      bowl.position.set(-0.35, 1.35, 0);
+      showerGroup.add(pipe, bowl);
+      g.add(showerGroup);
+
+      // 바닥 위험구역 경계선
+      const zoneBorder = new THREE.Mesh(
+        new THREE.RingGeometry(1.4, 1.52, 32),
+        new THREE.MeshBasicMaterial({ color: 0xf43f5e, side: THREE.DoubleSide })
+      );
+      zoneBorder.rotation.x = -Math.PI / 2;
+      zoneBorder.position.set(2.3, 0.02, 0.2);
+      g.add(zoneBorder);
+
+      // 캐릭터 1 (좌측): 보안경 + 니트릴 장갑 착용 안전 연구원
+      const safeResearcher = createChibiCharacter({
+        outfit: 'lab',
+        hasGoggles: true,
+        hasGloves: true,
+        hairColor: 0x451a03
+      });
+      safeResearcher.position.set(-3.4, 0, 0.4);
+      safeResearcher.rotation.y = Math.PI * 0.32;
+      g.add(safeResearcher);
+
+      // 캐릭터 2 (우측): 보호구 미착용 연구원 (실험대를 향해 정면/측면 전진)
+      const hazardResearcher = createChibiCharacter({
+        outfit: 'lab',
+        hasGoggles: false,
+        hasGloves: false,
+        hairColor: 0x1e293b
+      });
+      hazardResearcher.position.set(2.5, 0, 1.8);
+      g.add(hazardResearcher);
+
+      // 산성 용액 안구 비산 물방울 파티클 그룹
+      const acidDroplets = [];
+      const dropMat = new THREE.MeshBasicMaterial({ color: 0xa3e635 });
+      for (let i = 0; i < 12; i++) {
+        const drop = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), dropMat);
+        drop.visible = false;
+        g.add(drop);
+        acidDroplets.push(drop);
+      }
+
+      // 안전냥이 마스코트
+      const cat = createSafetyCatMascot();
+      cat.position.set(5.2, 0, 2.2);
+      cat.rotation.y = -0.4;
+      g.add(cat);
+
+      sceneActors[0] = {
+        safeResearcher,
+        hazardResearcher,
+        acidDroplets,
+        cat,
+        zoneBorder
+      };
+      return g;
+    }
+
+    // -------------------------------------------------------------------------
+    // [Scene 2] 혜인관 앞 스콘 스퀘어 작업구역 3D 구축
+    // -------------------------------------------------------------------------
+    function buildSconSquareScene() {
+      const g = new THREE.Group();
+
+      // 스콘 스퀘어 초록 인조잔디 운동장
+      const field = new THREE.Mesh(
+        new THREE.PlaneGeometry(28, 22),
+        new THREE.MeshStandardMaterial({ map: turfTex, roughness: 0.75 })
+      );
+      field.rotation.x = -Math.PI / 2;
+      field.receiveShadow = true;
+      g.add(field);
+
+      // 실제 혜인관 건물 외관 (검정·노랑 상단 패널 + 원형 전원 엠블럼 + 담쟁이덩굴 붉은 벽돌 + 출입 파빌리온)
+      const hyeinGroup = new THREE.Group();
+      hyeinGroup.position.set(0, 0, -9.2);
+
+      // 하부 붉은 벽돌 + 담쟁이덩굴 벽체
+      const lowerBrick = new THREE.Mesh(
+        new THREE.BoxGeometry(24, 5.2, 2.2),
+        new THREE.MeshStandardMaterial({ map: redBrickTex, roughness: 0.8 })
+      );
+      lowerBrick.position.y = 2.6;
+      hyeinGroup.add(lowerBrick);
+
+      const ivyOverlay = new THREE.Mesh(
+        new THREE.BoxGeometry(23.6, 4.4, 2.26),
+        new THREE.MeshStandardMaterial({ color: 0x166534, transparent: true, opacity: 0.68, roughness: 0.85 })
+      );
+      ivyOverlay.position.y = 2.7;
+      hyeinGroup.add(ivyOverlay);
+
+      // 상부 검정·노랑 기하학 패널
+      const upperDark = new THREE.Mesh(
+        new THREE.BoxGeometry(24, 3.6, 2.3),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.5 })
+      );
+      upperDark.position.y = 7.0;
+      hyeinGroup.add(upperDark);
+
+      [-9.5, -5.8, -2.2, 1.8, 5.6, 9.2].forEach((px, i) => {
+        const yPanel = new THREE.Mesh(
+          new THREE.BoxGeometry(1.6, i % 2 === 0 ? 3.2 : 1.8, 2.38),
+          new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.45 })
+        );
+        yPanel.position.set(px, i % 2 === 0 ? 7.0 : 7.6, 0);
+        hyeinGroup.add(yPanel);
+      });
+
+      // 좌측 상단 은색 원형 전원 버튼 엠블럼
+      const emblem = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.15, 1.15, 0.25, 24),
+        new THREE.MeshStandardMaterial({ map: powerEmblemTex, metalness: 0.4, roughness: 0.3 })
+      );
+      emblem.rotation.x = Math.PI / 2;
+      emblem.position.set(-9.6, 7.2, 1.25);
+      hyeinGroup.add(emblem);
+
+      // 중앙 노랑·검정 수직 루버 파빌리온 + '혜인관 | 은주2관 →' 간판
+      const pavilion = new THREE.Mesh(
+        new THREE.BoxGeometry(5.6, 3.0, 1.4),
+        new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.6 })
+      );
+      pavilion.position.set(0, 1.5, 1.4);
+      const signMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(5.2, 0.75),
+        new THREE.MeshBasicMaterial({ map: makeSignTex('#15803d', '#ffffff', '혜 인 관   |   은 주 2 관 →') })
+      );
+      signMesh.position.set(0, 2.65, 2.12);
+      hyeinGroup.add(pavilion, signMesh);
+      g.add(hyeinGroup);
+
+      // 알루미늄 무대 트러스 구조물
+      const trussGroup = new THREE.Group();
+      trussGroup.position.set(1.2, 0, -1.6);
+      const trussMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.6, roughness: 0.3 });
+      [[-2.2, -1.2], [2.2, -1.2], [-2.2, 1.2], [2.2, 1.2]].forEach(([px, pz]) => {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.24, 4.2, 0.24), trussMat);
+        post.position.set(px, 2.1, pz);
+        post.castShadow = true;
+        trussGroup.add(post);
+      });
+      const topBeamF = new THREE.Mesh(new THREE.BoxGeometry(4.7, 0.26, 0.26), trussMat);
+      topBeamF.position.set(0, 4.1, 1.2);
+      const topBeamB = new THREE.Mesh(new THREE.BoxGeometry(4.7, 0.26, 0.26), trussMat);
+      topBeamB.position.set(0, 4.1, -1.2);
+      trussGroup.add(topBeamF, topBeamB);
+      g.add(trussGroup);
+
+      // 노랑·검정 안전펜스 & 주황 라바콘
+      const barrierMat = new THREE.MeshStandardMaterial({ map: gripPadTex });
+      const barrier = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.85, 0.14), barrierMat);
+      barrier.position.set(1.2, 0.45, 0.85);
+      barrier.castShadow = true;
+      g.add(barrier);
+
+      [[-1.2, 0.85], [3.6, 0.85], [-1.2, -2.8], [3.6, -2.8]].forEach(([cx, cz]) => {
+        const cone = new THREE.Mesh(
+          new THREE.ConeGeometry(0.24, 0.65, 12),
+          new THREE.MeshStandardMaterial({ color: 0xf97316 })
+        );
+        cone.position.set(cx, 0.325, cz);
+        g.add(cone);
+      });
+
+      // 낙하하는 무대 장비 상자
+      const fallingCrate = new THREE.Mesh(
+        new THREE.BoxGeometry(0.95, 0.68, 0.85),
+        new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.5 })
+      );
+      fallingCrate.position.set(1.2, 3.6, -0.4);
+      fallingCrate.castShadow = true;
+      g.add(fallingCrate);
+
+      // 캐릭터 1 (좌측): 안전모·조끼 착용 안전 작업자 (펜스 밖 안전구역)
+      const safeWorker = createChibiCharacter({
+        outfit: 'worker',
+        shirtColor: 0x0284c7,
+        hasHelmet: true
+      });
+      safeWorker.position.set(-4.2, 0, 0.4);
+      safeWorker.rotation.y = 0.5;
+      g.add(safeWorker);
+
+      // 캐릭터 2 (우측): 안전펜스 안으로 진입해 낙하물과 충돌하는 학생
+      const hazardStudent = createChibiCharacter({
+        outfit: 'student',
+        shirtColor: 0xf97316,
+        hasBackpack: true
+      });
+      hazardStudent.position.set(1.2, 0, -0.4);
+      g.add(hazardStudent);
+
+      // 안전냥이
+      const cat = createSafetyCatMascot();
+      cat.position.set(5.4, 0, 1.5);
+      cat.rotation.y = -0.4;
+      g.add(cat);
+
+      sceneActors[1] = {
+        safeWorker,
+        hazardStudent,
+        fallingCrate,
+        cat
+      };
+      return g;
+    }
+
+    // -------------------------------------------------------------------------
+    // [Scene 3] 폭풍의 언덕 젖은 경사로 3D 구축 (중심 피벗 하향 옆구르기 물리)
+    // -------------------------------------------------------------------------
+    const HILL_LEN = 22.0;
+    const HILL_TOP_Y = 4.4;
+    const SLOPE_ANGLE = Math.atan2(HILL_TOP_Y, HILL_LEN);
+    const R_BODY = 0.42;
+    const CENTER_OFFSET_Y = 0.72;
+
+    function getHillSurfaceY(z) {
+      // z = -11 (언덕 꼭대기 y=4.4) -> z = +11 (언덕 아래 y=0.0)
+      const clampedZ = Math.max(-HILL_LEN / 2, Math.min(HILL_LEN / 2, z));
+      return ((HILL_LEN / 2 - clampedZ) / HILL_LEN) * HILL_TOP_Y;
+    }
+
+    function buildStormHillScene() {
+      const g = new THREE.Group();
+
+      // 난간 없는 가파른 원형 오링 패턴 경사로 메쉬
+      const slopeLen3D = Math.sqrt(HILL_LEN * HILL_LEN + HILL_TOP_Y * HILL_TOP_Y);
+      const roadGeo = new THREE.BoxGeometry(10.5, 0.4, slopeLen3D);
+      const roadMesh = new THREE.Mesh(
+        roadGeo,
+        new THREE.MeshStandardMaterial({ map: oringSlopeTex, roughness: 0.25, metalness: 0.15 })
+      );
+      roadMesh.position.set(0.6, HILL_TOP_Y / 2 - 0.2 * Math.cos(SLOPE_ANGLE), 0);
+      roadMesh.rotation.x = SLOPE_ANGLE;
+      roadMesh.receiveShadow = true;
+      g.add(roadMesh);
+
+      // 노랑·검정 미끄럼방지(논슬립) 보행 패드 스트립 (좌측 안전 경로)
+      const padMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(1.75, 0.05, slopeLen3D * 0.94),
+        new THREE.MeshStandardMaterial({ map: gripPadTex, roughness: 0.65 })
+      );
+      padMesh.position.set(-2.4, HILL_TOP_Y / 2 + 0.02, 0);
+      padMesh.rotation.x = SLOPE_ANGLE;
+      g.add(padMesh);
+
+      // 주황색 반사 시선유도봉 (난간 대체 안전 유도 시설)
+      [-7.5, -3.5, 0.5, 4.5, 8.5].forEach(bz => {
+        const by = getHillSurfaceY(bz);
+        const bollard = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.08, 0.09, 0.78, 12),
+          new THREE.MeshStandardMaterial({ color: 0xf97316 })
+        );
+        bollard.position.set(-3.55, by + 0.39, bz);
+        g.add(bollard);
+      });
+
+      // 계단식 붉은 벽돌 화단 + 석재 두겁 + 한국형 소나무 + 백색 코니스 아치 건물
+      for (let step = 0; step < 5; step++) {
+        const sz = -7.5 + step * 3.8;
+        const sy = getHillSurfaceY(sz);
+        const planter = new THREE.Mesh(
+          new THREE.BoxGeometry(3.4, 1.35, 3.6),
+          new THREE.MeshStandardMaterial({ map: redBrickTex, roughness: 0.8 })
+        );
+        planter.position.set(-5.6, sy + 0.65, sz);
+        const cap = new THREE.Mesh(
+          new THREE.BoxGeometry(3.55, 0.14, 3.75),
+          new THREE.MeshStandardMaterial({ color: 0xcbd5e1 })
+        );
+        cap.position.set(-5.6, sy + 1.36, sz);
+        g.add(planter, cap);
+
+        if (step % 2 === 0) {
+          const pine = createPineTree(1.05);
+          pine.position.set(-5.5, sy + 1.4, sz);
+          g.add(pine);
+        }
+      }
+
+      // 후면 붉은 벽돌 아치 캠퍼스 건물 + 백색 코니스
+      const campusBldg = new THREE.Mesh(
+        new THREE.BoxGeometry(14, 6.2, 4.5),
+        new THREE.MeshStandardMaterial({ map: redBrickTex, roughness: 0.75 })
+      );
+      campusBldg.position.set(-4.5, HILL_TOP_Y + 3.0, -11.5);
+      const cornice = new THREE.Mesh(
+        new THREE.BoxGeometry(14.5, 0.45, 4.9),
+        new THREE.MeshStandardMaterial({ color: 0xf8fafc })
+      );
+      cornice.position.set(-4.5, HILL_TOP_Y + 6.1, -11.5);
+      g.add(campusBldg, cornice);
+
+      // 반사되는 빗물 웅덩이 & 물결 파문
+      const puddleMat = new THREE.MeshStandardMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.62,
+        roughness: 0.08,
+        metalness: 0.35
+      });
+      const puddle1 = new THREE.Mesh(new THREE.CircleGeometry(1.45, 24), puddleMat);
+      puddle1.rotation.x = -Math.PI / 2 + SLOPE_ANGLE;
+      puddle1.position.set(1.5, getHillSurfaceY(-2.2) + 0.025, -2.2);
+
+      const puddle2 = new THREE.Mesh(new THREE.CircleGeometry(1.25, 24), puddleMat);
+      puddle2.rotation.x = -Math.PI / 2 + SLOPE_ANGLE;
+      puddle2.position.set(1.9, getHillSurfaceY(2.8) + 0.025, 2.8);
+      g.add(puddle1, puddle2);
+
+      // 노란색 A형 '미끄럼 주의' 입간판
+      const signBoard = new THREE.Mesh(
+        new THREE.BoxGeometry(0.68, 0.88, 0.12),
+        new THREE.MeshBasicMaterial({ map: makeSignTex('#facc15', '#dc2626', '⚠ 미끄럼', '주의') })
+      );
+      signBoard.position.set(3.8, getHillSurfaceY(1.2) + 0.44, 1.2);
+      signBoard.rotation.y = -0.35;
+      g.add(signBoard);
+
+      // 캐릭터 1 (좌측): 노랑·검정 논슬립 패드 위 안전 보행 대학생
+      const safeStudent = createChibiCharacter({
+        outfit: 'student',
+        shirtColor: 0x10b981,
+        hasBackpack: true
+      });
+      safeStudent.position.set(-2.4, getHillSurfaceY(1.0), 1.0);
+      g.add(safeStudent);
+
+      // 캐릭터 2 (우측): 계층적 중심 피벗(slopeContactNode -> bodyCenterPivot -> hazardStudent)
+      const slopeContactNode = new THREE.Group();
+      const bodyCenterPivot = new THREE.Group();
+      const hazardStudent = createChibiCharacter({
+        outfit: 'student',
+        shirtColor: 0x3b82f6,
+        hasBackpack: true
+      });
+      bodyCenterPivot.add(hazardStudent);
+      slopeContactNode.add(bodyCenterPivot);
+      g.add(slopeContactNode);
+
+      // 안전냥이
+      const cat = createSafetyCatMascot();
+      cat.position.set(-4.8, getHillSurfaceY(3.8) + 1.43, 3.8);
+      cat.rotation.y = 0.5;
+      g.add(cat);
+
+      sceneActors[2] = {
+        safeStudent,
+        slopeContactNode,
+        bodyCenterPivot,
+        hazardStudent,
+        cat
+      };
+      return g;
+    }
+
+    // -------------------------------------------------------------------------
+    // [Scene 4] 유담관 앞 1164·2115 마을버스 회차로 3D 구축
+    // -------------------------------------------------------------------------
+    function buildYudamBusScene() {
+      const g = new THREE.Group();
+
+      // 개방형 아스팔트 회차 교차로 도로
+      const asphalt = new THREE.Mesh(
+        new THREE.PlaneGeometry(32, 24),
+        new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.78 })
+      );
+      asphalt.rotation.x = -Math.PI / 2;
+      asphalt.receiveShadow = true;
+      g.add(asphalt);
+
+      // 전방 넓은 개방형 보행자 광장 (벽 가림 없는 구조)
+      const plaza = new THREE.Mesh(
+        new THREE.BoxGeometry(32, 0.22, 8.0),
+        new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.65 })
+      );
+      plaza.position.set(0, 0.11, 8.8);
+      plaza.receiveShadow = true;
+      g.add(plaza);
+
+      // 노란색 중앙선 및 흰색 횡단보도
+      const yellowLine = new THREE.Mesh(
+        new THREE.PlaneGeometry(28, 0.22),
+        new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+      );
+      yellowLine.rotation.x = -Math.PI / 2;
+      yellowLine.position.set(0, 0.02, -0.5);
+      g.add(yellowLine);
+
+      for (let i = -3; i <= 3; i++) {
+        const stripe = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.65, 3.6),
+          new THREE.MeshBasicMaterial({ color: 0xf8fafc })
+        );
+        stripe.rotation.x = -Math.PI / 2;
+        stripe.position.set(i * 1.15, 0.02, 2.2);
+        g.add(stripe);
+      }
+
+      // 후면 서경대 유담관 블루 커튼월 유리 타워 + 원통형 전망 포드 + 첨탑
+      const yudamTower = new THREE.Mesh(
+        new THREE.BoxGeometry(6.8, 11.5, 4.2),
+        new THREE.MeshStandardMaterial({ color: 0x0284c7, roughness: 0.2, metalness: 0.55 })
+      );
+      yudamTower.position.set(0, 5.75, -11.2);
+      const viewPod = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.1, 1.1, 2.2, 20),
+        new THREE.MeshStandardMaterial({ color: 0xbae6fd, metalness: 0.6, roughness: 0.15 })
+      );
+      viewPod.position.set(2.2, 8.2, -9.0);
+      const spire = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.08, 0.25, 3.6, 10),
+        new THREE.MeshStandardMaterial({ color: 0xe2e8f0 })
+      );
+      spire.position.set(1.5, 13.0, -11.2);
+      g.add(yudamTower, viewPod, spire);
+
+      // 좌측 백색 신고전주의 아치형 건물
+      const whiteBldg = new THREE.Mesh(
+        new THREE.BoxGeometry(8.5, 6.2, 4.0),
+        new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 })
+      );
+      whiteBldg.position.set(-8.4, 3.1, -10.5);
+      g.add(whiteBldg);
+
+      // 우측 전통 기와지붕 석조 게이트
+      const stoneGate = new THREE.Mesh(
+        new THREE.BoxGeometry(7.2, 4.8, 3.8),
+        new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.7 })
+      );
+      stoneGate.position.set(8.2, 2.4, -10.5);
+      const tiledRoof = new THREE.Mesh(
+        new THREE.ConeGeometry(5.4, 1.8, 4),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b })
+      );
+      tiledRoof.rotation.y = Math.PI / 4;
+      tiledRoof.position.set(8.2, 5.6, -10.5);
+      g.add(stoneGate, tiledRoof);
+
+      // '1164 · 2115' 마을버스 정류장 표지판 & 볼록 교통 반사경
+      const stopPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.8, 10), new THREE.MeshStandardMaterial({ color: 0x475569 }));
+      stopPole.position.set(-6.2, 1.4, 4.6);
+      const stopBoard = new THREE.Mesh(
+        new THREE.BoxGeometry(0.95, 0.65, 0.1),
+        new THREE.MeshBasicMaterial({ map: makeSignTex('#15803d', '#ffffff', '마을버스', '1164 · 2115') })
+      );
+      stopBoard.position.set(-6.2, 2.5, 4.6);
+      g.add(stopPole, stopBoard);
+
+      const mirrorPole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 2.6, 10), new THREE.MeshStandardMaterial({ color: 0xf97316 }));
+      mirrorPole.position.set(-4.6, 1.3, -4.4);
+      const mirrorRim = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 0.12, 20), new THREE.MeshStandardMaterial({ color: 0xf97316 }));
+      mirrorRim.rotation.x = Math.PI / 2;
+      mirrorRim.position.set(-4.6, 2.5, -4.4);
+      g.add(mirrorPole, mirrorRim);
+
+      // 초록색 마을버스 (1164 · 2115) 3D 모델
+      const busGroup = new THREE.Group();
+      const busBody = new THREE.Mesh(
+        new THREE.BoxGeometry(5.4, 2.35, 2.15),
+        new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.35 })
+      );
+      busBody.position.y = 1.55;
+      busBody.castShadow = true;
+      busGroup.add(busBody);
+
+      const windshield = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.9, 1.1),
+        new THREE.MeshStandardMaterial({ color: 0xdcfce7, roughness: 0.15 })
+      );
+      windshield.rotation.y = Math.PI / 2;
+      windshield.position.set(2.71, 1.85, 0);
+      busGroup.add(windshield);
+
+      const sideSign = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.6, 0.8),
+        new THREE.MeshBasicMaterial({ map: makeSignTex('#15803d', '#facc15', '1164 · 2115', '서경대 회차') })
+      );
+      sideSign.position.set(0, 1.55, 1.09);
+      busGroup.add(sideSign);
+
+      [[-1.7, 1.05], [1.7, 1.05], [-1.7, -1.05], [1.7, -1.05]].forEach(([wx, wz]) => {
+        const wheel = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.45, 0.45, 0.32, 16),
+          new THREE.MeshStandardMaterial({ color: 0x0f172a })
+        );
+        wheel.rotation.x = Math.PI / 2;
+        wheel.position.set(wx, 0.45, wz);
+        busGroup.add(wheel);
+      });
+      busGroup.position.set(-4.5, 0, 1.6);
+      g.add(busGroup);
+
+      // 캐릭터 1 (좌측): 인도 연석 뒤 안전 대기 보행자
+      const safePedestrian = createChibiCharacter({
+        outfit: 'student',
+        shirtColor: 0x8b5cf6,
+        hasBackpack: true
+      });
+      safePedestrian.position.set(-4.4, 0.22, 6.2);
+      g.add(safePedestrian);
+
+      // 캐릭터 2 (우측): 횡단보도 사각지대에서 마을버스 앞범퍼 접촉 후 고속 날아가는 보행자
+      const hazardPedestrian = createChibiCharacter({
+        outfit: 'student',
+        shirtColor: 0xf43f5e,
+        hasBackpack: true
+      });
+      hazardPedestrian.position.set(0.6, 0, 2.0);
+      g.add(hazardPedestrian);
+
+      // 안전냥이
+      const cat = createSafetyCatMascot();
+      cat.position.set(4.6, 0.22, 6.0);
+      cat.rotation.y = -0.5;
+      g.add(cat);
+
+      sceneActors[3] = {
+        busGroup,
+        safePedestrian,
+        hazardPedestrian,
+        cat
+      };
+      return g;
+    }
+
+    // =========================================================================
+    // 5. 시뮬레이션 물리·애니메이션 업데이트 & 2D HUD 바운딩 박스 투영
+    // =========================================================================
+    let simTime = 0;
+
+    function updateSceneAnimations(dt) {
+      simTime += dt;
+      const resolved = alertList[activeCam].resolved || previewMode;
+
+      // 안전냥이 공통 모션
+      sceneActors.forEach(act => {
+        if (act && act.cat) {
+          act.cat.userData.head.rotation.z = Math.sin(simTime * 3.0) * 0.14;
+          act.cat.userData.tail.rotation.z = Math.sin(simTime * 5.0) * 0.25;
+        }
+      });
+
+      // -----------------------------------------------------------------------
+      // Scene 1: 은주관 화학·분석 실험실
+      // -----------------------------------------------------------------------
+      if (activeCam === 0 && sceneActors[0]) {
+        const { safeResearcher, hazardResearcher, acidDroplets } = sceneActors[0];
+        safeResearcher.userData.rightArm.rotation.x = -0.6 + Math.sin(simTime * 3.5) * 0.15;
+
+        const cycle = (simTime * 0.45) % 1.0;
+        if (resolved) {
+          hazardResearcher.userData.gogglesGroup.visible = true;
+          hazardResearcher.userData.smileMouth.visible = true;
+          hazardResearcher.userData.surprisedMouth.visible = false;
+          hazardResearcher.position.set(2.8, 0, 1.5);
+          hazardResearcher.rotation.y = -Math.PI * 0.34;
+          hazardResearcher.userData.leftArm.rotation.x = 0;
+          hazardResearcher.userData.rightArm.rotation.x = 0;
+          acidDroplets.forEach(d => { d.visible = false; });
+        } else {
+          hazardResearcher.userData.gogglesGroup.visible = false;
+          if (cycle < 0.42) {
+            // 실험대를 향해 정면/측면 전진 (뒷걸음질 절대 없음)
+            const t = cycle / 0.42;
+            const nx = 3.2 - t * 1.15;
+            const nz = 2.4 - t * 1.55;
+            hazardResearcher.position.set(nx, 0, nz);
+            hazardResearcher.rotation.y = Math.atan2(-1.15, -1.55);
+            hazardResearcher.userData.leftLeg.rotation.x = Math.sin(simTime * 11) * 0.45;
+            hazardResearcher.userData.rightLeg.rotation.x = -Math.sin(simTime * 11) * 0.45;
+            hazardResearcher.userData.smileMouth.visible = true;
+            hazardResearcher.userData.surprisedMouth.visible = false;
+            acidDroplets.forEach(d => { d.visible = false; });
+          } else {
+            // 안구 비산 순간: 두 손으로 눈을 감싸 쥐고 놀란 표정
+            const t = (cycle - 0.42) / 0.58;
+            hazardResearcher.position.set(2.05 + t * 0.35, 0, 0.85 + t * 0.35);
+            hazardResearcher.rotation.y = -Math.PI * 0.28;
+            hazardResearcher.userData.leftLeg.rotation.x = 0;
+            hazardResearcher.userData.rightLeg.rotation.x = 0;
+            hazardResearcher.userData.leftArm.rotation.x = -2.1;
+            hazardResearcher.userData.rightArm.rotation.x = -2.1;
+            hazardResearcher.userData.smileMouth.visible = false;
+            hazardResearcher.userData.surprisedMouth.visible = true;
+
+            const startP = new THREE.Vector3(1.55, 1.45, -0.45);
+            const eyeP = new THREE.Vector3(hazardResearcher.position.x, 1.55, hazardResearcher.position.z);
+            acidDroplets.forEach((drop, i) => {
+              drop.visible = true;
+              const p = Math.min(1, t * 2.2 + (i % 4) * 0.08);
+              drop.position.lerpVectors(startP, eyeP, p);
+              drop.position.y += Math.sin(p * Math.PI) * 0.45 + ((i % 3) - 1) * 0.12;
+              drop.position.x += ((i % 5) - 2) * 0.09;
+            });
+          }
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // Scene 2: 혜인관 앞 스콘 스퀘어 작업구역
+      // -----------------------------------------------------------------------
+      if (activeCam === 1 && sceneActors[1]) {
+        const { safeWorker, hazardStudent, fallingCrate } = sceneActors[1];
+        safeWorker.userData.rightArm.rotation.x = -0.5 + Math.sin(simTime * 3) * 0.2;
+
+        const cycle = (simTime * 0.42) % 1.0;
+        const HEAD_TOP_Y = 1.90;
+        const CRATE_HALF_H = 0.34;
+        const FALLEN_BODY_TOP_Y = 0.62;
+
+        if (resolved) {
+          hazardStudent.position.set(4.8, 0, 1.8);
+          hazardStudent.rotation.set(0, -0.4, 0);
+          hazardStudent.userData.smileMouth.visible = true;
+          hazardStudent.userData.surprisedMouth.visible = false;
+          fallingCrate.position.set(1.2, 3.8, -0.4);
+          fallingCrate.rotation.set(0, 0, 0);
+        } else {
+          if (cycle < 0.35) {
+            // 안전펜스를 넘어 위험구역 안으로 걸어 들어감
+            const t = cycle / 0.35;
+            hazardStudent.position.set(1.2, 0, 1.8 - t * 2.2);
+            hazardStudent.rotation.set(0, Math.PI, 0);
+            hazardStudent.userData.leftLeg.rotation.x = Math.sin(simTime * 11) * 0.45;
+            hazardStudent.userData.rightLeg.rotation.x = -Math.sin(simTime * 11) * 0.45;
+            fallingCrate.position.set(1.2, 3.9, -0.4);
+          } else if (cycle < 0.55) {
+            // 상자가 떨어지기 시작하지만 정수리 접촉 전까지는 서 있는 자세 유지
+            const t = (cycle - 0.35) / 0.20;
+            hazardStudent.position.set(1.2, 0, -0.4);
+            hazardStudent.rotation.set(0, 0, 0);
+            hazardStudent.userData.leftLeg.rotation.x = 0;
+            hazardStudent.userData.rightLeg.rotation.x = 0;
+            const crateCenterY = 3.9 - t * (3.9 - (HEAD_TOP_Y + CRATE_HALF_H));
+            fallingCrate.position.set(1.2, crateCenterY, -0.4);
+          } else {
+            // 정수리 접촉 순간부터 함께 쓰러지며 상자는 쓰러진 몸통 표면 위에 겹침 없이 안착
+            const t = Math.min(1, (cycle - 0.55) / 0.25);
+            hazardStudent.position.set(1.2, 0.26 * t, -0.4 + 0.35 * t);
+            hazardStudent.rotation.set((Math.PI / 2) * t, 0, 0);
+            hazardStudent.userData.smileMouth.visible = false;
+            hazardStudent.userData.surprisedMouth.visible = true;
+
+            const startCrateY = HEAD_TOP_Y + CRATE_HALF_H;
+            const endCrateY = FALLEN_BODY_TOP_Y + CRATE_HALF_H;
+            fallingCrate.position.set(1.2, startCrateY - t * (startCrateY - endCrateY), -0.4);
+            fallingCrate.rotation.z = t * 0.12;
+          }
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // Scene 3: 폭풍의 언덕 젖은 경사로 (중심 피벗 하향 옆구르기 물리)
+      // -----------------------------------------------------------------------
+      if (activeCam === 2 && sceneActors[2]) {
+        const { safeStudent, slopeContactNode, bodyCenterPivot, hazardStudent } = sceneActors[2];
+
+        if (resolved) {
+          const sz = 0.5 + Math.sin(simTime * 1.2) * 1.2;
+          safeStudent.position.set(-2.4, getHillSurfaceY(sz), sz);
+          slopeContactNode.position.set(-2.0, getHillSurfaceY(-1.8), -1.8);
+          slopeContactNode.rotation.set(0, 0, 0);
+          bodyCenterPivot.position.set(0, CENTER_OFFSET_Y, 0);
+          bodyCenterPivot.rotation.set(0, 0, 0);
+          hazardStudent.position.set(0, -CENTER_OFFSET_Y, 0);
+          hazardStudent.userData.smileMouth.visible = true;
+          hazardStudent.userData.surprisedMouth.visible = false;
+        } else {
+          const sz = 0.8 + Math.sin(simTime * 1.2) * 1.0;
+          safeStudent.position.set(-2.4, getHillSurfaceY(sz), sz);
+          safeStudent.userData.leftLeg.rotation.x = Math.sin(simTime * 8) * 0.35;
+          safeStudent.userData.rightLeg.rotation.x = -Math.sin(simTime * 8) * 0.35;
+
+          const cycle = (simTime * 0.38) % 1.0;
+          if (cycle < 0.28) {
+            // 젖은 경사로 위를 내려오다 물웅덩이 접근
+            const t = cycle / 0.28;
+            const curZ = -4.2 + t * 2.0;
+            slopeContactNode.position.set(1.6, getHillSurfaceY(curZ), curZ);
+            slopeContactNode.rotation.set(0, 0, 0);
+            bodyCenterPivot.position.set(0, CENTER_OFFSET_Y, 0);
+            bodyCenterPivot.rotation.set(0, 0, 0);
+            hazardStudent.position.set(0, -CENTER_OFFSET_Y, 0);
+            hazardStudent.userData.leftLeg.rotation.x = Math.sin(simTime * 10) * 0.4;
+            hazardStudent.userData.rightLeg.rotation.x = -Math.sin(simTime * 10) * 0.4;
+            hazardStudent.userData.smileMouth.visible = true;
+            hazardStudent.userData.surprisedMouth.visible = false;
+          } else {
+            // 미끄러진 뒤 경사면 법선 오프셋(R_BODY / cos(SLOPE_ANGLE)) 위로 언덕 아래(+Z)로 옆구르기
+            const t = (cycle - 0.28) / 0.72;
+            const rollZ = -2.2 + t * 8.6;
+            const surfaceY = getHillSurfaceY(rollZ);
+            const normalClearanceY = R_BODY / Math.cos(SLOPE_ANGLE);
+
+            slopeContactNode.position.set(1.6, surfaceY, rollZ);
+            slopeContactNode.rotation.set(SLOPE_ANGLE, 0, 0);
+
+            bodyCenterPivot.position.set(0, normalClearanceY, 0);
+            // 몸통 장축을 경사로 가로 방향(X축)으로 눕히고 언덕 아래(+Z) 방향으로 옆구르기 회전
+            bodyCenterPivot.rotation.set(t * Math.PI * 5.0, 0, Math.PI / 2);
+
+            hazardStudent.position.set(0, -CENTER_OFFSET_Y, 0);
+            hazardStudent.userData.smileMouth.visible = false;
+            hazardStudent.userData.surprisedMouth.visible = true;
+          }
+        }
+      }
+
+      // -----------------------------------------------------------------------
+      // Scene 4: 유담관 앞 1164·2115 마을버스 회차로 (앞범퍼 접촉 즉시 고속 날아감)
+      // -----------------------------------------------------------------------
+      if (activeCam === 3 && sceneActors[3]) {
+        const { busGroup, safePedestrian, hazardPedestrian } = sceneActors[3];
+        const cycle = (simTime * 0.44) % 1.0;
+
+        if (resolved) {
+          busGroup.position.set(-4.8, 0, 1.6);
+          hazardPedestrian.position.set(-3.0, 0.22, 6.2);
+          hazardPedestrian.rotation.set(0, 0, 0);
+          hazardPedestrian.userData.smileMouth.visible = true;
+          hazardPedestrian.userData.surprisedMouth.visible = false;
+        } else {
+          const BUS_HALF_LEN = 2.7;
+          const PED_RADIUS = 0.35;
+          const IMPACT_PED_X = 0.6;
+          const IMPACT_BUS_X = IMPACT_PED_X - (BUS_HALF_LEN + PED_RADIUS);
+
+          if (cycle < 0.42) {
+            // 마을버스 접근 & 보행자 횡단보도 사각지대 진입 (메쉬 겹침 없음)
+            const t = cycle / 0.42;
+            const busX = -7.2 + t * (IMPACT_BUS_X - (-7.2));
+            busGroup.position.set(busX, 0, 1.6);
+
+            const pedZ = 4.4 - t * 2.4;
+            hazardPedestrian.position.set(IMPACT_PED_X, 0, pedZ);
+            hazardPedestrian.rotation.set(0, Math.PI, 0);
+            hazardPedestrian.userData.leftLeg.rotation.x = Math.sin(simTime * 11) * 0.45;
+            hazardPedestrian.userData.rightLeg.rotation.x = -Math.sin(simTime * 11) * 0.45;
+            hazardPedestrian.userData.smileMouth.visible = true;
+            hazardPedestrian.userData.surprisedMouth.visible = false;
+          } else {
+            // 앞범퍼 접촉 순간부터 고속 포물선 궤적으로 우측 개방 도로로 날아감
+            const t = Math.min(1, (cycle - 0.42) / 0.38);
+            const busStopX = IMPACT_BUS_X + Math.min(0.6, t * 0.8);
+            busGroup.position.set(busStopX, 0, 1.6);
+
+            const minClearX = busStopX + BUS_HALF_LEN + PED_RADIUS;
+            const launchX = Math.max(minClearX, IMPACT_PED_X + t * 7.8);
+            const launchY = Math.sin(t * Math.PI) * 2.6 + (1 - Math.cos(t * Math.PI / 2)) * 0.32;
+            const launchZ = 2.0 + t * 0.8;
+
+            hazardPedestrian.position.set(launchX, launchY, launchZ);
+            hazardPedestrian.rotation.set(0, 0, -t * Math.PI * 2.5);
+            hazardPedestrian.userData.smileMouth.visible = false;
+            hazardPedestrian.userData.surprisedMouth.visible = true;
+          }
+        }
+      }
+    }
+
+    // 3D 좌표를 2D HUD 바운딩 박스로 투영
+    function updateHudBoundingBoxes() {
+      const layer = document.getElementById('hud-boxes-layer');
+      const container = document.getElementById('webgl-container');
+      if (!layer || !container || !camera3D) return;
+
+      const W = container.clientWidth;
+      const H = container.clientHeight;
+      if (W === 0 || H === 0) return;
+
+      if (layoutMode === 'quad') {
+        // 4개 구역 한눈에 보기 모드 라벨 (저장된 조치 완료 기록 기준)
+        layer.innerHTML = cameraScenarios.map((sc, idx) => {
+          const isRes = alertList[idx].resolved;
+          return `
+            <div class="hud-quad-cell" onclick="selectCamera(${idx}); setLayoutMode('single');">
+              <div class="hud-quad-top">
+                <span>${sc.camNumber} · ${sc.shortName}</span>
+                <span class="hud-quad-badge ${isRes ? 'done' : 'danger'}">${isRes ? '조치 완료 기록됨' : `시나리오 위험 ${sc.judgePct}`}</span>
+              </div>
+            </div>
+          `;
+        }).join('');
+        layer.className = 'hud-layer hud-quad';
+        return;
+      }
+
+      layer.className = 'hud-layer';
+      const sc = cameraScenarios[activeCam];
+      const isRes = alertList[activeCam].resolved || previewMode;
+      const act = sceneActors[activeCam];
+      if (!act) return;
+
+      const targets = [];
+      if (activeCam === 0) {
+        targets.push({ obj: act.safeResearcher, danger: false, label: '안전 준수 · 보호구 착용' });
+        targets.push({ obj: act.hazardResearcher, danger: !isRes, label: isRes ? '안전 준수 · 조치 완료' : `${sc.alertHeadline} · 시나리오 위험도 ${sc.judgePct}` });
+      } else if (activeCam === 1) {
+        targets.push({ obj: act.safeWorker, danger: false, label: '안전 준수 · 안전모 착용' });
+        targets.push({ obj: act.hazardStudent, danger: !isRes, label: isRes ? '안전 준수 · 구역 외 대기' : `${sc.alertHeadline} · 시나리오 위험도 ${sc.judgePct}` });
+      } else if (activeCam === 2) {
+        targets.push({ obj: act.safeStudent, danger: false, label: '안전 준수 · 논슬립 보행' });
+        targets.push({ obj: act.slopeContactNode, danger: !isRes, label: isRes ? '안전 준수 · 우회 보행' : `${sc.alertHeadline} · 시나리오 위험도 ${sc.judgePct}` });
+      } else {
+        targets.push({ obj: act.safePedestrian, danger: false, label: '안전 준수 · 인도 대기' });
+        targets.push({ obj: act.hazardPedestrian, danger: !isRes, label: isRes ? '안전 준수 · 인도 유도' : `${sc.alertHeadline} · 시나리오 위험도 ${sc.judgePct}` });
+      }
+
+      layer.innerHTML = targets.map(t => {
+        const worldPos = new THREE.Vector3();
+        t.obj.getWorldPosition(worldPos);
+        const topPos = worldPos.clone().add(new THREE.Vector3(0, 1.55, 0));
+        const botPos = worldPos.clone().add(new THREE.Vector3(0, -0.05, 0));
+
+        topPos.project(camera3D);
+        botPos.project(camera3D);
+
+        const cx = (topPos.x * 0.5 + 0.5) * W;
+        const topY = (-topPos.y * 0.5 + 0.5) * H;
+        const botY = (-botPos.y * 0.5 + 0.5) * H;
+        const boxH = Math.max(58, Math.min(180, Math.abs(botY - topY)));
+        const boxW = Math.max(66, boxH * 0.72);
+
+        const left = Math.max(8, Math.min(W - boxW - 8, cx - boxW / 2));
+        const top = Math.max(38, Math.min(H - boxH - 48, topY));
+
+        return `
+          <div style="left:${left.toFixed(0)}px; top:${top.toFixed(0)}px; width:${boxW.toFixed(0)}px; height:${boxH.toFixed(0)}px;"
+               class="hud-box ${t.danger ? 'danger' : 'safe'}">
+            <div class="hud-box-label ${t.danger ? 'danger' : 'safe'}">
+              ${t.label}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    let lastFrameTime = performance.now();
+    function animateLoop(now) {
+      const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+
+      updateSceneAnimations(dt);
+      applyCameraPose(activeCam);
+
+      if (layoutMode === 'single') {
+        renderer.setViewport(0, 0, renderer.domElement.clientWidth, renderer.domElement.clientHeight);
+        renderer.setScissorTest(false);
+        renderer.render(scene3D, camera3D);
+      } else {
+        // 4개 카메라 동시 멀티뷰 렌더링
+        const w = renderer.domElement.clientWidth;
+        const h = renderer.domElement.clientHeight;
+        const hw = w / 2, hh = h / 2;
+        renderer.setScissorTest(true);
+
+        const savedCam = activeCam;
+        for (let i = 0; i < 4; i++) {
+          sceneGroups.forEach((g, idx) => { g.visible = (idx === i); });
+          activeCam = i;
+          applyCameraPose(i);
+          const col = i % 2;
+          const row = Math.floor(i / 2);
+          const vy = (1 - row) * hh;
+          renderer.setViewport(col * hw, vy, hw, hh);
+          renderer.setScissor(col * hw, vy, hw, hh);
+          renderer.render(scene3D, camera3D);
+        }
+        activeCam = savedCam;
+        sceneGroups.forEach((g, idx) => { g.visible = (idx === savedCam); });
+        renderer.setScissorTest(false);
+      }
+
+      updateHudBoundingBoxes();
+      requestAnimationFrame(animateLoop);
+    }
+
+
+
+    // =========================================================================
+    // 6. UI 상태 제어 · 스냅샷 캡처 · TBM 일지 출력 연동
+    // =========================================================================
+    function captureActiveSnapshot(alertItem) {
+      if (!renderer || !alertItem) return;
+      try {
+        renderer.render(scene3D, camera3D);
+        alertItem.snapshot = renderer.domElement.toDataURL('image/png');
+      } catch (e) { console.warn('snapshot capture failed', e); }
+    }
+
+    function updateAngleButtonStyles() {
+      const cBtn = document.getElementById('btn-angle-cctv');
+      const qBtn = document.getElementById('btn-angle-quarter');
+      if (!cBtn || !qBtn) return;
+      cBtn.className = 'seg-btn' + (anglePreset === 'cctv' ? ' active' : '');
+      qBtn.className = 'seg-btn' + (anglePreset === 'quarter' ? ' active' : '');
+    }
+
+    function updateModeButtonStyles() {
+      const sBtn = document.getElementById('btn-mode-single');
+      const qBtn = document.getElementById('btn-mode-quad');
+      if (!sBtn || !qBtn) return;
+      sBtn.className = 'seg-btn' + (layoutMode === 'single' ? ' active' : '');
+      qBtn.className = 'seg-btn' + (layoutMode === 'quad' ? ' active' : '');
+    }
+
+    function updateToggleButtonStyles() {
+      const btnHazard = document.getElementById('btn-state-hazard');
+      const btnSafe = document.getElementById('btn-state-safe');
+      if (!btnHazard || !btnSafe) return;
+      btnHazard.className = 'vp-toggle-btn' + (!previewMode ? ' active-danger' : '');
+      btnSafe.className = 'vp-toggle-btn' + (previewMode ? ' active-safe' : '');
+    }
+
+    function setLayoutMode(mode) {
+      layoutMode = mode;
+      if (mode === 'quad') previewMode = false; // 분할 화면은 저장된 기록 상태 기준으로 표시
+      const singleTop = document.getElementById('single-top-hud');
+      const toggle = document.getElementById('vp-toggle');
+      if (singleTop) singleTop.classList.toggle('hidden', mode === 'quad');
+      if (toggle) toggle.classList.toggle('hidden', mode === 'quad');
+      updateModeButtonStyles();
+      syncViewportHud();
+    }
+
+    function setCameraAnglePreset(preset) {
+      anglePreset = preset;
+      orbitOffset = { theta: 0, phi: 0 };
+      updateAngleButtonStyles();
+      applyCameraPose(activeCam);
+    }
+
+    function selectCamera(idx) {
+      activeCam = idx;
+      previewMode = false; // 구역을 바꾸면 저장된 기록 상태 화면으로 시작
+      orbitOffset = { theta: 0, phi: 0 };
+      sceneGroups.forEach((g, i) => { g.visible = (i === idx); });
+
+      for (let i = 0; i < 4; i++) {
+        const card = document.getElementById('cam-card-' + i);
+        if (card) card.classList.toggle('active', i === idx);
+      }
+
+      const item = alertList[idx];
+      selectedAlertId = item.id;
+      updateToggleButtonStyles();
+      syncViewportHud();
+      renderAlertCards();
+
+      applyCameraPose(idx);
+      updateSceneAnimations(0.016);
+      captureActiveSnapshot(item);
+      updateEduCard(item);
+    }
+
+    // 보기 전용 토글: 어떤 기록·KPI도 변경하지 않음
+    function setPreviewMode(makeSafe) {
+      previewMode = !!makeSafe;
+      updateToggleButtonStyles();
+      syncViewportHud();
+      updateSceneAnimations(0.016);
+      captureActiveSnapshot(alertList[activeCam]);
+      updateEduCard(alertList[activeCam]);
+      showToast(previewMode
+        ? '안전 개선 상태를 미리보기로 표시합니다. (보기 전용 · 조치 기록과 KPI는 바뀌지 않습니다)'
+        : '저장된 조치 기록 상태로 화면을 표시합니다.');
+    }
+
+    function syncViewportHud() {
+      const sc = cameraScenarios[activeCam];
+      const item = alertList[activeCam];
+      const viewSafe = item.resolved || previewMode;
+
+      const titleEl = document.getElementById('hud-cam-title');
+      if (titleEl) titleEl.textContent = `${sc.camNumber} · ${sc.zoneName}`;
+
+      const wrapper = document.getElementById('viewport-wrapper');
+      const banner = document.getElementById('live-alert-banner');
+      const recDot = document.getElementById('hud-rec-dot');
+
+      if (!viewSafe && layoutMode === 'single') {
+        wrapper.classList.add('alarm-active');
+        banner.classList.remove('hidden');
+        document.getElementById('live-alert-text').textContent = `${sc.alertHeadline} · 시나리오 위험도 ${sc.judgePct}`;
+        document.getElementById('live-auto-action').textContent = '시나리오상 대응: ' + sc.autoAction;
+        if (recDot) recDot.className = 'rec-dot danger';
+      } else {
+        wrapper.classList.remove('alarm-active');
+        banner.classList.add('hidden');
+        if (recDot) recDot.className = 'rec-dot safe';
+      }
+
+      updateToggleButtonStyles();
+
+      // 카메라 탭 배지는 '저장된 조치 완료 기록' 기준
+      alertList.forEach((al, idx) => {
+        const badge = document.getElementById('cam-badge-' + idx);
+        if (!badge) return;
+        if (al.resolved) {
+          badge.className = 'cam-badge done';
+          badge.textContent = '조치 기록됨';
+        } else {
+          badge.className = 'cam-badge danger';
+          badge.textContent = '시나리오 위험';
+        }
+      });
+    }
+
+    function renderAlertCards() {
+      const filterEl = document.getElementById('alert-status-filter');
+      const filter = filterEl ? filterEl.value : 'all';
+      const filtered = alertList.filter(a => filter === 'all' || a.status === filter);
+
+      const total = alertList.length;
+      const done = alertList.filter(a => a.resolved).length;
+      const rate = Math.round((done / total) * 100);
+
+      document.getElementById('stat-total-count').textContent = `${total}건`;
+      const rateEl = document.getElementById('stat-resolve-rate');
+      rateEl.textContent = `${rate}%`;
+      rateEl.className = 'kpi-val tabular ' + (rate === 100 ? 'emerald' : (rate > 0 ? 'blue' : 'amber'));
+      document.getElementById('stat-resolve-sub').textContent = `(${done}/${total}건 조치 완료 기록)`;
+      document.getElementById('stat-resolve-bar').style.width = `${rate}%`;
+
+      const container = document.getElementById('alert-cards-list');
+      if (!filtered.length) {
+        container.innerHTML = '<div class="empty-state">선택한 조건에 맞는 알림이 없습니다.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const sc = cameraScenarios[item.camIdx];
+        const isSel = item.id === selectedAlertId;
+        const isNeedAction = !item.resolved;
+        return `
+          <div class="alert-card${isSel ? ' selected' : ''}" onclick="selectCamera(${item.camIdx})">
+            <div class="ac-top">
+              <span class="ac-status ${isNeedAction ? 'need' : 'done'}">${item.status}</span>
+              <span class="ac-time tabular">${vEsc(item.time)}</span>
+            </div>
+            <div class="ac-zone">${vEsc(sc.camNumber)} · ${vEsc(sc.zoneName)}</div>
+            <div class="ac-title-row">
+              <div class="ac-title">${vEsc(item.title)}</div>
+              <span class="ac-pct">시나리오 위험도 ${vEsc(item.judgePct)}</span>
+            </div>
+            <div class="ac-resp">${isNeedAction ? '시나리오상 대응: ' : '기록: '}${vEsc(item.autoResponse)}</div>
+            ${isNeedAction ? `
+              <div class="ac-action">
+                <button type="button" class="ac-done-btn" onclick="event.stopPropagation(); markAlertDone(${item.id})">✓ 조치 완료 기록</button>
+                <div class="ac-hint">조치 완료를 기록하면 KPI에 반영되어 이 브라우저(localStorage)에 저장됩니다.</div>
+              </div>
+            ` : `
+              <div class="ac-done-row">
+                <span>✓ 조치 완료 기록됨 (브라우저 저장)</span>
+                <button type="button" class="ac-reopen" onclick="event.stopPropagation(); reopenAlert(${item.id})">기록 되돌리기</button>
+              </div>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 조치 완료 '기록' (상태 변경 + 저장)
+    function markAlertDone(id) {
+      const item = alertList.find(a => a.id === id);
+      if (!item || item.resolved) return;
+      item.resolved = true;
+      item.status = '조치 완료';
+      item.autoResponse = '현장 안내방송 송출 및 안전조치 이행 확인 완료';
+      saveResolvedMap();
+
+      if (activeCam === item.camIdx) {
+        previewMode = false;
+        syncViewportHud();
+        renderAlertCards();
+        updateSceneAnimations(0.016);
+        captureActiveSnapshot(item);
+        updateEduCard(item);
+      } else {
+        selectCamera(item.camIdx);
+      }
+      showToast(`${cameraScenarios[item.camIdx].shortName} 구역 조치 완료가 기록되어 KPI에 반영되었습니다.`);
+    }
+
+    function reopenAlert(id) {
+      const item = alertList.find(a => a.id === id);
+      if (!item || !item.resolved) return;
+      const ok = window.confirm('이 구역의 조치 완료 기록을 되돌릴까요?\n\nKPI 완료율이 다시 낮아지며, 화면에 위험 시나리오가 다시 표시됩니다.');
+      if (!ok) return;
+      item.resolved = false;
+      item.status = '즉시 확인 필요';
+      item.autoResponse = cameraScenarios[item.camIdx].autoAction;
+      saveResolvedMap();
+      selectCamera(item.camIdx);
+      renderAlertCards();
+      showToast('조치 완료 기록이 되돌려졌습니다.');
+    }
+
+    function updateEduCard(item) {
+      const sc = cameraScenarios[item.camIdx];
+      document.getElementById('edu-photo-time').textContent = `${item.time} 포착`;
+      document.getElementById('edu-photo-loc').textContent = `${sc.camNumber} · ${sc.shortName}`;
+      document.getElementById('edu-photo-conf').textContent = `시나리오 위험도 ${item.judgePct}`;
+      if (item.snapshot) {
+        document.getElementById('edu-photo-img').src = item.snapshot;
+      }
+      document.getElementById('edu-what-title').textContent = item.title;
+      document.getElementById('edu-what-desc').textContent = sc.whatDesc;
+      document.getElementById('edu-rules-list').innerHTML = sc.rules.map(r => `<li>${vEsc(r)}</li>`).join('');
+    }
+
+    function copyEduScript() {
+      const item = alertList[activeCam];
+      const sc = cameraScenarios[activeCam];
+      const text = `[SafeNet Vision 3D · 작업 전 5분 안전교육 (TBM) 시연용 - ${sc.zoneName}]\n` +
+        `• 일자: ${vTodayKo()} (가상 시나리오)\n` +
+        `• 무엇이 위험했나요?: ${item.title} (시나리오 위험도 ${item.judgePct})\n` +
+        `• 오늘 꼭 지켜야 할 3가지 약속:\n${sc.rules.join('\n')}\n` +
+        `※ 본 내용은 취업 포트폴리오 시연용 가상 자료이며 실제 기관·학교의 공식 안전 기록이 아닙니다.`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('5분 안전교육 안내 문구가 복사되었습니다.'); }
+      catch (e) { showToast('안내 문구 복사에 실패했습니다.', true); }
+      document.body.removeChild(ta);
+    }
+
+    function openEduPrintModal() {
+      const item = alertList[activeCam];
+      const sc = cameraScenarios[activeCam];
+      captureActiveSnapshot(item);
+      const imgUrl = item.snapshot || '';
+      const viewStateLabel = (item.resolved || previewMode) ? '안전 개선 상태 미리보기/기록' : '위험 시나리오';
+
+      document.getElementById('edu-print-area').innerHTML = `
+        <div class="tbm-head">
+          <div>
+            <div class="tbm-kicker">SafeNet Vision 3D · 3D 시나리오 시뮬레이션 (시연용 가상 자료)</div>
+            <h2 id="eduPrintTitle" class="tbm-title">작업 전 5분 안전교육 (TBM) 일지 (시연용)</h2>
+            <div class="tbm-meta">대상 구역: <strong>${vEsc(sc.zoneName)} (${vEsc(sc.camNumber)})</strong> | 일자: <strong>${vTodayKo()}</strong> | 화면 상태: <strong>${vEsc(viewStateLabel)}</strong></div>
+          </div>
+          <table class="tbm-approval">
+            <tr>
+              <th rowspan="2">결<br/>재</th>
+              <th>교육 진행자</th>
+              <th>안전관리자</th>
+            </tr>
+            <tr class="h-sign">
+              <td>(서명)</td>
+              <td class="ok">확인완료</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="tbm-snap">
+          <div>
+            <div class="tbm-snap-cap">[3D 시나리오 스냅샷 (가상)]</div>
+            ${imgUrl ? `<img src="${imgUrl}" alt="3D 시나리오 스냅샷" />` : '<div class="empty-state">스냅샷을 표시할 수 없습니다.</div>'}
+          </div>
+          <div class="tbm-snap-meta">
+            <div><span class="lbl">포착 시각 및 위치</span><strong>${vEsc(item.time)} · ${vEsc(sc.zoneName)}</strong></div>
+            <div><span class="lbl">시나리오 위험 유형</span><strong style="color: var(--rose-700);">${vEsc(item.title)} (시나리오 위험도 ${vEsc(item.judgePct)})</strong></div>
+            <div><span class="lbl">상황 분석 요약 (가상 시나리오)</span><p style="color: var(--slate-700); margin-top: 2px; line-height: 1.6;">${vEsc(sc.whatDesc)}</p></div>
+          </div>
+        </div>
+
+        <div class="tbm-rules-box">
+          <h4>오늘 꼭 지켜야 할 3가지 핵심 안전수칙</h4>
+          <ul>${sc.rules.map(r => `<li>${vEsc(r)}</li>`).join('')}</ul>
+        </div>
+
+        <div class="tbm-attend">
+          <div class="tbm-attend-cap">참석자 확인 서명부 (작업·실험 전 위 안전수칙을 숙지하고 준수할 것을 확인합니다)</div>
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 52px;">번호</th>
+                <th>소속 / 학과·실험실</th>
+                <th>성명</th>
+                <th>안전수칙 숙지 여부</th>
+                <th style="width: 110px;">서명</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="row"><td>1</td><td></td><td></td><td>□ 확인 완료</td><td></td></tr>
+              <tr class="row"><td>2</td><td></td><td></td><td>□ 확인 완료</td><td></td></tr>
+              <tr class="row"><td>3</td><td></td><td></td><td>□ 확인 완료</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tbm-foot">
+          <span><b>※ 본 일지는 취업 포트폴리오 시연용 가상 시나리오로 작성된 샘플이며, 실제 기관·학교의 공식 안전 기록이 아닙니다.</b></span>
+          <span>작성자: 장지석 · github.com/jiseok8250</span>
+        </div>
+      `;
+
+      const modal = document.getElementById('edu-print-modal');
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeEduPrintModal() {
+      const modal = document.getElementById('edu-print-modal');
+      if (!modal) return;
+      modal.classList.remove('open');
+      if (!document.querySelector('.modal.open')) document.body.style.overflow = '';
+    }
+
+    let toastTimer = null;
+    function showToast(msg, isWarn) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.toggle('is-warn', !!isWarn);
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    function updateClocks() {
+      const now = new Date();
+      const hms = `${vPad2(now.getHours())}:${vPad2(now.getMinutes())}:${vPad2(now.getSeconds())}`;
+      const ymd = `${now.getFullYear()}-${vPad2(now.getMonth() + 1)}-${vPad2(now.getDate())}`;
+      const hc = document.getElementById('header-clock');
+      const ct = document.getElementById('hud-cam-time');
+      if (hc) hc.textContent = `${ymd} ${hms}`;
+      if (ct) ct.textContent = hms;
+    }
+
+    function showWebGLFallback() {
+      const container = document.getElementById('webgl-container');
+      if (!container) return;
+      container.innerHTML = '<div class="webgl-fallback">이 브라우저 환경에서는 3D 그래픽(WebGL)을 표시할 수 없습니다.<br/>우측 알림 카드와 TBM 일지 기능은 그대로 사용할 수 있습니다.</div>';
+    }
+
+    function initVision() {
+      try {
+        initThreeEngine();
+      } catch (err) {
+        console.error('3D init failed', err);
+        renderer = null;
+        showWebGLFallback();
+      }
+
+      updateAngleButtonStyles();
+      updateModeButtonStyles();
+      updateToggleButtonStyles();
+      syncViewportHud();
+      renderAlertCards();
+      updateClocks();
+      setInterval(updateClocks, 1000);
+
+      const modal = document.getElementById('edu-print-modal');
+      if (modal) {
+        modal.addEventListener('click', e => { if (e.target === modal) closeEduPrintModal(); });
+      }
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeEduPrintModal(); });
+
+      if (renderer) {
+        updateSceneAnimations(0.35);
+        applyCameraPose(0);
+        captureActiveSnapshot(alertList[0]);
+        updateEduCard(alertList[0]);
+        requestAnimationFrame(animateLoop);
+      } else {
+        updateEduCard(alertList[0]);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initVision);
+    } else {
+      initVision();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafePass — 한·영·베 3개 국어 안전 브리핑 &amp; 디지털 작업허가(PTW) | 장지석 EHS 포트폴리오</title>
+  <meta name="description" content="한국어·영어·베트남어 3개 국어 현장 안전 브리핑, 필수 보호구·안전조치 3종 확인, 서명 캔버스와 발급번호·유효기간이 있는 디지털 작업허가(PTW) 발급 및 QR 딥링크 (시연용 가상 시나리오)." />
+  <meta name="theme-color" content="#0b1424" />
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://jiseok8250.github.io/safety-portfolio/safepass/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="장지석 · EHS Safety Portfolio" />
+  <meta property="og:title" content="SafePass — 한·영·베 3개 국어 안전 브리핑 &amp; 디지털 작업허가(PTW)" />
+  <meta property="og:description" content="6개 작업구역 × 한국어·영어·베트남어 안전 브리핑, 3종 보호구·안전조치 확인, 캔버스 서명 기반 디지털 작업허가(PTW) 발급과 QR 딥링크." />
+  <meta property="og:url" content="https://jiseok8250.github.io/safety-portfolio/safepass/" />
+  <meta property="og:image" content="https://jiseok8250.github.io/safety-portfolio/assets/og-image.png" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="../assets/base.css" />
+  <style>
+    body {
+      background:
+        radial-gradient(900px 480px at 16% -8%, rgba(16, 185, 129, .13), transparent 60%),
+        radial-gradient(760px 420px at 92% 4%, rgba(245, 158, 11, .08), transparent 62%),
+        #070d18;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+    .hidden { display: none !important; }
+
+    .page-shell { max-width: 1280px; margin: 0 auto; padding: 24px 20px 0; }
+
+    /* ---------- App header ---------- */
+    .app-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding-bottom: 18px; border-bottom: 1px solid rgba(148, 163, 184, .16);
+    }
+    .app-brand { display: flex; align-items: center; gap: 13px; min-width: 0; }
+    .app-logo {
+      width: 46px; height: 46px; border-radius: 14px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(140deg, var(--emerald-500), #0f766e);
+      box-shadow: 0 12px 26px -14px rgba(16, 185, 129, .95);
+    }
+    .app-head h1 { font-size: clamp(18px, 2.2vw, 23px); font-weight: 800; letter-spacing: -0.03em; color: #fff; line-height: 1.3; }
+    .app-head .sub { font-size: 12px; color: var(--slate-400); margin-top: 3px; line-height: 1.5; }
+    .head-right { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .lock-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 7px 13px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      background: rgba(127, 29, 29, .4); border: 1px solid rgba(248, 113, 113, .5); color: #fca5a5;
+      transition: background-color .2s, border-color .2s, color .2s;
+    }
+    .lock-pill.unlocked { background: rgba(20, 83, 45, .5); border-color: rgba(74, 222, 128, .55); color: #86efac; }
+    .lock-dot { width: 8px; height: 8px; border-radius: 50%; background: #f87171; flex-shrink: 0; }
+    .lock-pill.unlocked .lock-dot { background: #4ade80; }
+    .lang-bar { display: flex; gap: 3px; background: #081120; padding: 3px; border-radius: 11px; border: 1px solid rgba(148, 163, 184, .2); }
+    .lang-btn { background: transparent; border: 0; color: var(--slate-400); font-size: 12px; font-weight: 800; padding: 6px 10px; border-radius: 8px; transition: background-color .15s, color .15s; }
+    .lang-btn:hover { color: #fff; }
+    .lang-btn.active { background: var(--emerald-500); color: #052e16; }
+
+    /* ---------- Zone tabs ---------- */
+    .zone-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(152px, 1fr)); gap: 8px; margin: 18px 0; }
+    .zone-tab {
+      background: rgba(13, 24, 43, .92); border: 1px solid rgba(148, 163, 184, .18); color: var(--slate-200);
+      padding: 10px 12px; border-radius: 13px; font-size: 12.5px; font-weight: 800;
+      text-align: left; display: flex; align-items: center; gap: 8px;
+      transition: border-color .15s, background-color .15s, box-shadow .15s;
+    }
+    .zone-tab:hover { border-color: var(--emerald-500); }
+    .zone-tab.active { background: rgba(16, 185, 129, .13); border-color: var(--emerald-500); box-shadow: 0 0 0 1px rgba(16, 185, 129, .28); color: #fff; }
+
+    /* ---------- Layout ---------- */
+    .main-grid { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+    .stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    .panel {
+      background: rgba(13, 24, 43, .92);
+      border: 1px solid rgba(148, 163, 184, .17);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 44px -32px rgba(0, 0, 0, .8);
+    }
+    .media-card { overflow: hidden; padding: 0; }
+
+    /* ---------- Briefing visual ---------- */
+    .visual-stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #060c17; overflow: hidden; }
+    .visual-stage svg { width: 100%; height: 100%; display: block; }
+    .visual-badge {
+      position: absolute; top: 12px; left: 12px; z-index: 2;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+      background: rgba(2, 6, 23, .72); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, .3);
+      backdrop-filter: blur(4px);
+    }
+    .visual-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--amber-400); }
+    .stage-body { padding: 16px 18px 18px; border-top: 1px solid rgba(148, 163, 184, .14); display: flex; flex-direction: column; gap: 10px; }
+    .stage-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .zone-title { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .risk-pill { font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: rgba(245, 158, 11, .13); color: #fbbf24; border: 1px solid rgba(245, 158, 11, .3); }
+    .summary-text { font-size: 13px; color: #cbd5e1; line-height: 1.68; }
+    .fact-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fact-chip { font-size: 11px; font-weight: 700; color: #a7f3d0; background: rgba(16, 185, 129, .09); border: 1px solid rgba(16, 185, 129, .25); padding: 4px 9px; border-radius: 8px; line-height: 1.45; }
+    .video-note { font-size: 11px; color: var(--slate-400); line-height: 1.6; padding-top: 10px; border-top: 1px dashed rgba(148, 163, 184, .2); }
+    .video-note a { color: #6ee7b7; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
+
+    /* ---------- Panels ---------- */
+    .panel-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .panel-title { font-size: 15.5px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .counter-pill { font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; background: rgba(127, 29, 29, .4); border: 1px solid rgba(248, 113, 113, .5); color: #fca5a5; }
+    .counter-pill.done { background: rgba(20, 83, 45, .5); border-color: rgba(74, 222, 128, .55); color: #86efac; }
+    .panel-desc { font-size: 12px; color: var(--slate-400); margin-bottom: 12px; line-height: 1.6; }
+    .progress-track { width: 100%; height: 5px; background: #172238; border-radius: 999px; overflow: hidden; margin-bottom: 14px; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #34d399, #22c55e); transition: width .2s ease; }
+    .ppe-cards { display: flex; flex-direction: column; gap: 9px; }
+    .ppe-item {
+      background: #101d33; border: 1px solid rgba(148, 163, 184, .17); border-radius: 14px;
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer; transition: border-color .15s, background-color .15s; user-select: none;
+    }
+    .ppe-item:hover { border-color: #3b82f6; background: #12223d; }
+    .ppe-item.checked { border-color: rgba(74, 222, 128, .45); background: rgba(20, 83, 45, .26); }
+    .ppe-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .ppe-icon-box { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; background: #0a1324; border: 1px solid rgba(148, 163, 184, .18); flex-shrink: 0; }
+    .ppe-name { font-size: 13.5px; font-weight: 800; color: #f1f5f9; line-height: 1.4; }
+    .ppe-sub { font-size: 11.5px; color: var(--slate-400); margin-top: 2px; line-height: 1.5; }
+    .check-circle { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #475569; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; color: transparent; flex-shrink: 0; transition: all .15s ease; }
+    .ppe-item.checked .check-circle { background: #22c55e; border-color: #22c55e; color: #052e16; }
+
+    /* ---------- PTW form / signature ---------- */
+    .ptw-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 13px; }
+    .ptw-title { font-size: 15px; font-weight: 800; color: #6ee7b7; letter-spacing: -0.01em; }
+    .ptw-tag { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 6px; background: rgba(148, 163, 184, .12); border: 1px solid rgba(148, 163, 184, .2); color: #cbd5e1; letter-spacing: .04em; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    .field label { display: block; font-size: 11px; font-weight: 800; color: var(--slate-400); margin-bottom: 5px; }
+    .field input { width: 100%; background: #081120; border: 1px solid rgba(148, 163, 184, .24); border-radius: 10px; padding: 10px 12px; color: #f8fafc; font-size: 13px; outline: none; }
+    .field input::placeholder { color: #51617a; }
+    .field input:focus { border-color: var(--emerald-400); box-shadow: 0 0 0 3px rgba(16, 185, 129, .16); }
+    .sig-label-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    .sig-label-row label { font-size: 11px; font-weight: 800; color: var(--slate-400); }
+    .sig-clear-btn { border: 1px solid rgba(148, 163, 184, .26); background: rgba(255, 255, 255, .05); color: #cbd5e1; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 8px; }
+    .sig-clear-btn:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+    .sig-canvas { display: block; width: 100%; aspect-ratio: 640 / 200; border-radius: 12px; background: #f8fafc; border: 1px solid rgba(148, 163, 184, .35); touch-action: none; cursor: crosshair; }
+    .sig-hint { font-size: 11px; color: var(--slate-400); margin-top: 7px; line-height: 1.5; }
+    .pass-btn {
+      width: 100%; margin-top: 13px; padding: 13px 14px; border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, .22); background: #131c31; color: #94a3b8;
+      font-size: 13px; font-weight: 800; cursor: not-allowed; transition: background-color .15s, border-color .15s, color .15s;
+      line-height: 1.4;
+    }
+    .pass-btn.ready { background: var(--emerald-500); border-color: var(--emerald-500); color: #052e16; cursor: pointer; box-shadow: 0 12px 24px -14px rgba(16, 185, 129, .9); }
+    .pass-btn.ready:hover { background: var(--emerald-400); }
+    .pass-msg { margin-top: 10px; font-size: 12.5px; color: #86efac; min-height: 18px; line-height: 1.6; }
+
+    .permit-result { margin-top: 12px; padding: 13px 14px; border-radius: 14px; background: rgba(20, 83, 45, .32); border: 1px solid rgba(74, 222, 128, .4); }
+    .pr-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .pr-id { font-size: 14px; font-weight: 800; color: #86efac; letter-spacing: .01em; }
+    .pr-meta { margin-top: 7px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; font-size: 11.5px; color: #cbd5e1; }
+    .pr-meta span b { color: #f8fafc; font-weight: 700; }
+    .pr-actions { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 11px; }
+
+    /* ---------- QR ---------- */
+    .qr-box { display: flex; align-items: center; gap: 14px; background: #101d33; border: 1px solid rgba(148, 163, 184, .17); border-radius: 14px; padding: 12px 14px; }
+    .qr-frame { width: 100px; height: 100px; background: #fff; border-radius: 11px; padding: 6px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+    .qr-frame img, .qr-frame canvas { width: 88px !important; height: 88px !important; display: block; }
+    .qr-meta { flex: 1; min-width: 0; }
+    .qr-badge { display: inline-block; font-size: 10.5px; font-weight: 800; color: #6ee7b7; background: rgba(16, 185, 129, .12); border: 1px solid rgba(16, 185, 129, .3); padding: 2px 8px; border-radius: 999px; margin-bottom: 5px; }
+    .qr-title { font-size: 13.5px; font-weight: 800; color: #fff; }
+    .qr-desc { font-size: 11.5px; color: var(--slate-400); margin-top: 2px; line-height: 1.5; }
+    .qr-url-row { margin-top: 8px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .qr-url-text { font-size: 11px; color: #cbd5e1; background: #081120; border: 1px solid rgba(148, 163, 184, .2); border-radius: 7px; padding: 4px 8px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .qr-copy-btn { background: rgba(16, 185, 129, .14); border: 1px solid rgba(16, 185, 129, .35); color: #6ee7b7; font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 7px; }
+    .qr-copy-btn:hover { background: rgba(16, 185, 129, .24); }
+
+    /* ---------- Recent issued log ---------- */
+    .log-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .log-clear { border: 0; background: transparent; color: var(--slate-400); font-size: 11px; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .log-clear:hover { color: #fca5a5; }
+    .log-list { display: flex; flex-direction: column; gap: 8px; }
+    .log-empty { padding: 16px 12px; text-align: center; font-size: 12px; color: var(--slate-500); border: 1px dashed rgba(148, 163, 184, .22); border-radius: 12px; }
+    .log-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 12px; background: #101d33; border: 1px solid rgba(148, 163, 184, .16); flex-wrap: wrap; }
+    .log-item .li-main { min-width: 0; }
+    .log-item .li-id { font-size: 12px; font-weight: 800; color: #f1f5f9; }
+    .log-item .li-sub { font-size: 11px; color: var(--slate-400); margin-top: 2px; line-height: 1.45; }
+    .log-item .li-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+    .log-status { font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .log-status.valid { background: rgba(20, 83, 45, .5); color: #86efac; border: 1px solid rgba(74, 222, 128, .4); }
+    .log-status.expired { background: rgba(127, 29, 29, .4); color: #fca5a5; border: 1px solid rgba(248, 113, 113, .4); }
+    .log-view-btn { border: 1px solid rgba(148, 163, 184, .26); background: rgba(255, 255, 255, .05); color: #cbd5e1; font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 8px; }
+    .log-view-btn:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+
+    /* ---------- Permit modal slip ---------- */
+    .permit-sheet { color: #0f172a; }
+    .ps-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; border-bottom: 2px solid #0f172a; padding-bottom: 13px; }
+    .ps-kicker { font-size: 10.5px; font-weight: 800; color: #64748b; letter-spacing: .04em; }
+    .ps-title { font-size: 21px; font-weight: 800; letter-spacing: -0.03em; color: #0f172a; margin-top: 4px; line-height: 1.3; }
+    .ps-id { display: inline-block; margin-top: 7px; font-size: 13px; font-weight: 800; color: #047857; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 4px 10px; border-radius: 8px; letter-spacing: .02em; }
+    .ps-status { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+    .ps-status.valid { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .ps-status.expired { background: #fff1f2; color: #be123c; border: 1px solid #fecdd3; }
+    .ps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border: 1px solid #cbd5e1; border-radius: 12px; overflow: hidden; margin-top: 14px; }
+    .ps-cell { padding: 10px 13px; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; }
+    .ps-cell:nth-child(2n) { border-right: 0; }
+    .ps-cell:nth-last-child(-n+2) { border-bottom: 0; }
+    .ps-cell span { display: block; font-size: 10.5px; font-weight: 700; color: #64748b; margin-bottom: 2px; }
+    .ps-cell b { font-size: 12.5px; font-weight: 800; color: #0f172a; line-height: 1.45; word-break: break-word; }
+    .ps-section { margin-top: 14px; }
+    .ps-section-title { font-size: 11px; font-weight: 800; color: #334155; margin-bottom: 6px; }
+    .ps-checks { display: flex; flex-direction: column; gap: 5px; }
+    .ps-checks li { display: flex; align-items: flex-start; gap: 8px; font-size: 12px; font-weight: 600; color: #1e293b; line-height: 1.5; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 7px 10px; }
+    .ps-checks li .ic { flex-shrink: 0; }
+    .ps-checks li .tick { margin-left: auto; color: #047857; font-weight: 900; flex-shrink: 0; }
+    .ps-sign-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .ps-sign-box { border: 1px solid #cbd5e1; border-radius: 12px; padding: 11px 13px; min-height: 128px; display: flex; flex-direction: column; }
+    .ps-sign-box img { width: 100%; max-height: 86px; object-fit: contain; object-position: left center; margin: 4px 0; }
+    .ps-sign-name { font-size: 12px; font-weight: 800; color: #0f172a; margin-top: auto; }
+    .ps-approver { font-size: 14px; font-weight: 800; color: #0f172a; margin-top: 14px; }
+    .ps-approver-line { font-size: 11px; color: #64748b; margin-top: auto; padding-top: 16px; border-top: 1px dashed #cbd5e1; }
+    .ps-foot { margin-top: 16px; padding-top: 10px; border-top: 1px solid #e2e8f0; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 10.5px; color: #64748b; line-height: 1.55; }
+    .ps-foot b { color: #334155; }
+
+    @media print {
+      body { background: #fff !important; }
+      body * { visibility: hidden !important; }
+      #permit-modal, #permit-modal * { visibility: visible !important; }
+      #permit-modal {
+        position: absolute !important; inset: 0 auto auto 0 !important;
+        display: flex !important; width: 100% !important; height: auto !important;
+        padding: 0 !important; background: #fff !important; overflow: visible !important;
+        align-items: flex-start !important; justify-content: flex-start !important;
+        backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+      }
+      #permit-modal .modal-card { max-width: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; animation: none !important; }
+      #permit-modal .modal-body { padding: 0 !important; }
+      #permit-modal .no-print { display: none !important; }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 960px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-shell { padding: 16px 12px 0; }
+      .panel { padding: 15px; }
+      .stage-body { padding: 14px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .pr-meta { grid-template-columns: 1fr; }
+      .ps-grid, .ps-sign-row { grid-template-columns: 1fr; }
+      .ps-cell { border-right: 0; }
+      .ps-cell:nth-last-child(-n+2) { border-bottom: 1px solid #e2e8f0; }
+      .ps-cell:last-child { border-bottom: 0; }
+      .qr-box { flex-direction: column; align-items: flex-start; }
+      .qr-frame { width: 112px; height: 112px; }
+      .qr-frame img, .qr-frame canvas { width: 100px !important; height: 100px !important; }
+      .head-right { width: 100%; justify-content: space-between; }
+      .zone-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="subnav no-print" aria-label="포트폴리오 프로젝트">
+    <div class="subnav-inner">
+      <a class="subnav-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.5-7 10-4-1.5-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span>장지석 · EHS Portfolio<small>SAFETY MANAGEMENT · SHE</small></span>
+      </a>
+      <div class="subnav-links">
+        <a href="../index.html">홈</a>
+        <a href="../safenet/index.html">SafeNet</a>
+        <a href="../safepass/index.html" class="is-active" aria-current="page">SafePass</a>
+        <a href="../vision/index.html">Vision 3D</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-shell">
+
+    <header class="app-head">
+      <div class="app-brand">
+        <div class="app-logo" aria-hidden="true">
+          <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h5M9 16l2 2 4-4"/></svg>
+        </div>
+        <div>
+          <h1 id="pageTitle">SafePass — 현장 안전 브리핑 &amp; 디지털 작업허가</h1>
+          <p class="sub" id="headerSub">3개 국어 안전 브리핑 · 필수 보호구/조치 3종 검증 · 디지털 작업허가(PTW)</p>
+        </div>
+      </div>
+      <div class="head-right">
+        <span class="badge badge-dark no-print">시연용 데모 · PORTFOLIO DEMO</span>
+        <span class="lock-pill" id="headerLockPill">
+          <span class="lock-dot" aria-hidden="true"></span>
+          <span id="headerLockText">잠금 / 고위험 (0/3)</span>
+        </span>
+        <div class="lang-bar" role="group" aria-label="언어 선택 / Language / Ngôn ngữ">
+          <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="vi">Tiếng Việt</button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="zone-tabs" id="zoneTabs" aria-label="위험 구역 선택"></nav>
+
+    <main class="main-grid">
+      <!-- 좌측: 안전 브리핑 다이어그램 -->
+      <section class="panel media-card" aria-label="구역 안전 브리핑">
+        <div class="visual-stage">
+          <div class="visual-badge no-print"><span class="dot"></span><span id="visualBadgeText">시연용 가상 시나리오</span></div>
+          <div id="zoneVisual"></div>
+        </div>
+        <div class="stage-body">
+          <div class="stage-top">
+            <div class="zone-title" id="zoneTitle">🧪 화학·연구실</div>
+            <span class="risk-pill" id="riskLevel">핵심 위험: 산·알칼리 비산 · 유해증기</span>
+          </div>
+          <p class="summary-text" id="zoneSummary"></p>
+          <div class="fact-chips" id="zoneFacts"></div>
+          <div class="video-note">
+            <a id="legacyVideoLink" href="#" target="_blank" rel="noopener">기존 AI 생성 브리핑 영상 열기 ↗ (외부 호스팅)</a>
+            <div id="videoNoteText"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 우측: 3종 확인 · PTW 발급 · QR · 최근 발급 기록 -->
+      <div class="stack">
+
+        <section class="panel" aria-labelledby="lblTriple">
+          <div class="panel-head">
+            <div class="panel-title" id="lblTriple">필수 보호구 &amp; 안전조치 3종 확인</div>
+            <span class="counter-pill" id="tripleCounter">0 / 3</span>
+          </div>
+          <p class="panel-desc" id="lblTripleDesc">아래 3가지 항목을 모두 터치하여 검증해야 작업 개시 승인(PASS)이 활성화됩니다.</p>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+          <div class="ppe-cards" id="tripleCards"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="lblPtwTitle">
+          <div class="ptw-top">
+            <div class="ptw-title" id="lblPtwTitle">작업자 서명 및 디지털 작업허가 발급</div>
+            <span class="ptw-tag">DIGITAL PTW</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="workerName" id="lblWorkerName">작업자 성명</label>
+              <input id="workerName" type="text" placeholder="홍길동 / Nguyen" autocomplete="name" />
+            </div>
+            <div class="field">
+              <label for="workerTeam" id="lblWorkerTeam">소속 팀 / 협력사</label>
+              <input id="workerTeam" type="text" placeholder="분석1팀 / 시공A반" autocomplete="organization" />
+            </div>
+            <div class="field" style="grid-column: 1 / -1;">
+              <label for="approverName" id="lblApprover">승인자 (안전관리자)</label>
+              <input id="approverName" type="text" placeholder="안전관리자 / Safety Manager" />
+            </div>
+          </div>
+
+          <div>
+            <div class="sig-label-row">
+              <label for="signaturePad" id="lblSignature">작업자 서명 (터치 또는 마우스로 서명)</label>
+              <button type="button" class="sig-clear-btn" id="sigClearBtn" onclick="clearSignature()">서명 지우기</button>
+            </div>
+            <canvas id="signaturePad" class="sig-canvas" width="640" height="200" aria-label="작업자 서명 입력란"></canvas>
+            <div class="sig-hint" id="lblSignatureHint">서명란에 직접 서명해야 PASS 발급이 활성화됩니다.</div>
+          </div>
+
+          <button class="pass-btn" id="passBtn" type="button" disabled>🔒 필수 항목 3종을 모두 체크해주세요</button>
+          <div class="pass-msg" id="passMsg" role="status" aria-live="polite"></div>
+
+          <div class="permit-result hidden" id="permitResult">
+            <div class="pr-head">
+              <b class="pr-id" id="permitResultId">PTW-</b>
+              <span class="log-status valid" id="permitResultStatus">유효</span>
+            </div>
+            <div class="pr-meta" id="permitResultMeta"></div>
+            <div class="pr-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="btnPrintPermit" onclick="openPermitModal(lastIssuedPermit)">🖨 작업허가서 인쇄 / PDF</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="btnNewIssue" onclick="prepareNewIssuance()">다른 작업자 발급</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="현장 QR">
+          <div class="qr-box">
+            <div class="qr-frame" id="qrContainer" aria-label="현장 접속용 QR 코드"></div>
+            <div class="qr-meta">
+              <span class="qr-badge" id="lblQrBadge">현장 QR 시나리오</span>
+              <div class="qr-title" id="lblQrTitle">스마트폰으로 스캔해 모바일 체험</div>
+              <div class="qr-desc" id="lblQrDesc">현재 구역 안전 브리핑과 3종 체크리스트·PTW를 모바일 화면에서 바로 열 수 있습니다.</div>
+              <div class="qr-url-row">
+                <span class="qr-url-text" id="qrUrlText"></span>
+                <button type="button" class="qr-copy-btn" id="qrCopyBtn">링크 복사</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="최근 발급 기록">
+          <div class="log-head">
+            <div>
+              <div class="panel-title" id="lblRecentTitle" style="font-size: 14.5px;">최근 발급 기록</div>
+              <p class="card-sub" id="lblRecentDesc" style="color: var(--slate-400); margin-top: 2px;">이 브라우저(localStorage)에 저장된 최근 발급 내역입니다.</p>
+            </div>
+            <button type="button" class="log-clear" id="logClearBtn" onclick="clearPermitLog()">기록 지우기</button>
+          </div>
+          <div class="log-list" id="recentLogList"></div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= 작업허가서 인쇄 모달 (scroll-safe) ================= -->
+  <div id="permit-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="permitModalTitle">
+    <div class="modal-card" style="max-width: 860px;">
+      <div class="modal-head no-print">
+        <span class="badge badge-emerald" id="permitModalBadge">디지털 작업허가서 (PTW) · 시연용</span>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnModalPrint" onclick="window.print()">인쇄 / PDF 저장</button>
+          <button type="button" class="btn btn-soft btn-sm" id="btnModalClose" onclick="closePermitModal()">닫기</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div id="permit-print-area" class="permit-sheet"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite">
+    <span class="dot"></span>
+    <span id="toast-msg">알림</span>
+  </div>
+
+  <footer class="site-footer no-print">
+    <div class="site-footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">장지석 <span>·</span> SafePass — 3개 국어 안전 브리핑 &amp; 디지털 작업허가(PTW)</div>
+          <div class="footer-links">
+            <a href="https://github.com/jiseok8250" target="_blank" rel="noopener">github.com/jiseok8250</a>
+            <a href="mailto:wkdwltjr4@gmail.com">wkdwltjr4@gmail.com</a>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="포트폴리오 바로가기">
+          <a href="../index.html">포트폴리오 홈</a>
+          <a href="../safenet/index.html">SafeNet</a>
+          <a href="../vision/index.html">Vision 3D</a>
+        </nav>
+      </div>
+      <p class="footer-disclaimer">본 포트폴리오의 데이터·시나리오·영상은 취업 포트폴리오 시연용 가상 자료이며, 실제 기관·학교의 공식 안전 기록이 아닙니다.</p>
+      <div class="footer-copy">ⓒ 2027 장지석. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script src="../assets/vendor/qrcode.min.js"></script>
+  <script>
+    const ZONES = [
+      {
+        id: "chemical",
+        icon: "🧪",
+        video: "videos/01_chemical_lab.mp4",
+        name: { ko: "화학·연구실", en: "Chemical & R&D Lab", vi: "Phòng thí nghiệm Hóa chất" },
+        risk: {
+          ko: "핵심 위험: 산·알칼리 비산 · 유해증기 · 폐액 혼적 · 봄베 전도 · 가열·전기",
+          en: "Key Hazards: Chemical Splash · Fumes · Waste Mixing · Cylinder Tip-Over · Heat/Shock",
+          vi: "Nguy cơ chính: Bắn hóa chất · Khí độc · Trộn chất thải · Đổ bình khí · Nhiệt/Điện"
+        },
+        summary: {
+          ko: "작업 전 MSDS·세안기·비상샤워기·소화기 위치를 확인하고, 흄후드 풍속/개구면, 시약·폐액 혼적 금지, 봄베 고정 및 가열·전기·배선 안전을 점검합니다.",
+          en: "Check MSDS, eyewash, shower, and fire extinguisher before work; inspect fume hood, waste segregation, cylinder restraints, and heating/electrical safety.",
+          vi: "Kiểm tra MSDS, vòi rửa mắt, vòi tắm khẩn cấp và bình chữa cháy; kiểm tra tủ hút, phân loại chất thải, bình khí và an toàn nhiệt/điện."
+        },
+        triple: {
+          ko: [
+            {
+              icon: "🥽",
+              title: "화학물질용 보안경 & 내화학 보호구",
+              sub: "MSDS 확인 · 니트릴/네오프렌 장갑·실험복 · 세안기/비상샤워기·소화기 위치"
+            },
+            {
+              icon: "🧪",
+              title: "흄후드 · 시약/폐액 분리 · 봄베 고정",
+              sub: "흄후드 개구면·배기 점검 · 산/알칼리/유기폐액 혼적 금지 · 고압가스 이중 체인 체결"
+            },
+            {
+              icon: "🔥",
+              title: "가열기기·전기배선 & 환기/라벨링",
+              sub: "핫플레이트·오븐 과열/단열 확인 · 콘센트/멀티탭·전선 피복 · 시약/폐액 용기 라벨"
+            }
+          ],
+          en: [
+            {
+              icon: "🥽",
+              title: "Splash Goggles & Chemical PPE / Emergency Gear",
+              sub: "Check MSDS · Nitrile/neoprene gloves & lab coat · Eyewash, shower & extinguisher"
+            },
+            {
+              icon: "🧪",
+              title: "Fume Hood · Waste Segregation · Cylinder Tie",
+              sub: "Hood sash/airflow · No acid/alkali/organic waste mixing · Dual cylinder restraint"
+            },
+            {
+              icon: "🔥",
+              title: "Heating/Electrical Safety & Labeling",
+              sub: "Hotplate/oven heat control · Cord/outlet check · Clear chemical & waste labels"
+            }
+          ],
+          vi: [
+            {
+              icon: "🥽",
+              title: "Kính chống bắn · BHLĐ hóa chất & Thiết bị khẩn cấp",
+              sub: "Xem MSDS · Găng nitrile/neoprene & áo choàng · Vòi rửa mắt, tắm & bình chữa cháy"
+            },
+            {
+              icon: "🧪",
+              title: "Tủ hút · Phân loại chất thải · Cố định bình khí",
+              sub: "Cửa/quạt tủ hút · Không trộn lẫn chất thải · Cố định kép bình khí nén"
+            },
+            {
+              icon: "🔥",
+              title: "An toàn nhiệt/điện & Nhãn hóa chất/chất thải",
+              sub: "Bếp đun/tủ sấy · Dây điện/ổ cắm an toàn · Dán nhãn rõ ràng cho hóa chất & chất thải"
+            }
+          ]
+        }
+      },
+      {
+        id: "construction",
+        icon: "🏗️",
+        video: "videos/02_construction.mp4",
+        name: { ko: "건설·토목", en: "Construction & Civil", vi: "Xây dựng & Hạ tầng" },
+        risk: {
+          ko: "핵심 위험: 고소 추락 · 낙하물 · 중장비 협착",
+          en: "Key Hazards: Falls from Height · Falling Objects · Struck-By",
+          vi: "Nguy cơ chính: Ngã cao · Vật rơi · Va chạm máy móc"
+        },
+        summary: {
+          ko: "개구부 및 비계 작업 시 안전난간과 안전대 고리 체결을 최우선으로 확인하고, 작업 반경 내 신호수를 배치합니다.",
+          en: "Inspect guardrails and harness tie-off points before working at height, and station signalers within equipment zones.",
+          vi: "Kiểm tra lan can an toàn và móc dây đai trước khi làm việc trên cao, bố trí người cảnh giới khu vực máy móc."
+        },
+        triple: {
+          ko: [
+            { icon: "⛑️", title: "안전모 (턱끈 체결 필수)", sub: "낙하·비래물 방어 · 턱끈 고정 상태 확인" },
+            { icon: "🪢", title: "안전대 (그네식 · 이중고리)", sub: "2m 이상 고소작업 시 생명줄·앵커 체결" },
+            { icon: "🦺", title: "고시인성 조끼 & 안전화", sub: "중장비 동선 식별 및 발끝 보호 점검" }
+          ],
+          en: [
+            { icon: "⛑️", title: "Safety Helmet (Chin Strap Fastened)", sub: "Impact/falling object protection · Secure strap" },
+            { icon: "🪢", title: "Full-Body Harness (Double Lanyard)", sub: "Anchor tie-off for work at height >= 2m" },
+            { icon: "🦺", title: "Hi-Vis Vest & Safety Boots", sub: "Equipment visibility and toe/sole protection" }
+          ],
+          vi: [
+            { icon: "⛑️", title: "Mũ bảo hộ (Cài quai cằm)", sub: "Chống vật rơi · Kiểm tra quai cài chắc chắn" },
+            { icon: "🪢", title: "Dây đai toàn thân (Móc kép)", sub: "Móc neo khi làm việc trên cao >= 2m" },
+            { icon: "🦺", title: "Áo phản quang & Giày bảo hộ", sub: "Nhận diện máy móc và bảo vệ bàn chân" }
+          ]
+        }
+      },
+      {
+        id: "loto",
+        icon: "⚙️",
+        video: "videos/03_loto_manufacturing.mp4",
+        name: { ko: "제조·설비 LOTO", en: "Manufacturing & LOTO", vi: "Sản xuất & Khóa LOTO" },
+        risk: {
+          ko: "핵심 위험: 설비 불시 가동 · 회전체 협착 · 잔류 에너지",
+          en: "Key Hazards: Unexpected Startup · Entanglement · Stored Energy",
+          vi: "Nguy cơ chính: Khởi động bất ngờ · Kẹt cuốn · Năng lượng dư"
+        },
+        summary: {
+          ko: "설비 정비·청소 전 주전원과 유·공압 밸브를 차단한 뒤 개인 잠금장치(Lock)와 경고표지(Tag)를 부착하고 무에너지 상태를 검증합니다.",
+          en: "Isolate main power and pneumatic/hydraulic valves, apply personal Lock & Tag, and verify zero-energy state.",
+          vi: "Ngắt nguồn điện và van khí/thủy lực, gắn khóa cá nhân (Lock) và thẻ cảnh báo (Tag), xác nhận không năng lượng."
+        },
+        triple: {
+          ko: [
+            { icon: "🔒", title: "개인 잠금장치(Lock) & 경고표지(Tag)", sub: "전원·밸브 차단 후 본인 자물쇠·표지 부착" },
+            { icon: "⚡", title: "잔류 에너지 방출 & 무에너지 검증", sub: "공압·전하 배출 후 Try-Out 기동 불능 확인" },
+            { icon: "🧤", title: "보안경 & 절단방지 보호장갑", sub: "정비 구간 날카로운 부위·이물질 비산 대비" }
+          ],
+          en: [
+            { icon: "🔒", title: "Personal Lock & Warning Tag", sub: "Attach individual lock/tag after energy isolation" },
+            { icon: "⚡", title: "Energy Bleed & Zero-Energy Try-Out", sub: "Release residual energy and verify zero start" },
+            { icon: "🧤", title: "Safety Glasses & Cut-Resistant Gloves", sub: "Protect eyes and hands during maintenance" }
+          ],
+          vi: [
+            { icon: "🔒", title: "Khóa cá nhân (Lock) & Thẻ cảnh báo (Tag)", sub: "Gắn khóa và thẻ sau khi ngắt nguồn/van" },
+            { icon: "⚡", title: "Xả năng lượng dư & Kiểm tra không điện", sub: "Xả áp/điện tích và thử nút khởi động" },
+            { icon: "🧤", title: "Kính bảo hộ & Găng chống cắt", sub: "Bảo vệ mắt và tay khi bảo trì thiết bị" }
+          ]
+        }
+      },
+      {
+        id: "logistics",
+        icon: "🚜",
+        video: "videos/04_logistics_forklift.mp4",
+        name: { ko: "물류·지게차", en: "Logistics & Forklift", vi: "Kho vận & Xe nâng" },
+        risk: {
+          ko: "핵심 위험: 지게차 충돌 · 화물 붕괴 · 후진 시야 사각",
+          en: "Key Hazards: Forklift Collision · Load Collapse · Blind Spots",
+          vi: "Nguy cơ chính: Va chạm xe nâng · Đổ hàng · Điểm mù lùi xe"
+        },
+        summary: {
+          ko: "보행자 통로와 지게차 주행 동선을 명확히 분리하고, 교차로 일시정지·전후방 경광등 및 좌석 안전띠 착용을 준수합니다.",
+          en: "Separate pedestrian walkways from forklift lanes, stop at intersections, and ensure beacons and seatbelts are used.",
+          vi: "Tách biệt lối đi bộ và làn xe nâng, dừng quan sát tại giao lộ, bật đèn cảnh báo và thắt dây an toàn."
+        },
+        triple: {
+          ko: [
+            { icon: "🚧", title: "보행자 동선 분리 & 유도자 배치", sub: "지게차 작업 반경 진입 통제 및 신호 확인" },
+            { icon: "🚨", title: "경광등·후진경보·제동장치 점검", sub: "시야 사각 구간 서행 및 일시정지 준수" },
+            { icon: "🪖", title: "안전모 & 고시인성 조끼 착용", sub: "운전자 안전띠 및 현장 작업자 시인성 확보" }
+          ],
+          en: [
+            { icon: "🚧", title: "Walkway Separation & Spotter", sub: "Keep clear of forklift swing/travel radius" },
+            { icon: "🚨", title: "Beacon, Backup Alarm & Brake Check", sub: "Slow down at blind corners and stop at aisles" },
+            { icon: "🪖", title: "Safety Helmet & Hi-Vis Vest", sub: "Seatbelt on operator and high visibility on foot" }
+          ],
+          vi: [
+            { icon: "🚧", title: "Phân làn đi bộ & Người cảnh giới", sub: "Tránh vùng hoạt động và quay đầu xe nâng" },
+            { icon: "🚨", title: "Kiểm tra đèn cảnh báo, còi lùi & phanh", sub: "Giảm tốc ở góc khuất và dừng tại giao lộ" },
+            { icon: "🪖", title: "Mũ bảo hộ & Áo phản quang", sub: "Thắt dây an toàn lái xe và mặc áo phản quang" }
+          ]
+        }
+      },
+      {
+        id: "confined",
+        icon: "🕳️",
+        video: "videos/05_confined_space.mp4",
+        name: { ko: "밀폐공간", en: "Confined Space", vi: "Không gian hạn chế" },
+        risk: {
+          ko: "핵심 위험: 산소결핍 · 유해가스 중독 · 구조 지연",
+          en: "Key Hazards: Oxygen Deficiency · Toxic Gas · Delayed Rescue",
+          vi: "Nguy cơ chính: Thiếu oxy · Ngộ độc khí · Cứu hộ chậm trễ"
+        },
+        summary: {
+          ko: "맨홀·탱크·피트 출입 전 반드시 산소 및 유해가스 농도를 측정하고 연속 강제 환기와 외부 감시인 상주를 유지합니다.",
+          en: "Measure oxygen and toxic gas levels before entry, maintain continuous forced ventilation, and station an outside attendant.",
+          vi: "Đo nồng độ oxy và khí độc trước khi vào, duy trì thông gió cưỡng bức liên tục và bố trí người giám sát bên ngoài."
+        },
+        triple: {
+          ko: [
+            { icon: "📟", title: "출입 전 산소·유해가스 농도 측정", sub: "산소(18~23.5%)·황화수소·일산화탄소 확인" },
+            { icon: "💨", title: "연속 강제 환기 & 호흡보호구", sub: "송기마스크/공기호흡기 및 가스측정기 휴대" },
+            { icon: "👁️", title: "외부 감시인 상주 & 비상연락망", sub: "출입구 감시인 고정 배치 및 구조장비 준비" }
+          ],
+          en: [
+            { icon: "📟", title: "Pre-Entry O2 & Toxic Gas Test", sub: "Check O2 (18–23.5%), H2S, CO, and LEL" },
+            { icon: "💨", title: "Continuous Ventilation & Respirator", sub: "Supplied-air/SCBA and personal gas monitor" },
+            { icon: "👁️", title: "Dedicated Attendant & Rescue Plan", sub: "Station attendant at entry with rescue gear" }
+          ],
+          vi: [
+            { icon: "📟", title: "Đo O2 & Khí độc trước khi vào", sub: "Kiểm tra O2 (18–23,5%), H2S, CO, khí cháy" },
+            { icon: "💨", title: "Thông gió liên tục & Mặt nạ cấp khí", sub: "Dùng mặt nạ cấp khí/SCBA và máy đo khí" },
+            { icon: "👁️", title: "Người giám sát ngoài & Phương án cứu hộ", sub: "Túc trực tại cửa vào và sẵn sàng thiết bị cứu hộ" }
+          ]
+        }
+      },
+      {
+        id: "hotwork",
+        icon: "⚡",
+        video: "videos/06_hotwork_electrical.mp4",
+        name: { ko: "화기·전기", en: "Hot Work & Electrical", vi: "Hàn cắt & Điện" },
+        risk: {
+          ko: "핵심 위험: 용접 불티 화재 · 감전 · 아크 화상",
+          en: "Key Hazards: Welding Spark Fire · Electric Shock · Arc Flash",
+          vi: "Nguy cơ chính: Cháy do tia lửa · Điện giật · Hồ quang điện"
+        },
+        summary: {
+          ko: "화기작업 반경 내 가연물을 제거하고 불티비산방지포와 소화기를 비치하며, 전기 작업 시 전원 차단과 절연 보호구 착용을 철저히 지킵니다.",
+          en: "Remove combustibles, deploy fire blankets and extinguishers for hot work, and de-energize circuits with insulated PPE.",
+          vi: "Di dời vật dễ cháy, trải bạt chống cháy và đặt bình chữa cháy khi hàn cắt; ngắt điện và dùng đồ cách điện."
+        },
+        triple: {
+          ko: [
+            { icon: "🧯", title: "가연물 제거 & 소화기·불티방지포", sub: "화기 반경 10m 내 인화·가연물 격리 및 비치" },
+            { icon: "🔌", title: "전원 차단 & 검전기 무전압 확인", sub: "활선 작업 금지 · 접지 및 누전차단기 점검" },
+            { icon: "🛡️", title: "용접면·방염복 또는 절연보호구", sub: "작업 특성에 맞는 차광·난연·절연 장비 착용" }
+          ],
+          en: [
+            { icon: "🧯", title: "Combustible Removal & Fire Gear", sub: "Clear within 10m · Fire blanket & extinguisher" },
+            { icon: "🔌", title: "Power Isolation & Zero-Voltage Test", sub: "No live work · Check grounding & GFCI" },
+            { icon: "🛡️", title: "Welding/FR Gear or Insulated PPE", sub: "Use arc/flame or electrical insulation PPE" }
+          ],
+          vi: [
+            { icon: "🧯", title: "Dọn vật dễ cháy & Bình chữa cháy", sub: "Trong bán kính 10m · Bạt chống cháy & bình cứu hỏa" },
+            { icon: "🔌", title: "Ngắt nguồn điện & Thử không điện", sub: "Cấm làm việc có điện · Kiểm tra tiếp địa & CB" },
+            { icon: "🛡️", title: "Mặt nạ hàn/Chống cháy hoặc Cách điện", sub: "Mang bảo hộ phù hợp hàn cắt hoặc điện" }
+          ]
+        }
+      }
+    ];
+
+    const ZONE_META = {
+      chemical: {
+        color: '#10b981',
+        facts: {
+          ko: ['흄후드 새시 30 cm 이하 · 제어풍속 0.4 m/s', 'GHS 경고표지 9종 · MSDS 사전 확인', '비상세안기·샤워기 15분 이상 세척'],
+          en: ['Fume hood sash ≤ 30 cm · face velocity 0.4 m/s', '9 GHS pictograms · Check MSDS first', 'Eyewash / shower flush for 15+ minutes'],
+          vi: ['Cửa tủ hút ≤ 30 cm · vận tốc hút 0.4 m/s', '9 nhãn GHS · Xem MSDS trước', 'Rửa mắt / tắm khẩn cấp 15 phút trở lên']
+        }
+      },
+      construction: {
+        color: '#f59e0b',
+        facts: {
+          ko: ['고소작업 2 m 이상 시 안전대 이중고리 체결', '안전모 턱끈 체결 · 낙하물 방지망', '작업 반경 내 신호수·유도자 배치'],
+          en: ['Harness double lanyard at ≥ 2 m', 'Chin strap fastened · Debris netting', 'Station signaler within work radius'],
+          vi: ['Dây đai móc kép khi làm việc ≥ 2 m', 'Cài quai mũ · Lưới chắn vật rơi', 'Bố trí người cảnh giới trong bán kính làm việc']
+        }
+      },
+      loto: {
+        color: '#3b82f6',
+        facts: {
+          ko: ['전원·유공압 차단 후 개인 Lock·Tag 부착', '잔류 에너지 방출 · Try-Out 기동 불능 확인', '정전작업 시 검전기로 무전압 확인'],
+          en: ['Isolate power/pneumatic · personal Lock & Tag', 'Bleed stored energy · Try-out zero start', 'Verify zero voltage with a tester'],
+          vi: ['Ngắt điện/khí · Gắn Lock & Tag cá nhân', 'Xả năng lượng dư · Thử khởi động không chạy', 'Kiểm tra không điện bằng bút thử']
+        }
+      },
+      logistics: {
+        color: '#06b6d4',
+        facts: {
+          ko: ['보행자 통로와 지게차 동선 분리', '교차로 일시정지 · 전후방 경광등·후진경보', '운전자 안전띠 · 보행자 고시인성 조끼'],
+          en: ['Separate walkways from forklift lanes', 'Stop at intersections · Beacons & backup alarm', 'Seatbelt for driver · Hi-vis vest for pedestrians'],
+          vi: ['Tách lối đi bộ và làn xe nâng', 'Dừng ở giao lộ · Đèn cảnh báo & còi lùi', 'Dây an toàn cho tài xế · Áo phản quang cho người đi bộ']
+        }
+      },
+      confined: {
+        color: '#f43f5e',
+        facts: {
+          ko: ['출입 전 산소 18~23.5% · H2S·CO·LEL 측정', '연속 강제 환기 · 송기마스크/SCBA', '외부 감시인 상주 · 구조장비 준비'],
+          en: ['Pre-entry O2 18–23.5% · H2S, CO, LEL', 'Continuous forced ventilation · Supplied-air/SCBA', 'Dedicated attendant · Rescue gear ready'],
+          vi: ['Đo O2 18–23,5% · H2S, CO, LEL trước khi vào', 'Thông gió cưỡng bức liên tục · Mặt nạ cấp khí/SCBA', 'Người giám sát túc trực · Thiết bị cứu hộ sẵn sàng']
+        }
+      },
+      hotwork: {
+        color: '#ef4444',
+        facts: {
+          ko: ['화기 반경 10 m 내 가연물 제거', '전원 차단 · 검전기로 무전압 확인', '용접면·방염복 또는 절연보호구 착용'],
+          en: ['Clear combustibles within 10 m', 'Power isolation · Zero-voltage check', 'Welding shield / FR clothing or insulated PPE'],
+          vi: ['Dọn vật dễ cháy trong bán kính 10 m', 'Ngắt nguồn · Kiểm tra không điện', 'Mặt nạ hàn / đồ chống cháy hoặc cách điện']
+        }
+      }
+    };
+
+    ZONES.forEach(z => {
+      Object.assign(z, ZONE_META[z.id] || {});
+      z.videoUrl = 'https://safepass-jjs.netlify.app/' + z.video;
+    });
+
+    const UI = {
+      ko: {
+        docTitle: 'SafePass — 한·영·베 3개 국어 안전 브리핑 & 디지털 작업허가(PTW) | 장지석 EHS 포트폴리오',
+        headerTitle: 'SafePass — 현장 안전 브리핑 & 디지털 작업허가',
+        sub: '3개 국어(한·영·베) 안전 브리핑 · 필수 보호구/조치 3종 검증 · 디지털 작업허가(PTW)',
+        visualBadge: '시연용 가상 시나리오 · 3개 국어 브리핑',
+        diagramTag: 'SAFETY BRIEFING · 시연용 가상 시나리오',
+        lockLocked: (n) => `잠금 / 고위험 (${n}/3)`,
+        lockReady: () => '검증 완료 / 발급 준비 (3/3)',
+        tripleTitle: '필수 보호구 & 안전조치 3종 확인',
+        tripleDesc: '아래 3가지 항목을 모두 터치하여 검증해야 작업 개시 승인(PASS)이 활성화됩니다.',
+        ptwTitle: '작업자 서명 및 디지털 작업허가 발급',
+        workerName: '작업자 성명',
+        workerTeam: '소속 팀 / 협력사',
+        approver: '승인자 (안전관리자)',
+        defaultApprover: '안전관리자 (미지정)',
+        signatureLabel: '작업자 서명 (터치 또는 마우스로 서명)',
+        signatureClear: '서명 지우기',
+        signatureHint: '서명란에 직접 서명해야 PASS 발급이 활성화됩니다.',
+        signatureCleared: '서명이 지워졌습니다.',
+        btnLocked: '🔒 필수 항목 3종을 모두 체크해주세요',
+        btnNeedInfo: '🔒 성명과 소속을 입력하면 PASS가 열립니다',
+        btnNeedSign: '🔒 서명란에 서명하면 PASS가 열립니다',
+        btnPass: '✅ 작업 개시 승인 (PASS) 발급',
+        btnIssued: '✅ 발급 완료 — 다른 작업자를 눌러 새로 발급',
+        passMsg: (name, team, zone) => `[PASS 승인 완료] ${name} (${team}) — ${zone} 구역 안전조치 3종 검증됨.`,
+        passIssued: (id) => `[PASS 발급 완료] 발급번호 ${id} · 유효기간 8시간`,
+        passIssuedToast: (id) => `작업허가 ${id}가 발급되었습니다.`,
+        permitValid: '유효', permitExpired: '만료',
+        permitResultMetaIssued: '발급 시각', permitResultMetaValid: '유효기한', permitResultMetaApprover: '승인자',
+        btnPrintPermit: '🖨 작업허가서 인쇄 / PDF',
+        btnNewIssue: '다른 작업자 발급',
+        newIssueToast: '새 작업자 서명을 준비했습니다. 서명란을 다시 서명해 주세요.',
+        qrBadge: '현장 QR 시나리오',
+        qrTitle: '스마트폰으로 스캔해 모바일 체험',
+        qrDesc: '현재 선택한 위험 구역 브리핑과 3종 체크리스트·PTW를 모바일에서 바로 열 수 있습니다.',
+        qrCopy: '링크 복사',
+        copied: '복사됨!',
+        recentTitle: '최근 발급 기록',
+        recentDesc: '이 브라우저(localStorage)에 저장된 최근 발급 내역입니다. (최대 10건)',
+        recentEmpty: '아직 발급된 작업허가가 없습니다.',
+        recentView: '허가서 보기',
+        logClear: '기록 지우기',
+        logClearConfirm: '이 브라우저에 저장된 발급 기록을 모두 삭제할까요?',
+        logCleared: '발급 기록을 지웠습니다.',
+        videoLink: '기존 AI 생성 브리핑 영상 열기 ↗ (외부 호스팅)',
+        videoNote: '영상은 외부(Netlify)에 호스팅된 기존 시연용 AI 생성 영상이며, 이 페이지는 용량이 큰 영상을 자동으로 불러오지 않습니다. 클릭할 때만 새 창에서 열립니다.',
+        permitModalBadge: '디지털 작업허가서 (PTW) · 시연용',
+        print: '인쇄 / PDF 저장',
+        close: '닫기',
+        permitTitle: '디지털 작업허가서 (PTW)',
+        permitNo: '발급번호',
+        permitIssuedAt: '발급 시각',
+        permitValidUntil: '유효기한',
+        permitZone: '작업구역',
+        permitWorker: '작업자',
+        permitTeam: '소속 / 협력사',
+        permitApprover: '승인자',
+        permitChecks: '검증된 보호구·안전조치 3종',
+        permitSign: '작업자 서명',
+        permitSignStamp: '(서명 / 확인)',
+        permitDisclaimer: '본 작업허가서는 취업 포트폴리오 시연용 가상 자료이며 법적 효력이 없습니다.',
+        permitAuthor: '작성자: 장지석 · SafePass (시연용) · github.com/jiseok8250',
+        modalSignMissing: '서명 정보가 없습니다.'
+      },
+      en: {
+        docTitle: 'SafePass — Multilingual (KO/EN/VI) Safety Briefing & Digital Permit-to-Work (PTW) | Jiseok EHS Portfolio',
+        headerTitle: 'SafePass — Field Safety Briefing & Digital PTW',
+        sub: 'KO/EN/VI Safety Briefing · 3-Point PPE/Control Check · Digital Permit-to-Work (PTW)',
+        visualBadge: 'Virtual demo scenario · Trilingual briefing',
+        diagramTag: 'SAFETY BRIEFING · VIRTUAL DEMO SCENARIO',
+        lockLocked: (n) => `LOCKED / HIGH RISK (${n}/3)`,
+        lockReady: () => 'VERIFIED / READY (3/3)',
+        tripleTitle: '3-Point Mandatory PPE & Safety Check',
+        tripleDesc: 'Tap all 3 items below to verify and unlock Permit-to-Work (PASS) approval.',
+        ptwTitle: 'Worker Sign-Off & Digital PTW Issuance',
+        workerName: 'Worker Name',
+        workerTeam: 'Department / Contractor',
+        approver: 'Approver (Safety Manager)',
+        defaultApprover: 'Safety Manager (not specified)',
+        signatureLabel: 'Worker Signature (sign with touch or mouse)',
+        signatureClear: 'Clear signature',
+        signatureHint: 'Sign in the box to enable PASS issuance.',
+        signatureCleared: 'Signature cleared.',
+        btnLocked: '🔒 Check all 3 mandatory items first',
+        btnNeedInfo: '🔒 Enter name and team to enable PASS',
+        btnNeedSign: '🔒 Sign in the box to enable PASS',
+        btnPass: '✅ Issue Work Permit (PASS)',
+        btnIssued: '✅ Issued — click \'Issue for another worker\' to issue again',
+        passMsg: (name, team, zone) => `[PASS VERIFIED] ${name} (${team}) — 3-point safety verified for ${zone}.`,
+        passIssued: (id) => `[PASS ISSUED] Permit No. ${id} · valid for 8 hours`,
+        passIssuedToast: (id) => `Work permit ${id} has been issued.`,
+        permitValid: 'VALID', permitExpired: 'EXPIRED',
+        permitResultMetaIssued: 'Issued at', permitResultMetaValid: 'Valid until', permitResultMetaApprover: 'Approver',
+        btnPrintPermit: '🖨 Print / Save Permit (PDF)',
+        btnNewIssue: 'Issue for another worker',
+        newIssueToast: 'Ready for a new worker. Please sign in the box again.',
+        qrBadge: 'FIELD QR DEMO',
+        qrTitle: 'Scan to Preview on Mobile',
+        qrDesc: 'Open this hazard zone briefing, 3-point check, and PTW flow directly on your phone.',
+        qrCopy: 'Copy link',
+        copied: 'Copied!',
+        recentTitle: 'Recent Issued Permits',
+        recentDesc: 'Stored locally in this browser (localStorage). Up to 10 records.',
+        recentEmpty: 'No permits issued yet.',
+        recentView: 'View permit',
+        logClear: 'Clear log',
+        logClearConfirm: 'Delete all locally stored permit records in this browser?',
+        logCleared: 'Permit log cleared.',
+        videoLink: 'Open legacy AI-generated briefing video ↗ (external host)',
+        videoNote: 'The legacy AI-generated demo video is hosted externally (Netlify). This page does not autoload the large video and opens it in a new tab only on click.',
+        permitModalBadge: 'Digital Permit-to-Work (PTW) · Demo',
+        print: 'Print / Save PDF',
+        close: 'Close',
+        permitTitle: 'Digital Permit-to-Work (PTW)',
+        permitNo: 'Permit No.',
+        permitIssuedAt: 'Issued at',
+        permitValidUntil: 'Valid until',
+        permitZone: 'Work Zone',
+        permitWorker: 'Worker',
+        permitTeam: 'Department / Contractor',
+        permitApprover: 'Approver',
+        permitChecks: 'Verified PPE & Safety Controls (3)',
+        permitSign: 'Worker Signature',
+        permitSignStamp: '(Sign / Verify)',
+        permitDisclaimer: 'This permit is a virtual demo for a job portfolio and has no legal effect.',
+        permitAuthor: 'Author: Jiseok Jang · SafePass (Demo) · github.com/jiseok8250',
+        modalSignMissing: 'No signature data available.'
+      },
+      vi: {
+        docTitle: 'SafePass — Hướng dẫn An toàn Đa Ngôn ngữ (KO/EN/VI) & Giấy phép Làm việc Số (PTW) | Hồ sơ Jiseok',
+        headerTitle: 'SafePass — Hướng dẫn An toàn Hiện trường & PTW Số',
+        sub: 'Hướng dẫn an toàn KO/EN/VI · Kiểm tra 3 mục BHLĐ/An toàn · Giấy phép làm việc số (PTW)',
+        visualBadge: 'Kịch bản mô phỏng · Hướng dẫn 3 ngôn ngữ',
+        diagramTag: 'SAFETY BRIEFING · KỊCH BẢN MÔ PHỎNG',
+        lockLocked: (n) => `ĐANG KHÓA / NGUY HIỂM (${n}/3)`,
+        lockReady: () => 'ĐÃ XÁC MINH / SẴN SÀNG (3/3)',
+        tripleTitle: 'Kiểm tra 3 mục BHLĐ & An toàn Bắt buộc',
+        tripleDesc: 'Chạm đủ 3 mục bên dưới để xác minh và mở khóa phê duyệt làm việc (PASS).',
+        ptwTitle: 'Ký xác nhận & Cấp Giấy phép Làm việc (PTW)',
+        workerName: 'Họ và tên người làm việc',
+        workerTeam: 'Bộ phận / Nhà thầu',
+        approver: 'Người phê duyệt (Cán bộ An toàn)',
+        defaultApprover: 'Cán bộ An toàn (chưa chỉ định)',
+        signatureLabel: 'Chữ ký người làm việc (ký bằng cảm ứng hoặc chuột)',
+        signatureClear: 'Xóa chữ ký',
+        signatureHint: 'Ký vào ô để bật cấp PASS.',
+        signatureCleared: 'Đã xóa chữ ký.',
+        btnLocked: '🔒 Vui lòng chọn đủ 3 mục bắt buộc',
+        btnNeedInfo: '🔒 Nhập tên và bộ phận để mở PASS',
+        btnNeedSign: '🔒 Ký vào ô để mở PASS',
+        btnPass: '✅ Cấp Giấy phép Làm việc (PASS)',
+        btnIssued: '✅ Đã cấp — nhấn "Cấp cho người khác" để cấp mới',
+        passMsg: (name, team, zone) => `[ĐÃ XÁC MINH PASS] ${name} (${team}) — Đã xác minh 3 mục an toàn tại ${zone}.`,
+        passIssued: (id) => `[ĐÃ CẤP PASS] Số giấy phép ${id} · hiệu lực 8 giờ`,
+        passIssuedToast: (id) => `Đã cấp giấy phép làm việc ${id}.`,
+        permitValid: 'CÒN HIỆU LỰC', permitExpired: 'HẾT HẠN',
+        permitResultMetaIssued: 'Thời gian cấp', permitResultMetaValid: 'Hiệu lực đến', permitResultMetaApprover: 'Người phê duyệt',
+        btnPrintPermit: '🖨 In / Lưu Giấy phép (PDF)',
+        btnNewIssue: 'Cấp cho người khác',
+        newIssueToast: 'Sẵn sàng cho người làm việc mới. Vui lòng ký lại vào ô.',
+        qrBadge: 'QR TẠI HIỆN TRƯỜNG',
+        qrTitle: 'Quét mã để mở trên điện thoại',
+        qrDesc: 'Mở nhanh hướng dẫn khu vực, kiểm tra 3 mục an toàn và PTW ngay trên di động.',
+        qrCopy: 'Sao chép',
+        copied: 'Đã sao chép!',
+        recentTitle: 'Giấy phép đã cấp gần đây',
+        recentDesc: 'Được lưu trong trình duyệt này (localStorage). Tối đa 10 mục.',
+        recentEmpty: 'Chưa có giấy phép nào được cấp.',
+        recentView: 'Xem giấy phép',
+        logClear: 'Xóa lịch sử',
+        logClearConfirm: 'Xóa toàn bộ lịch sử giấy phép đã lưu trong trình duyệt này?',
+        logCleared: 'Đã xóa lịch sử giấy phép.',
+        videoLink: 'Mở video hướng dẫn AI cũ ↗ (lưu trữ ngoài)',
+        videoNote: 'Video demo AI cũ được lưu trữ bên ngoài (Netlify); trang này không tự động tải video dung lượng lớn mà chỉ mở ở tab mới khi nhấp.',
+        permitModalBadge: 'Giấy phép Làm việc Số (PTW) · Bản demo',
+        print: 'In / Lưu PDF',
+        close: 'Đóng',
+        permitTitle: 'Giấy phép Làm việc Số (PTW)',
+        permitNo: 'Số giấy phép',
+        permitIssuedAt: 'Thời gian cấp',
+        permitValidUntil: 'Hiệu lực đến',
+        permitZone: 'Khu vực làm việc',
+        permitWorker: 'Người làm việc',
+        permitTeam: 'Bộ phận / Nhà thầu',
+        permitApprover: 'Người phê duyệt',
+        permitChecks: '3 mục BHLĐ & An toàn đã xác minh',
+        permitSign: 'Chữ ký người làm việc',
+        permitSignStamp: '(Ký / Xác nhận)',
+        permitDisclaimer: 'Giấy phép này chỉ là dữ liệu mô phỏng cho hồ sơ xin việc và không có hiệu lực pháp lý.',
+        permitAuthor: 'Tác giả: Jiseok Jang · SafePass (Demo) · github.com/jiseok8250',
+        modalSignMissing: 'Không có dữ liệu chữ ký.'
+      }
+    };
+
+    const LOG_KEY = 'safepass_ptw_log_v1';
+    const PERMIT_VALID_HOURS = 8;
+
+    let zoneIdx = 0;
+    let lang = 'ko';
+    let checkedState = [false, false, false];
+    let hasSignature = false;
+    let lastIssuedPermit = null;
+    let passIssuedForZone = null;
+    let modalPermit = null;
+
+    const params = new URLSearchParams(window.location.search);
+    const initZoneParam = params.get('zone');
+    if (initZoneParam) {
+      const foundIdx = ZONES.findIndex(z => z.id === initZoneParam);
+      if (foundIdx >= 0) zoneIdx = foundIdx;
+    }
+
+    const $ = id => document.getElementById(id);
+    const zoneTabsEl = $('zoneTabs');
+    const zoneVisualEl = $('zoneVisual');
+    const zoneTitleEl = $('zoneTitle');
+    const riskLevelEl = $('riskLevel');
+    const zoneSummaryEl = $('zoneSummary');
+    const zoneFactsEl = $('zoneFacts');
+    const tripleCardsEl = $('tripleCards');
+    const tripleCounterEl = $('tripleCounter');
+    const progressFillEl = $('progressFill');
+    const headerLockPillEl = $('headerLockPill');
+    const headerLockTextEl = $('headerLockText');
+    const workerNameEl = $('workerName');
+    const workerTeamEl = $('workerTeam');
+    const approverNameEl = $('approverName');
+    const passBtnEl = $('passBtn');
+    const passMsgEl = $('passMsg');
+    const qrCopyBtnEl = $('qrCopyBtn');
+    const qrContainerEl = $('qrContainer');
+    const recentLogListEl = $('recentLogList');
+    const permitResultEl = $('permitResult');
+    const sigCanvas = $('signaturePad');
+    let sigCtx = null;
+
+    function esc(v) {
+      return String(v === null || v === undefined ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    function formatDateTime(value) {
+      const d = new Date(value);
+      if (isNaN(d.getTime())) return '-';
+      return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())} ${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+    function formatTimeOnly(value) {
+      const d = new Date(value);
+      if (isNaN(d.getTime())) return '-';
+      return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`;
+    }
+
+    // =========================================================================
+    // 서명 캔버스 (HTML5 Canvas · pointer events)
+    // =========================================================================
+    let isDrawing = false;
+    let lastPoint = null;
+
+    function resetSignatureCanvas() {
+      if (!sigCtx) sigCtx = sigCanvas.getContext('2d');
+      sigCtx.fillStyle = '#f8fafc';
+      sigCtx.fillRect(0, 0, sigCanvas.width, sigCanvas.height);
+      // 서명 기준선
+      sigCtx.strokeStyle = '#cbd5e1';
+      sigCtx.lineWidth = 1.5;
+      sigCtx.beginPath();
+      sigCtx.moveTo(36, sigCanvas.height - 40);
+      sigCtx.lineTo(sigCanvas.width - 36, sigCanvas.height - 40);
+      sigCtx.stroke();
+      // 서명 잉크 스타일
+      sigCtx.strokeStyle = '#0f172a';
+      sigCtx.fillStyle = '#0f172a';
+      sigCtx.lineWidth = 3.4;
+      sigCtx.lineCap = 'round';
+      sigCtx.lineJoin = 'round';
+    }
+
+    function getSigPoint(e) {
+      const rect = sigCanvas.getBoundingClientRect();
+      return {
+        x: (e.clientX - rect.left) * (sigCanvas.width / rect.width),
+        y: (e.clientY - rect.top) * (sigCanvas.height / rect.height)
+      };
+    }
+
+    function markSigned() {
+      if (!hasSignature) {
+        hasSignature = true;
+        updateLockAndButton();
+      }
+    }
+
+    function bindSignaturePad() {
+      sigCanvas.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        try { sigCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+        isDrawing = true;
+        lastPoint = getSigPoint(e);
+        sigCtx.beginPath();
+        sigCtx.arc(lastPoint.x, lastPoint.y, 1.7, 0, Math.PI * 2);
+        sigCtx.fill();
+        markSigned();
+      });
+      sigCanvas.addEventListener('pointermove', e => {
+        if (!isDrawing || !lastPoint) return;
+        e.preventDefault();
+        const p = getSigPoint(e);
+        sigCtx.beginPath();
+        sigCtx.moveTo(lastPoint.x, lastPoint.y);
+        sigCtx.lineTo(p.x, p.y);
+        sigCtx.stroke();
+        lastPoint = p;
+      });
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => {
+        sigCanvas.addEventListener(ev, () => { isDrawing = false; lastPoint = null; });
+      });
+    }
+
+    function clearSignature(silent) {
+      resetSignatureCanvas();
+      hasSignature = false;
+      updateLockAndButton();
+      if (!silent) showToast(UI[lang].signatureCleared);
+    }
+
+    // =========================================================================
+    // localStorage 발급 기록
+    // =========================================================================
+    function loadLog() {
+      try {
+        const raw = localStorage.getItem(LOG_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (_) { return []; }
+    }
+    function saveLog(list) {
+      try { localStorage.setItem(LOG_KEY, JSON.stringify(list.slice(0, 10))); }
+      catch (e) { console.warn('permit log save failed', e); }
+    }
+    function isPermitValid(permit) {
+      return new Date(permit.expiresAt).getTime() > Date.now();
+    }
+    function findZoneById(id) {
+      return ZONES.find(z => z.id === id) || ZONES[0];
+    }
+
+    // =========================================================================
+    // QR / 링크
+    // =========================================================================
+    function getShareUrlForZone(zoneId) {
+      const base = window.location.href.split('#')[0].split('?')[0];
+      return `${base}?zone=${encodeURIComponent(zoneId)}`;
+    }
+
+    function syncUrlForZone(zoneId) {
+      try {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', getShareUrlForZone(zoneId));
+        }
+      } catch (_) { /* file:// 등에서 무시 */ }
+    }
+
+    function renderQrCode(zone) {
+      const targetUrl = getShareUrlForZone(zone.id);
+      const urlTextEl = $('qrUrlText');
+      if (!qrContainerEl || !urlTextEl) return;
+      urlTextEl.textContent = targetUrl;
+      qrContainerEl.innerHTML = '';
+      if (window.QRCode) {
+        try {
+          new QRCode(qrContainerEl, {
+            text: targetUrl,
+            width: 88,
+            height: 88,
+            colorDark: '#070d18',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+          return;
+        } catch (e) { console.warn('QR render failed', e); }
+      }
+      // fallback: 외부 QR API (라이브러리 로드 실패 시에만)
+      const img = document.createElement('img');
+      img.width = 88; img.height = 88; img.alt = 'QR Code';
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=176x176&data=${encodeURIComponent(targetUrl)}`;
+      qrContainerEl.appendChild(img);
+    }
+
+    // =========================================================================
+    // 구역 브리핑 다이어그램 (경량 SVG)
+    // =========================================================================
+    function renderZoneVisual(zone) {
+      const u = UI[lang];
+      const c = zone.color || '#10b981';
+      const facts = (zone.facts && zone.facts[lang]) || [];
+      const rows = facts.map((f, i) => {
+        const y = 158 + i * 46;
+        return `
+          <circle cx="298" cy="${y - 4}" r="4.5" fill="${c}"/>
+          <text x="314" y="${y}" font-size="13.2" font-weight="700" fill="#e2e8f0">${esc(f)}</text>
+        `;
+      }).join('');
+      zoneVisualEl.innerHTML = `
+        <svg viewBox="0 0 640 360" role="img" aria-label="${esc(zone.name[lang])} 안전 브리핑 다이어그램" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="bpGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+              <path d="M32 0H0V32" fill="none" stroke="rgba(148,163,184,.10)" stroke-width="1"/>
+            </pattern>
+            <radialGradient id="bpGlow" cx="26%" cy="55%" r="60%">
+              <stop offset="0%" stop-color="${c}" stop-opacity=".34"/>
+              <stop offset="100%" stop-color="${c}" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="640" height="360" fill="#060c17"/>
+          <rect width="640" height="360" fill="url(#bpGrid)"/>
+          <rect width="640" height="360" fill="url(#bpGlow)"/>
+          <text x="34" y="46" font-size="10.5" font-weight="800" letter-spacing="1.6" fill="#7c8ba1">${esc(u.diagramTag)}</text>
+          <circle cx="150" cy="196" r="92" fill="${c}" fill-opacity=".12" stroke="${c}" stroke-opacity=".55" stroke-width="2"/>
+          <circle cx="150" cy="196" r="70" fill="none" stroke="${c}" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="5 6"/>
+          <text x="150" y="228" font-size="84" text-anchor="middle">${zone.icon}</text>
+          <text x="270" y="104" font-size="25" font-weight="800" letter-spacing="-0.6" fill="#ffffff">${esc(zone.name[lang])}</text>
+          <rect x="270" y="120" width="54" height="4" rx="2" fill="${c}"/>
+          ${rows}
+          <rect x="270" y="304" width="336" height="26" rx="8" fill="rgba(148,163,184,.09)" stroke="rgba(148,163,184,.2)" stroke-width="1"/>
+          <text x="284" y="321" font-size="11" font-weight="700" fill="#9fb0c6">3-Point Check → Canvas Sign → Digital PTW → QR</text>
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 3종 확인 · 버튼 상태
+    // =========================================================================
+    function getCheckedCount() { return checkedState.filter(Boolean).length; }
+
+    function updateLockAndButton() {
+      const u = UI[lang];
+      const count = getCheckedCount();
+      const allChecked = count === 3;
+      const hasName = workerNameEl.value.trim().length > 0;
+      const hasTeam = workerTeamEl.value.trim().length > 0;
+      const alreadyIssued = !!(lastIssuedPermit && passIssuedForZone === ZONES[zoneIdx].id);
+      const canPass = allChecked && hasName && hasTeam && hasSignature && !alreadyIssued;
+
+      tripleCounterEl.textContent = `${count} / 3`;
+      tripleCounterEl.classList.toggle('done', allChecked);
+      progressFillEl.style.width = `${(count / 3) * 100}%`;
+
+      headerLockPillEl.classList.toggle('unlocked', allChecked);
+      headerLockTextEl.textContent = allChecked ? u.lockReady() : u.lockLocked(count);
+
+      passBtnEl.disabled = !canPass;
+      passBtnEl.classList.toggle('ready', canPass);
+
+      if (!allChecked) {
+        passBtnEl.textContent = u.btnLocked;
+      } else if (!hasName || !hasTeam) {
+        passBtnEl.textContent = u.btnNeedInfo;
+      } else if (!hasSignature) {
+        passBtnEl.textContent = u.btnNeedSign;
+      } else if (alreadyIssued) {
+        passBtnEl.textContent = u.btnIssued;
+      } else {
+        passBtnEl.textContent = u.btnPass;
+      }
+    }
+
+    function renderTabs() {
+      zoneTabsEl.innerHTML = '';
+      ZONES.forEach((z, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'zone-tab' + (i === zoneIdx ? ' active' : '');
+        btn.setAttribute('aria-pressed', String(i === zoneIdx));
+        btn.innerHTML = `<span aria-hidden="true">${z.icon}</span><span>${esc(z.name[lang])}</span>`;
+        btn.addEventListener('click', () => {
+          if (zoneIdx === i) return;
+          zoneIdx = i;
+          checkedState = [false, false, false];
+          // 구역 변경 시 이전 발급 결과 표시는 숨김 (작업자 정보·서명은 유지)
+          hidePermitResult();
+          renderAll();
+        });
+        zoneTabsEl.appendChild(btn);
+      });
+    }
+
+    function renderTripleCards(zone) {
+      tripleCardsEl.innerHTML = '';
+      zone.triple[lang].forEach((item, i) => {
+        const card = document.createElement('div');
+        card.className = 'ppe-item' + (checkedState[i] ? ' checked' : '');
+        card.setAttribute('role', 'checkbox');
+        card.setAttribute('aria-checked', String(checkedState[i]));
+        card.tabIndex = 0;
+        card.innerHTML = `
+          <div class="ppe-left">
+            <div class="ppe-icon-box" aria-hidden="true">${item.icon}</div>
+            <div>
+              <div class="ppe-name">${esc(item.title)}</div>
+              <div class="ppe-sub">${esc(item.sub)}</div>
+            </div>
+          </div>
+          <div class="check-circle" aria-hidden="true">✓</div>
+        `;
+        const toggle = () => {
+          checkedState[i] = !checkedState[i];
+          renderTripleCards(zone);
+          updateLockAndButton();
+        };
+        card.addEventListener('click', toggle);
+        card.addEventListener('keydown', e => {
+          if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); }
+        });
+        tripleCardsEl.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // PTW 발급 · 결과 · 최근 기록
+    // =========================================================================
+    function issuePermit() {
+      if (passBtnEl.disabled) return;
+      const zone = ZONES[zoneIdx];
+      const u = UI[lang];
+      const now = new Date();
+      const dateKey = `${now.getFullYear()}${pad2(now.getMonth() + 1)}${pad2(now.getDate())}`;
+      const log = loadLog();
+      const sameDaySeq = log
+        .filter(p => typeof p.id === 'string' && p.id.includes(`-${dateKey}-`))
+        .map(p => parseInt(p.id.split('-').pop(), 10))
+        .filter(n => !isNaN(n));
+      const seq = (sameDaySeq.length ? Math.max.apply(null, sameDaySeq) : 0) + 1;
+
+      const permit = {
+        id: `PTW-${dateKey}-${String(seq).padStart(4, '0')}`,
+        zoneId: zone.id,
+        workerName: workerNameEl.value.trim(),
+        workerTeam: workerTeamEl.value.trim(),
+        approver: approverNameEl.value.trim() || u.defaultApprover,
+        lang: lang,
+        checks: zone.triple[lang].map(it => ({ icon: it.icon, title: it.title })),
+        issuedAt: now.toISOString(),
+        expiresAt: new Date(now.getTime() + PERMIT_VALID_HOURS * 3600 * 1000).toISOString(),
+        signature: sigCanvas.toDataURL('image/png')
+      };
+
+      log.unshift(permit);
+      saveLog(log);
+      lastIssuedPermit = permit;
+      passIssuedForZone = zone.id;
+
+      passMsgEl.textContent = `${u.passIssued(permit.id)} — ${u.passMsg(permit.workerName, permit.workerTeam, zone.name[lang])}`;
+      renderPermitResult();
+      renderRecentLog();
+      showToast(u.passIssuedToast(permit.id));
+      updateLockAndButton();
+    }
+
+    function hidePermitResult() {
+      passIssuedForZone = null;
+      permitResultEl.classList.add('hidden');
+      passMsgEl.textContent = '';
+    }
+
+    function renderPermitResult() {
+      const u = UI[lang];
+      const zone = ZONES[zoneIdx];
+      if (!lastIssuedPermit || passIssuedForZone !== zone.id) {
+        permitResultEl.classList.add('hidden');
+        return;
+      }
+      const p = lastIssuedPermit;
+      const valid = isPermitValid(p);
+      permitResultEl.classList.remove('hidden');
+      $('permitResultId').textContent = p.id;
+      const st = $('permitResultStatus');
+      st.textContent = valid ? u.permitValid : u.permitExpired;
+      st.className = 'log-status ' + (valid ? 'valid' : 'expired');
+      $('permitResultMeta').innerHTML = `
+        <span>${esc(u.permitResultMetaIssued)}: <b>${formatDateTime(p.issuedAt)}</b></span>
+        <span>${esc(u.permitResultMetaValid)}: <b>${formatDateTime(p.expiresAt)}</b></span>
+        <span>${esc(u.permitWorker)}: <b>${esc(p.workerName)} (${esc(p.workerTeam)})</b></span>
+        <span>${esc(u.permitResultMetaApprover)}: <b>${esc(p.approver)}</b></span>
+      `;
+      $('btnPrintPermit').textContent = u.btnPrintPermit;
+      $('btnNewIssue').textContent = u.btnNewIssue;
+    }
+
+    function prepareNewIssuance() {
+      hidePermitResult();
+      checkedState = [false, false, false];
+      workerNameEl.value = '';
+      workerTeamEl.value = '';
+      lastIssuedPermit = null;
+      clearSignature(true);
+      renderTripleCards(ZONES[zoneIdx]);
+      updateLockAndButton();
+      showToast(UI[lang].newIssueToast);
+      workerNameEl.focus();
+    }
+
+    function clearPermitLog() {
+      const log = loadLog();
+      if (!log.length) return;
+      if (!window.confirm(UI[lang].logClearConfirm)) return;
+      try { localStorage.removeItem(LOG_KEY); } catch (_) {}
+      renderRecentLog();
+      showToast(UI[lang].logCleared);
+    }
+
+    function renderRecentLog() {
+      const u = UI[lang];
+      const log = loadLog();
+      const clearBtn = $('logClearBtn');
+      if (clearBtn) clearBtn.style.visibility = log.length ? 'visible' : 'hidden';
+
+      if (!log.length) {
+        recentLogListEl.innerHTML = `<div class="log-empty">${esc(u.recentEmpty)}</div>`;
+        return;
+      }
+      recentLogListEl.innerHTML = log.map(p => {
+        const z = findZoneById(p.zoneId);
+        const valid = isPermitValid(p);
+        return `
+          <div class="log-item">
+            <div class="li-main">
+              <div class="li-id">${esc(p.id)}</div>
+              <div class="li-sub">${esc(p.workerName)} (${esc(p.workerTeam)}) · ${esc(z.name[lang])}</div>
+              <div class="li-sub">${esc(u.permitResultMetaIssued)} ${formatDateTime(p.issuedAt)}</div>
+            </div>
+            <div class="li-right">
+              <span class="log-status ${valid ? 'valid' : 'expired'}">${esc(valid ? u.permitValid : u.permitExpired)}</span>
+              <button type="button" class="log-view-btn" onclick="openPermitModalById('${esc(p.id)}')">${esc(u.recentView)}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 작업허가서 모달 (인쇄 / PDF)
+    // =========================================================================
+    function openPermitModalById(id) {
+      const found = loadLog().find(p => p.id === id);
+      if (found) openPermitModal(found);
+    }
+
+    function openPermitModal(permit) {
+      if (!permit) return;
+      modalPermit = permit;
+      renderPermitModal();
+      const m = $('permit-modal');
+      m.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closePermitModal() {
+      const m = $('permit-modal');
+      if (!m) return;
+      m.classList.remove('open');
+      if (!document.querySelector('.modal.open')) document.body.style.overflow = '';
+    }
+
+    function renderPermitModal() {
+      if (!modalPermit) return;
+      const u = UI[lang];
+      const p = modalPermit;
+      const zone = findZoneById(p.zoneId);
+      const valid = isPermitValid(p);
+
+      $('permitModalBadge').textContent = u.permitModalBadge;
+      $('btnModalPrint').textContent = u.print;
+      $('btnModalClose').textContent = u.close;
+
+      const checks = (zone && zone.triple && zone.triple[lang])
+        ? zone.triple[lang].map(it => ({ icon: it.icon, title: it.title }))
+        : (Array.isArray(p.checks) ? p.checks : []);
+
+      const sigHtml = p.signature
+        ? `<img src="${p.signature}" alt="worker signature" />`
+        : `<div class="ps-approver-line">${esc(u.modalSignMissing)}</div>`;
+
+      $('permit-print-area').innerHTML = `
+        <div class="ps-head">
+          <div>
+            <div class="ps-kicker">SafePass · Digital Permit-to-Work (Demo) · ${esc(u.permitModalBadge)}</div>
+            <h2 class="ps-title" id="permitModalTitle">${esc(u.permitTitle)}</h2>
+            <div class="ps-id">${esc(u.permitNo)} ${esc(p.id)}</div>
+          </div>
+          <span class="ps-status ${valid ? 'valid' : 'expired'}">${esc(valid ? u.permitValid : u.permitExpired)}</span>
+        </div>
+
+        <div class="ps-grid">
+          <div class="ps-cell"><span>${esc(u.permitZone)}</span><b>${zone.icon} ${esc(zone.name[lang])}</b></div>
+          <div class="ps-cell"><span>${esc(u.permitWorker)}</span><b>${esc(p.workerName)}</b></div>
+          <div class="ps-cell"><span>${esc(u.permitTeam)}</span><b>${esc(p.workerTeam)}</b></div>
+          <div class="ps-cell"><span>${esc(u.permitApprover)}</span><b>${esc(p.approver)}</b></div>
+          <div class="ps-cell"><span>${esc(u.permitIssuedAt)}</span><b>${formatDateTime(p.issuedAt)}</b></div>
+          <div class="ps-cell"><span>${esc(u.permitValidUntil)}</span><b>${formatDateTime(p.expiresAt)} (${PERMIT_VALID_HOURS}h)</b></div>
+        </div>
+
+        <div class="ps-section">
+          <div class="ps-section-title">${esc(u.permitChecks)}</div>
+          <ul class="ps-checks">
+            ${checks.map(c => `<li><span class="ic">${c.icon}</span><span>${esc(c.title)}</span><span class="tick">✓</span></li>`).join('')}
+          </ul>
+        </div>
+
+        <div class="ps-sign-row">
+          <div class="ps-sign-box">
+            <div class="ps-section-title">${esc(u.permitSign)}</div>
+            ${sigHtml}
+            <div class="ps-sign-name">${esc(p.workerName)} · ${formatTimeOnly(p.issuedAt)}</div>
+          </div>
+          <div class="ps-sign-box">
+            <div class="ps-section-title">${esc(u.permitApprover)}</div>
+            <div class="ps-approver">${esc(p.approver)}</div>
+            <div class="ps-approver-line">${esc(u.permitSignStamp)}</div>
+          </div>
+        </div>
+
+        <div class="ps-foot">
+          <span><b>${esc(u.permitDisclaimer)}</b></span>
+          <span>${esc(u.permitAuthor)}</span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 전체 렌더링
+    // =========================================================================
+    function renderAll() {
+      const zone = ZONES[zoneIdx];
+      const u = UI[lang];
+
+      document.documentElement.lang = lang;
+      document.title = u.docTitle;
+      $('pageTitle').textContent = u.headerTitle;
+      $('headerSub').textContent = u.sub;
+      $('lblTriple').textContent = u.tripleTitle;
+      $('lblTripleDesc').textContent = u.tripleDesc;
+      $('lblPtwTitle').textContent = u.ptwTitle;
+      $('lblWorkerName').textContent = u.workerName;
+      $('lblWorkerTeam').textContent = u.workerTeam;
+      $('lblApprover').textContent = u.approver;
+      $('lblSignature').textContent = u.signatureLabel;
+      $('lblSignatureHint').textContent = u.signatureHint;
+      $('sigClearBtn').textContent = u.signatureClear;
+      $('lblQrBadge').textContent = u.qrBadge;
+      $('lblQrTitle').textContent = u.qrTitle;
+      $('lblQrDesc').textContent = u.qrDesc;
+      qrCopyBtnEl.textContent = u.qrCopy;
+      $('visualBadgeText').textContent = u.visualBadge;
+      $('lblRecentTitle').textContent = u.recentTitle;
+      $('lblRecentDesc').textContent = u.recentDesc;
+      $('logClearBtn').textContent = u.logClear;
+
+      const link = $('legacyVideoLink');
+      link.textContent = u.videoLink;
+      link.href = zone.videoUrl;
+      $('videoNoteText').textContent = u.videoNote;
+
+      if (lastIssuedPermit && passIssuedForZone === zone.id) {
+        passMsgEl.textContent = `${u.passIssued(lastIssuedPermit.id)} — ${u.passMsg(lastIssuedPermit.workerName, lastIssuedPermit.workerTeam, zone.name[lang])}`;
+      }
+
+      renderTabs();
+      zoneTitleEl.textContent = `${zone.icon} ${zone.name[lang]}`;
+      riskLevelEl.textContent = zone.risk[lang];
+      zoneSummaryEl.textContent = zone.summary[lang];
+      zoneFactsEl.innerHTML = (zone.facts[lang] || []).map(f => `<span class="fact-chip">${esc(f)}</span>`).join('');
+      renderZoneVisual(zone);
+      renderTripleCards(zone);
+      updateLockAndButton();
+      renderQrCode(zone);
+      renderPermitResult();
+      renderRecentLog();
+      if (modalPermit) renderPermitModal();
+      syncUrlForZone(zone.id);
+    }
+
+    // =========================================================================
+    // 이벤트
+    // =========================================================================
+    workerNameEl.addEventListener('input', updateLockAndButton);
+    workerTeamEl.addEventListener('input', updateLockAndButton);
+    approverNameEl.addEventListener('input', () => { if (lastIssuedPermit) renderPermitResult(); });
+    passBtnEl.addEventListener('click', issuePermit);
+
+    qrCopyBtnEl.addEventListener('click', async () => {
+      const urlToCopy = getShareUrlForZone(ZONES[zoneIdx].id);
+      const u = UI[lang];
+      try {
+        await navigator.clipboard.writeText(urlToCopy);
+        qrCopyBtnEl.textContent = u.copied;
+      } catch (_) {
+        const ta = document.createElement('textarea');
+        ta.value = urlToCopy;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); qrCopyBtnEl.textContent = u.copied; }
+        catch (e) { qrCopyBtnEl.textContent = urlToCopy; }
+        document.body.removeChild(ta);
+      }
+      setTimeout(() => { qrCopyBtnEl.textContent = UI[lang].qrCopy; }, 1600);
+    });
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (lang === btn.dataset.lang) return;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        lang = btn.dataset.lang;
+        renderAll();
+      });
+    });
+
+    // 토스트
+    let toastTimer = null;
+    function showToast(msg, isWarn) {
+      const toast = $('toast');
+      $('toast-msg').textContent = msg;
+      toast.classList.toggle('is-warn', !!isWarn);
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+    }
+
+    function init() {
+      resetSignatureCanvas();
+      bindSignaturePad();
+      const m = $('permit-modal');
+      if (m) {
+        m.addEventListener('click', e => { if (e.target === m) closePermitModal(); });
+      }
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closePermitModal(); });
+      renderAll();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
