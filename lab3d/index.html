@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cleanroom Lab 3D — 반도체 클린룸 · 화학 분석실 디지털 트윈 | 장지석 EHS 포트폴리오</title>
-  <meta name="description" content="반도체 클린룸과 화학 분석 실험실을 하나로 통합한 Three.js 8단계 고도화 3D 안전관리 디지털 트윈. 배기 기류·특수가스 누출·소화기 분사 시뮬레이션 및 설비별 법규·MSDS·점검 체크리스트." />
+  <meta name="description" content="반도체 클린룸과 화학 분석 실험실을 하나로 통합한 Three.js 8단계 고도화 3D 안전관리 디지털 트윈. 실시간 센서 관제가 아닌 시연용 가상 시뮬레이션입니다." />
   <meta name="theme-color" content="#0b1424" />
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://jiseok8250.github.io/safety-portfolio/lab3d/" />
@@ -19,206 +19,169 @@
     }
   </script>
   <style>
-    body {
-      background: var(--navy-950);
-      color: var(--slate-100);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
+    body { background: var(--slate-50); color: var(--slate-900); }
 
-    /* ---------- Header ---------- */
-    .app-header {
-      background: rgba(11, 20, 36, 0.96);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
-      backdrop-filter: blur(10px);
-      z-index: 30;
-    }
+    /* ---------- Shared App Header (matches SafeNet / SafePass / Vision 3D) ---------- */
+    .app-header { background: var(--navy-900); color: #fff; border-bottom: 1px solid rgba(148, 163, 184, .16); }
     .app-header-inner {
-      max-width: 1520px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      max-width: 1440px; margin: 0 auto; padding: 15px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
     .app-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .app-logo {
-      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      width: 42px; height: 42px; border-radius: 13px; flex-shrink: 0;
       display: inline-flex; align-items: center; justify-content: center;
       background: linear-gradient(140deg, var(--emerald-500), #0284c7);
-      box-shadow: 0 10px 22px -12px rgba(16, 185, 129, 0.9);
-      font-weight: 900; font-size: 13px; color: #fff;
+      box-shadow: 0 10px 22px -12px rgba(16, 185, 129, .95);
+      font-weight: 900; font-size: 13.5px; color: #fff;
     }
     .app-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .app-title-row h1 { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .app-title-row h1 { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
     .step-pill {
-      display: inline-flex; align-items: center; gap: 6px;
+      display: inline-flex; align-items: center; gap: 5px;
       padding: 3px 10px; border-radius: 999px;
       background: rgba(16, 185, 129, 0.16);
       border: 1px solid rgba(16, 185, 129, 0.4);
       color: var(--emerald-300);
-      font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+      font-size: 11px; font-weight: 800;
     }
-    .app-sub { font-size: 11.5px; color: var(--slate-400); margin-top: 2px; }
+    .app-sub { font-size: 11.5px; color: var(--slate-400); margin-top: 2px; line-height: 1.5; }
     .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .check-stat-pill {
-      padding: 6px 11px; border-radius: 10px;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 7px 11px; border-radius: 11px;
+      background: var(--navy-800);
+      border: 1px solid rgba(16, 185, 129, 0.35);
       color: var(--emerald-300);
       font-size: 11.5px; font-weight: 800;
     }
 
-    /* ---------- 8-Step Roadmap Strip ---------- */
-    .roadmap-bar {
-      background: rgba(16, 28, 49, 0.92);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    /* ---------- Main Container ---------- */
+    .app-main {
+      max-width: 1440px; margin: 0 auto; padding: 18px 20px 0;
+      display: flex; flex-direction: column; gap: 14px;
     }
-    .roadmap-inner {
-      max-width: 1520px;
-      margin: 0 auto;
-      padding: 8px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+
+    .demo-banner {
+      display: flex; gap: 10px; align-items: flex-start;
+      background: #fff8e8; border: 1px solid #f3dcae; color: #6b4a10;
+      border-radius: 14px; padding: 12px 15px; font-size: 12px; line-height: 1.65;
     }
-    .step-track {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      overflow-x: auto;
+    .demo-banner .ic {
+      width: 22px; height: 22px; border-radius: 7px; flex-shrink: 0; margin-top: 1px;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--amber-500); color: #1f1300; font-weight: 900; font-size: 12px;
     }
+    .demo-banner b { color: #4a3208; }
+
+    /* ---------- 8-Step Roadmap Card ---------- */
+    .roadmap-card {
+      background: #fff; border: 1px solid var(--slate-200); border-radius: 16px;
+      padding: 10px 14px; box-shadow: var(--shadow-sm);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .step-track { display: flex; align-items: center; gap: 5px; overflow-x: auto; }
     .step-chip {
       display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 9px; border-radius: 8px;
+      padding: 5px 9px; border-radius: 9px;
       font-size: 11px; font-weight: 700; white-space: nowrap;
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      color: var(--slate-400);
-      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--slate-200);
+      color: var(--slate-500);
+      background: var(--slate-50);
     }
     .step-chip.done {
-      color: var(--slate-200);
-      border-color: rgba(16, 185, 129, 0.25);
-      background: rgba(16, 185, 129, 0.08);
+      color: var(--slate-700);
+      border-color: #a7f3d0;
+      background: var(--emerald-50);
     }
     .step-chip.active {
-      background: rgba(16, 185, 129, 0.2);
-      border-color: rgba(16, 185, 129, 0.55);
-      color: var(--emerald-300);
+      background: var(--emerald-600);
+      border-color: var(--emerald-700);
+      color: #fff;
     }
     .step-chip .n {
       width: 17px; height: 17px; border-radius: 5px;
       display: inline-flex; align-items: center; justify-content: center;
       font-size: 10px; font-weight: 800;
-      background: rgba(148, 163, 184, 0.15);
+      background: var(--slate-200); color: var(--slate-700);
     }
-    .step-chip.done .n { background: rgba(16, 185, 129, 0.35); color: #ecfdf5; }
-    .step-chip.active .n { background: var(--emerald-500); color: #041b12; }
+    .step-chip.done .n { background: var(--emerald-100); color: var(--emerald-700); }
+    .step-chip.active .n { background: rgba(255, 255, 255, .24); color: #fff; }
 
     .compare-btn {
-      padding: 5px 12px; border-radius: 9px;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      background: rgba(14, 165, 233, 0.14);
-      color: #bae6fd;
+      padding: 7px 13px; border-radius: 10px;
+      border: 1px solid #bae6fd;
+      background: #f0f9ff;
+      color: #0369a1;
       font-size: 11.5px; font-weight: 800;
-      transition: all 0.15s ease;
-      white-space: nowrap;
+      transition: all 0.15s ease; white-space: nowrap;
     }
-    .compare-btn:hover { background: rgba(14, 165, 233, 0.26); color: #fff; }
+    .compare-btn:hover { background: #e0f2fe; border-color: #7dd3fc; }
     .compare-btn.active {
-      background: var(--amber-500);
-      border-color: var(--amber-400);
-      color: #1f1300;
+      background: var(--amber-500); border-color: var(--amber-600); color: #1f1300;
     }
 
-    /* ---------- Workspace Layout ---------- */
+    /* ---------- Workspace Grid ---------- */
     .workspace {
-      flex: 1;
-      max-width: 1520px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 14px 20px 20px;
       display: grid;
       grid-template-columns: minmax(0, 1fr) 375px;
       gap: 16px;
-      min-height: 0;
+      align-items: start;
     }
+    .left-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 
-    .left-col {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    /* ---------- Scenario Banner ---------- */
+    /* ---------- Scenario Status Banner ---------- */
     .sim-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 11px 15px;
-      border-radius: 14px;
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      background: rgba(6, 78, 59, 0.28);
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; flex-wrap: wrap;
+      padding: 12px 16px; border-radius: 16px;
+      border: 1px solid #a7f3d0; background: var(--emerald-50);
+      box-shadow: var(--shadow-sm);
     }
-    .sim-banner.tone-rose {
-      border-color: rgba(244, 63, 94, 0.55);
-      background: rgba(136, 19, 55, 0.38);
-    }
-    .sim-banner.tone-amber {
-      border-color: rgba(245, 158, 11, 0.5);
-      background: rgba(120, 53, 15, 0.36);
-    }
+    .sim-banner.tone-rose { border-color: #fecdd3; background: var(--rose-50); }
+    .sim-banner.tone-amber { border-color: #fde68a; background: var(--amber-50); }
     .sim-banner-left { display: flex; align-items: flex-start; gap: 10px; min-width: 0; flex: 1; }
     .sim-badge {
       padding: 3px 9px; border-radius: 7px; font-size: 11px; font-weight: 800;
-      background: var(--emerald-500); color: #041b12; flex-shrink: 0; margin-top: 2px;
+      background: var(--emerald-600); color: #fff; flex-shrink: 0; margin-top: 2px;
     }
-    .tone-rose .sim-badge { background: var(--rose-500); color: #fff; }
+    .tone-rose .sim-badge { background: var(--rose-600); }
     .tone-amber .sim-badge { background: var(--amber-500); color: #1f1300; }
-    .sim-banner h2 { font-size: 13.5px; font-weight: 800; color: #fff; }
-    .sim-banner p { font-size: 12px; color: var(--slate-300); margin-top: 2px; line-height: 1.5; }
+    .sim-banner h2 { font-size: 13.5px; font-weight: 800; color: var(--slate-900); }
+    .sim-banner p { font-size: 12px; color: var(--slate-600); margin-top: 2px; line-height: 1.55; }
     .sim-ppm {
       padding: 6px 12px; border-radius: 10px;
-      background: rgba(7, 13, 24, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      font-size: 12px; font-weight: 800; color: var(--emerald-300);
+      background: #fff; border: 1px solid #a7f3d0;
+      font-size: 12px; font-weight: 800; color: var(--emerald-700);
       white-space: nowrap;
     }
-    .tone-rose .sim-ppm { color: #fda4af; border-color: rgba(244, 63, 94, 0.5); }
-    .tone-amber .sim-ppm { color: #fde68a; border-color: rgba(245, 158, 11, 0.5); }
+    .tone-rose .sim-ppm { color: var(--rose-700); border-color: #fda4af; }
+    .tone-amber .sim-ppm { color: var(--amber-800); border-color: #fcd34d; }
 
-    /* ---------- 3D Viewport ---------- */
+    /* ---------- 3D Viewport Card ---------- */
+    .stage-card {
+      background: #fff; border: 1px solid var(--slate-200);
+      border-radius: 18px; padding: 12px; box-shadow: var(--shadow-sm);
+    }
     .stage-wrap {
       position: relative;
-      border-radius: 18px;
+      border-radius: 14px;
       overflow: hidden;
       background: #0a1220;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      min-height: 560px;
-      height: calc(100vh - 255px);
-      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--slate-300);
+      min-height: 550px;
+      height: calc(100vh - 300px);
+      max-height: 680px;
     }
     #viewport { width: 100%; height: 100%; display: block; }
     #viewport canvas { display: block; width: 100% !important; height: 100% !important; outline: none; }
 
-    #labels-layer {
-      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
-    }
+    #labels-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
     .lab-tag {
-      position: absolute;
-      transform: translate(-50%, -100%);
+      position: absolute; transform: translate(-50%, -100%);
       display: inline-flex; align-items: center; gap: 6px;
       padding: 4px 9px; border-radius: 8px;
-      background: rgba(7, 13, 24, 0.84);
-      border: 1px solid rgba(148, 163, 184, 0.34);
+      background: rgba(7, 13, 24, 0.86);
+      border: 1px solid rgba(148, 163, 184, 0.36);
       color: #f8fafc; font-size: 11px; font-weight: 700; white-space: nowrap;
       backdrop-filter: blur(6px);
       transition: opacity 0.15s ease, border-color 0.15s ease;
@@ -231,7 +194,6 @@
     }
     .labels-hidden .lab-tag { opacity: 0; }
 
-    /* Top Viewport Overlay Controls */
     .stage-top-bar {
       position: absolute; top: 12px; left: 12px; right: 12px;
       display: flex; align-items: center; justify-content: space-between;
@@ -242,17 +204,16 @@
     }
     .cam-btn {
       padding: 6px 10px; border-radius: 9px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: rgba(11, 20, 36, 0.82);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: rgba(11, 20, 36, 0.84);
       color: var(--slate-200);
       font-size: 11.5px; font-weight: 700;
       backdrop-filter: blur(8px);
       transition: all 0.15s ease;
     }
-    .cam-btn:hover { background: rgba(30, 41, 59, 0.95); color: #fff; }
+    .cam-btn:hover { background: rgba(30, 41, 59, 0.96); color: #fff; }
     .cam-btn.active { background: var(--emerald-600); border-color: var(--emerald-400); color: #fff; }
 
-    /* Bottom Scenario Simulation Dock */
     .sim-dock {
       position: absolute; left: 12px; bottom: 12px; right: 12px;
       display: flex; align-items: center; justify-content: space-between;
@@ -261,135 +222,105 @@
     .sim-btn-group {
       display: flex; align-items: center; gap: 6px; flex-wrap: wrap; pointer-events: auto;
       padding: 5px; border-radius: 12px;
-      background: rgba(7, 13, 24, 0.86);
-      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(7, 13, 24, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.26);
       backdrop-filter: blur(8px);
     }
     .sim-btn {
-      padding: 7px 12px; border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--slate-300);
-      font-size: 12px; font-weight: 800;
-      transition: all 0.15s ease;
+      padding: 7px 12px; border-radius: 8px; border: 1px solid transparent;
+      background: transparent; color: var(--slate-300);
+      font-size: 12px; font-weight: 800; transition: all 0.15s ease;
     }
-    .sim-btn:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+    .sim-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
     .sim-btn.active[data-sim="normal"] { background: var(--emerald-600); color: #fff; }
     .sim-btn.active[data-sim="leak"] { background: var(--rose-600); color: #fff; }
     .sim-btn.active[data-sim="fire"] { background: var(--amber-500); color: #1f1300; }
 
     .stage-hint {
       padding: 6px 11px; border-radius: 9px;
-      background: rgba(7, 13, 24, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.2);
-      color: var(--slate-300); font-size: 11px;
+      background: rgba(7, 13, 24, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: var(--slate-200); font-size: 11px;
       backdrop-filter: blur(6px);
     }
 
-    /* ---------- Right Side EHS Inspector ---------- */
-    .side-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      min-height: 0;
-    }
+    /* ---------- Right Side EHS Inspector (Clean Light Cards) ---------- */
+    .side-panel { display: flex; flex-direction: column; gap: 14px; }
     .panel-card {
-      background: var(--navy-900);
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 16px;
-      padding: 15px;
+      background: #fff; border: 1px solid var(--slate-200);
+      border-radius: 18px; padding: 16px; box-shadow: var(--shadow-sm);
     }
     .panel-eyebrow {
       font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em;
-      color: var(--emerald-400); text-transform: uppercase;
+      color: var(--emerald-700); text-transform: uppercase;
     }
-    .panel-title { font-size: 16px; font-weight: 800; color: #fff; margin-top: 3px; }
-    .panel-zone { font-size: 11.5px; color: var(--slate-400); margin-top: 2px; }
+    .panel-title { font-size: 16px; font-weight: 800; color: var(--slate-900); margin-top: 3px; }
+    .panel-zone { font-size: 11.5px; color: var(--slate-500); margin-top: 2px; }
 
     .tab-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
-      margin: 12px 0;
-      padding: 4px;
-      border-radius: 11px;
-      background: rgba(7, 13, 24, 0.7);
-      border: 1px solid rgba(148, 163, 184, 0.14);
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      margin: 12px 0; padding: 4px; border-radius: 11px;
+      background: var(--slate-100); border: 1px solid var(--slate-200);
     }
     .tab-btn {
       padding: 7px 6px; border-radius: 8px; border: 0;
-      background: transparent; color: var(--slate-400);
-      font-size: 11.5px; font-weight: 800;
-      transition: all 0.15s ease;
+      background: transparent; color: var(--slate-600);
+      font-size: 11.5px; font-weight: 800; transition: all 0.15s ease;
     }
-    .tab-btn:hover { color: #fff; }
-    .tab-btn.active { background: var(--emerald-600); color: #fff; }
+    .tab-btn:hover { color: var(--slate-900); }
+    .tab-btn.active { background: var(--navy-900); color: #fff; }
 
-    .tab-content {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-height: 220px;
-    }
-    .panel-desc { font-size: 12.5px; color: var(--slate-200); line-height: 1.65; }
+    .tab-content { display: flex; flex-direction: column; gap: 10px; min-height: 220px; }
+    .panel-desc { font-size: 12.5px; color: var(--slate-700); line-height: 1.65; }
     .info-block {
-      padding: 10px 12px; border-radius: 11px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 11px 12px; border-radius: 12px;
+      background: var(--slate-50); border: 1px solid var(--slate-200);
     }
-    .info-block.warn {
-      background: rgba(245, 158, 11, 0.1);
-      border-color: rgba(245, 158, 11, 0.3);
-    }
-    .info-head { font-size: 11px; font-weight: 800; color: var(--emerald-300); margin-bottom: 6px; }
-    .info-block.warn .info-head { color: var(--amber-400); }
+    .info-block.warn { background: var(--amber-50); border-color: #fde68a; }
+    .info-head { font-size: 11px; font-weight: 800; color: var(--emerald-700); margin-bottom: 6px; }
+    .info-block.warn .info-head { color: var(--amber-800); }
     .law-list { display: flex; flex-direction: column; gap: 6px; }
     .law-list li {
       position: relative; padding-left: 12px;
-      font-size: 12px; color: var(--slate-200); line-height: 1.55;
+      font-size: 12px; color: var(--slate-700); line-height: 1.55;
     }
     .law-list li::before {
-      content: "•"; position: absolute; left: 0; color: var(--emerald-400); font-weight: 900;
+      content: "•"; position: absolute; left: 0; color: var(--emerald-600); font-weight: 900;
     }
     .pill-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
     .chem-pill {
       padding: 4px 9px; border-radius: 8px;
-      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.3);
-      color: #bae6fd; font-size: 11.5px; font-weight: 700;
+      background: var(--blue-50); border: 1px solid var(--blue-100);
+      color: var(--blue-700); font-size: 11.5px; font-weight: 700;
     }
     .ghs-pill {
       padding: 4px 9px; border-radius: 8px;
-      background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(244, 63, 94, 0.35);
-      color: #fecdd3; font-size: 11.5px; font-weight: 800;
+      background: var(--rose-50); border: 1px solid var(--rose-100);
+      color: var(--rose-700); font-size: 11.5px; font-weight: 800;
     }
 
     .check-header {
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 11.5px; font-weight: 800; color: var(--emerald-300);
+      font-size: 11.5px; font-weight: 800; color: var(--emerald-700);
     }
     .mini-reset {
       padding: 3px 8px; border-radius: 7px;
-      border: 1px solid rgba(148, 163, 184, 0.25);
-      background: transparent; color: var(--slate-400);
-      font-size: 11px; font-weight: 700;
+      border: 1px solid var(--slate-300); background: #fff;
+      color: var(--slate-600); font-size: 11px; font-weight: 700;
     }
-    .mini-reset:hover { color: #fff; border-color: var(--slate-400); }
+    .mini-reset:hover { color: var(--slate-900); border-color: var(--slate-500); }
     .check-list { display: flex; flex-direction: column; gap: 6px; }
     .check-row {
       display: flex; align-items: flex-start; gap: 8px;
       padding: 8px 10px; border-radius: 10px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      font-size: 12px; color: var(--slate-200); line-height: 1.5; cursor: pointer;
+      background: var(--slate-50); border: 1px solid var(--slate-200);
+      font-size: 12px; color: var(--slate-700); line-height: 1.5; cursor: pointer;
     }
-    .check-row input { margin-top: 3px; accent-color: var(--emerald-500); flex-shrink: 0; }
+    .check-row input { margin-top: 3px; accent-color: var(--emerald-600); flex-shrink: 0; }
     .check-row.checked {
-      background: rgba(16, 185, 129, 0.12);
-      border-color: rgba(16, 185, 129, 0.35);
-      color: var(--emerald-300);
+      background: var(--emerald-50); border-color: #a7f3d0; color: var(--emerald-700);
     }
 
-    /* Facility List */
     .equip-list {
       display: flex; flex-direction: column; gap: 6px;
       margin-top: 10px; max-height: 270px; overflow-y: auto; padding-right: 2px;
@@ -398,30 +329,46 @@
       width: 100%; text-align: left;
       display: flex; align-items: center; gap: 10px;
       padding: 8px 10px; border-radius: 11px;
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      background: rgba(255, 255, 255, 0.03);
-      color: var(--slate-200);
-      transition: all 0.15s ease;
+      border: 1px solid var(--slate-200); background: #fff;
+      color: var(--slate-800); transition: all 0.15s ease;
     }
-    .equip-item:hover { background: rgba(255, 255, 255, 0.07); border-color: rgba(148, 163, 184, 0.3); }
-    .equip-item.active { background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.55); }
+    .equip-item:hover { background: var(--slate-50); border-color: var(--slate-300); }
+    .equip-item.active { background: var(--emerald-50); border-color: var(--emerald-500); }
     .equip-swatch { width: 11px; height: 11px; border-radius: 4px; flex-shrink: 0; }
     .equip-meta { flex: 1; min-width: 0; }
-    .equip-meta b { display: block; font-size: 12.5px; font-weight: 700; color: #fff; }
-    .equip-meta small { display: block; font-size: 11px; color: var(--slate-400); }
+    .equip-meta b { display: block; font-size: 12.5px; font-weight: 700; color: var(--slate-900); }
+    .equip-meta small { display: block; font-size: 11px; color: var(--slate-500); }
     .equip-prog {
-      font-size: 11px; font-weight: 800; color: var(--slate-400);
-      padding: 2px 7px; border-radius: 6px; background: rgba(148, 163, 184, 0.12);
+      font-size: 11px; font-weight: 800; color: var(--slate-500);
+      padding: 2px 7px; border-radius: 6px; background: var(--slate-100);
     }
-    .equip-prog.done { background: rgba(16, 185, 129, 0.22); color: var(--emerald-300); }
+    .equip-prog.done { background: var(--emerald-100); color: var(--emerald-700); }
 
     @media (max-width: 1100px) {
       .workspace { grid-template-columns: 1fr; }
-      .stage-wrap { height: 520px; min-height: 460px; }
+      .stage-wrap { height: 500px; min-height: 440px; }
     }
   </style>
 </head>
 <body>
+  <nav class="subnav no-print" aria-label="포트폴리오 프로젝트">
+    <div class="subnav-inner">
+      <a class="subnav-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.5-7 10-4-1.5-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+        </span>
+        <span>장지석 · EHS Portfolio<small>SAFETY MANAGEMENT · SHE</small></span>
+      </a>
+      <div class="subnav-links">
+        <a href="../index.html">홈</a>
+        <a href="../safenet/index.html">SafeNet</a>
+        <a href="../safepass/index.html">SafePass</a>
+        <a href="../vision/index.html">Vision 3D</a>
+        <a href="../lab3d/index.html" class="is-active" aria-current="page">Lab 3D</a>
+      </div>
+    </div>
+  </nav>
+
   <header class="app-header">
     <div class="app-header-inner">
       <div class="app-brand">
@@ -431,7 +378,7 @@
             <h1>Cleanroom Lab 3D — 반도체 클린룸 · 화학 분석실 디지털 트윈</h1>
             <span class="step-pill" id="header-step-pill">STEP 8 / 8 · 최종 디지털 트윈</span>
           </div>
-          <p class="app-sub">Three.js 8단계 점진적 고도화 · PBR · 바닥 반사 · 발광 경보 · 기류/누출/소화 입자 · MSDS 점검</p>
+          <p class="app-sub">장지석 EHS 포트폴리오 · 산업안전기사 · 위험물산업기사 · Three.js 8단계 고도화 · PBR · 반사 · 발광 · 입자 · MSDS 점검</p>
         </div>
       </div>
       <div class="header-actions">
@@ -442,8 +389,15 @@
     </div>
   </header>
 
-  <nav class="roadmap-bar" aria-label="8단계 Three.js 고도화 과정">
-    <div class="roadmap-inner">
+  <main class="app-main">
+    <div class="demo-banner" role="note">
+      <span class="ic" aria-hidden="true">i</span>
+      <div>
+        <b>시연용 가상 3D 디지털 트윈 안내</b> — 본 화면은 실시간 IoT 센서나 공장 관제 시스템과 연동된 공식 기록이 아니라, <b>취업 포트폴리오 시연용 가상 시뮬레이션</b>입니다. 각 설비를 클릭하면 실제 산업안전보건법·위험물안전관리법 기준의 MSDS 주의사항과 일상 점검 체크리스트를 체험할 수 있습니다.
+      </div>
+    </div>
+
+    <nav class="roadmap-card" aria-label="8단계 Three.js 고도화 과정">
       <div class="step-track">
         <div class="step-chip done"><span class="n">1</span> 색 상자</div>
         <div class="step-chip done"><span class="n">2</span> 디테일 모델링</div>
@@ -455,73 +409,97 @@
         <div class="step-chip active"><span class="n">8</span> 색보정+MSDS</div>
       </div>
       <button class="compare-btn" id="toggle-compare" type="button">STEP 1 색 상자 비교하기</button>
+    </nav>
+
+    <div class="workspace">
+      <div class="left-col">
+        <div class="sim-banner tone-emerald" id="sim-banner" role="status">
+          <div class="sim-banner-left">
+            <span class="sim-badge" id="sim-badge">정상 가동</span>
+            <div>
+              <h2 id="sim-title">정상 운전 — 국소배기 및 클린 기류 유지 중</h2>
+              <p id="sim-desc">화학 흄후드 전면에서 배기덕트 방향으로 제어풍속 기류가 안정적으로 포집되며, 클린벤치는 하향 청정 기류를 유지합니다.</p>
+            </div>
+          </div>
+          <div class="sim-ppm tabular" id="sim-ppm">0.0 ppm</div>
+        </div>
+
+        <section class="stage-card" aria-label="3D 클린룸 디지털 트윈 뷰포트">
+          <div class="stage-wrap">
+            <div id="viewport"></div>
+            <div id="labels-layer"></div>
+
+            <div class="stage-top-bar">
+              <div class="cam-group" role="group" aria-label="카메라 프리셋">
+                <button class="cam-btn active" data-cam="overview" type="button">전체 뷰</button>
+                <button class="cam-btn" data-cam="hazwall" type="button">배기·가스 벽면</button>
+                <button class="cam-btn" data-cam="xrf" type="button">XRF 분석대</button>
+                <button class="cam-btn" data-cam="egress" type="button">비상 대응 동선</button>
+                <button class="cam-btn" data-cam="top" type="button">평면도</button>
+              </div>
+              <div class="stage-tools">
+                <button class="cam-btn active" id="toggle-quality" type="button">고화질 (반사+발광)</button>
+                <button class="cam-btn" id="toggle-labels" type="button">라벨 켜짐</button>
+              </div>
+            </div>
+
+            <div class="sim-dock">
+              <div class="sim-btn-group" role="group" aria-label="안전 시나리오 시뮬레이션">
+                <button class="sim-btn active" data-sim="normal" type="button">① 정상 배기 기류</button>
+                <button class="sim-btn" data-sim="leak" type="button">② 특수가스 누출 경보</button>
+                <button class="sim-btn" data-sim="fire" type="button">③ 화재 · 소화기 분사</button>
+              </div>
+              <div class="stage-hint">드래그: 회전 · 휠: 줌 · 설비 클릭: 법규/MSDS/점검표</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="side-panel">
+        <div class="panel-card">
+          <div class="panel-eyebrow" id="detail-cat">국소배기장치 · Chemical Fume Hood</div>
+          <h2 class="panel-title" id="detail-title">화학 흄후드</h2>
+          <div class="panel-zone" id="detail-zone">배기·유해물질 구역 (후면 좌측)</div>
+
+          <div class="tab-bar" role="tablist">
+            <button class="tab-btn active" data-tab="overview" type="button">개요 · 법규</button>
+            <button class="tab-btn" data-tab="msds" type="button">MSDS · 주의</button>
+            <button class="tab-btn" data-tab="checklist" type="button">점검 체크리스트</button>
+          </div>
+
+          <div class="tab-content" id="tab-content"></div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-eyebrow">EHS FACILITIES (9)</div>
+          <h2 class="panel-title" style="font-size:14.5px;margin-top:2px;">설비 클릭 · 점검 현황</h2>
+          <div class="equip-list" id="equip-list"></div>
+        </div>
+      </aside>
     </div>
-  </nav>
-
-  <main class="workspace">
-    <div class="left-col">
-      <div class="sim-banner tone-emerald" id="sim-banner" role="status">
-        <div class="sim-banner-left">
-          <span class="sim-badge" id="sim-badge">정상 가동</span>
-          <div>
-            <h2 id="sim-title">정상 운전 — 국소배기 및 클린 기류 유지 중</h2>
-            <p id="sim-desc">화학 흄후드 전면에서 배기덕트 방향으로 제어풍속 기류가 안정적으로 포집되며, 클린벤치는 하향 청정 기류를 유지합니다.</p>
-          </div>
-        </div>
-        <div class="sim-ppm tabular" id="sim-ppm">0.0 ppm</div>
-      </div>
-
-      <section class="stage-wrap" aria-label="3D 클린룸 디지털 트윈 뷰포트">
-        <div id="viewport"></div>
-        <div id="labels-layer"></div>
-
-        <div class="stage-top-bar">
-          <div class="cam-group" role="group" aria-label="카메라 프리셋">
-            <button class="cam-btn active" data-cam="overview" type="button">전체 뷰</button>
-            <button class="cam-btn" data-cam="hazwall" type="button">배기·가스 벽면</button>
-            <button class="cam-btn" data-cam="xrf" type="button">XRF 분석대</button>
-            <button class="cam-btn" data-cam="egress" type="button">비상 대응 동선</button>
-            <button class="cam-btn" data-cam="top" type="button">평면도</button>
-          </div>
-          <div class="stage-tools">
-            <button class="cam-btn active" id="toggle-quality" type="button">고화질 (반사+발광)</button>
-            <button class="cam-btn" id="toggle-labels" type="button">라벨 켜짐</button>
-          </div>
-        </div>
-
-        <div class="sim-dock">
-          <div class="sim-btn-group" role="group" aria-label="안전 시나리오 시뮬레이션">
-            <button class="sim-btn active" data-sim="normal" type="button">① 정상 배기 기류</button>
-            <button class="sim-btn" data-sim="leak" type="button">② 특수가스 누출 경보</button>
-            <button class="sim-btn" data-sim="fire" type="button">③ 화재 · 소화기 분사</button>
-          </div>
-          <div class="stage-hint">드래그: 회전 · 휠: 줌 · 설비 클릭: 법규/MSDS/점검표</div>
-        </div>
-      </section>
-    </div>
-
-    <aside class="side-panel">
-      <div class="panel-card">
-        <div class="panel-eyebrow" id="detail-cat">국소배기장치 · Chemical Fume Hood</div>
-        <h2 class="panel-title" id="detail-title">화학 흄후드</h2>
-        <div class="panel-zone" id="detail-zone">배기·유해물질 구역 (후면 좌측)</div>
-
-        <div class="tab-bar" role="tablist">
-          <button class="tab-btn active" data-tab="overview" type="button">개요 · 법규</button>
-          <button class="tab-btn" data-tab="msds" type="button">MSDS · 주의</button>
-          <button class="tab-btn" data-tab="checklist" type="button">점검 체크리스트</button>
-        </div>
-
-        <div class="tab-content" id="tab-content"></div>
-      </div>
-
-      <div class="panel-card">
-        <div class="panel-eyebrow">EHS FACILITIES (9)</div>
-        <h2 class="panel-title" style="font-size:14.5px;margin-top:2px;">설비 클릭 · 점검 현황</h2>
-        <div class="equip-list" id="equip-list"></div>
-      </div>
-    </aside>
   </main>
+
+  <footer class="site-footer no-print">
+    <div class="site-footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">장지석 <span>·</span> Cleanroom Lab 3D — 반도체 클린룸 · 화학 분석실 디지털 트윈</div>
+          <div class="footer-links">
+            <a href="https://github.com/jiseok8250" target="_blank" rel="noopener">github.com/jiseok8250</a>
+            <a href="mailto:wkdwltjr4@gmail.com">wkdwltjr4@gmail.com</a>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="포트폴리오 바로가기">
+          <a href="../index.html">포트폴리오 홈</a>
+          <a href="../safenet/index.html">SafeNet</a>
+          <a href="../safepass/index.html">SafePass</a>
+          <a href="../vision/index.html">Vision 3D</a>
+        </nav>
+      </div>
+      <p class="footer-disclaimer">본 포트폴리오의 데이터·시나리오·3D 모델은 취업 포트폴리오 시연용 가상 자료이며, 실제 기관·사업장의 공식 안전 기록이 아닙니다.</p>
+      <div class="footer-copy">ⓒ 2027 장지석 (산업안전기사 · 위험물산업기사). All rights reserved.</div>
+    </div>
+  </footer>
 
   <script type="module" src="./app.js"></script>
 </body>

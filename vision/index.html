@@ -275,6 +275,7 @@
         <a href="../safenet/index.html">SafeNet</a>
         <a href="../safepass/index.html">SafePass</a>
         <a href="../vision/index.html" class="is-active" aria-current="page">Vision 3D</a>
+        <a href="../lab3d/index.html">Lab 3D</a>
       </div>
     </div>
   </nav>
@@ -531,6 +532,7 @@
           <a href="../index.html">포트폴리오 홈</a>
           <a href="../safenet/index.html">SafeNet</a>
           <a href="../safepass/index.html">SafePass</a>
+          <a href="../lab3d/index.html">Cleanroom Lab 3D</a>
         </nav>
       </div>
       <p class="footer-disclaimer">본 포트폴리오의 데이터·시나리오·영상은 취업 포트폴리오 시연용 가상 자료이며, 실제 기관·학교의 공식 안전 기록이 아닙니다.</p>
@@ -1166,45 +1168,364 @@
     let isDragging = false;
     let prevPointer = { x: 0, y: 0 };
     let orbitOffset = { theta: 0, phi: 0 };
+    let visionHemiLight = null;
+    let visionDirLight = null;
+    let visionRimLight = null;
+    const visionFX = { rainGeo: null, rainPos: null, labAirGeo: null, labAirPos: null, labAirPhase: null, beacons: [], busBlinkers: [] };
+
+    const SCENE_MOODS = [
+      { bg: 0x0e1929, fog: 0x0e1929, fogDensity: 0.014, hemiSky: 0xe8f3ff, hemiGround: 0x263449, hemiInt: 0.85, dirColor: 0xf8fbff, dirInt: 1.18, rimColor: 0x60a5fa, rimInt: 0.45 }, // 0: 은주관 실험실
+      { bg: 0x162b44, fog: 0x1c3554, fogDensity: 0.010, hemiSky: 0xfff7ed, hemiGround: 0x334155, hemiInt: 0.90, dirColor: 0xfff3d6, dirInt: 1.28, rimColor: 0x38bdf8, rimInt: 0.40 }, // 1: 스콘 스퀘어
+      { bg: 0x0a1424, fog: 0x0d1b2f, fogDensity: 0.022, hemiSky: 0x64748b, hemiGround: 0x0f172a, hemiInt: 0.55, dirColor: 0x93c5fd, dirInt: 0.72, rimColor: 0xfbbf24, rimInt: 0.50 }, // 2: 폭풍의 언덕 (우천)
+      { bg: 0x111d30, fog: 0x142238, fogDensity: 0.014, hemiSky: 0x94a3b8, hemiGround: 0x1e293b, hemiInt: 0.68, dirColor: 0xfde68a, dirInt: 0.95, rimColor: 0x38bdf8, rimInt: 0.52 }  // 3: 유담관 회차로 (황혼)
+    ];
+
+    function makeGlowSpriteTexture(inner, mid) {
+      const c = document.createElement('canvas');
+      c.width = 64; c.height = 64;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(32, 32, 2, 32, 32, 31);
+      g.addColorStop(0, inner);
+      g.addColorStop(0.4, mid);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 64);
+      const tex = new THREE.CanvasTexture(c);
+      tex.encoding = THREE.sRGBEncoding;
+      return tex;
+    }
+
+    function addGlowSprite(parent, x, y, z, scale, inner, mid) {
+      const mat = new THREE.SpriteMaterial({
+        map: makeGlowSpriteTexture(inner, mid),
+        transparent: true,
+        blending: THREE.AdditiveBlending,
+        depthWrite: false
+      });
+      const sp = new THREE.Sprite(mat);
+      sp.position.set(x, y, z);
+      sp.scale.set(scale, scale, 1);
+      parent.add(sp);
+      return sp;
+    }
+
+    function buildProceduralEnvMap(targetRenderer) {
+      const pmrem = new THREE.PMREMGenerator(targetRenderer);
+      pmrem.compileEquirectangularShader();
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x16253b);
+      const panels = [
+        { pos: [0, 8, 0], size: [14, 0.4, 14], color: 0xe8f4ff },
+        { pos: [10, 4, 4], size: [0.4, 6, 10], color: 0xfff0d4 },
+        { pos: [-10, 3, -4], size: [0.4, 6, 10], color: 0x93c5fd },
+        { pos: [0, -6, 0], size: [16, 0.4, 16], color: 0x1e293b }
+      ];
+      panels.forEach(p => {
+        const m = new THREE.Mesh(
+          new THREE.BoxGeometry(...p.size),
+          new THREE.MeshBasicMaterial({ color: p.color })
+        );
+        m.position.set(...p.pos);
+        envScene.add(m);
+      });
+      const envRT = pmrem.fromScene(envScene, 0.04);
+      pmrem.dispose();
+      return envRT.texture;
+    }
+
+    function applySceneAtmosphere(camIdx) {
+      const mood = SCENE_MOODS[camIdx] || SCENE_MOODS[0];
+      scene3D.background.setHex(mood.bg);
+      if (!scene3D.fog) {
+        scene3D.fog = new THREE.FogExp2(mood.fog, mood.fogDensity);
+      } else {
+        scene3D.fog.color.setHex(mood.fog);
+        scene3D.fog.density = mood.fogDensity;
+      }
+      if (visionHemiLight) {
+        visionHemiLight.color.setHex(mood.hemiSky);
+        visionHemiLight.groundColor.setHex(mood.hemiGround);
+        visionHemiLight.intensity = mood.hemiInt;
+      }
+      if (visionDirLight) {
+        visionDirLight.color.setHex(mood.dirColor);
+        visionDirLight.intensity = mood.dirInt;
+      }
+      if (visionRimLight) {
+        visionRimLight.color.setHex(mood.rimColor);
+        visionRimLight.intensity = mood.rimInt;
+      }
+    }
+
+    function upgradeAllVisionScenes() {
+      // 1. 공통 PBR 재질 보정 + 그림자·환경반사 활성화
+      sceneGroups.forEach((group, sIdx) => {
+        if (!group) return;
+        group.traverse(obj => {
+          if (!obj.isMesh || !obj.material) return;
+          const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+          mats.forEach(mat => {
+            if (mat.isMeshStandardMaterial) {
+              mat.envMapIntensity = sIdx === 2 ? 1.45 : 1.15;
+              if (mat.roughness > 0.72) mat.roughness = 0.62;
+              if (sIdx === 0 && obj.geometry && obj.geometry.type === 'PlaneGeometry' && obj.rotation.x < -1) {
+                mat.roughness = 0.14;
+                mat.metalness = 0.16;
+                mat.envMapIntensity = 1.65; // 실험실 광택 타일 바닥
+              }
+              if (sIdx === 2 && obj.geometry && obj.geometry.type === 'PlaneGeometry') {
+                mat.roughness = 0.09;
+                mat.metalness = 0.30;
+                mat.envMapIntensity = 1.9; // 젖은 경사로 빗물 반사
+              }
+              if (sIdx === 3 && obj.geometry && obj.geometry.type === 'PlaneGeometry' && obj.rotation.x < -1) {
+                mat.roughness = 0.22;
+                mat.metalness = 0.20;
+                mat.envMapIntensity = 1.45; // 회차로 아스팔트 광택
+              }
+              mat.needsUpdate = true;
+            }
+          });
+        });
+      });
+
+      // 2. [Scene 0] 은주관 실험실: 천장 발광 LED + 비상구 유도등 + 흄후드 배기덕트 & 기류 입자
+      if (sceneGroups[0]) {
+        const g0 = sceneGroups[0];
+        [[-4.2, 6.2, -2.5], [4.2, 6.2, -2.5], [-4.2, 6.2, 3.5], [4.2, 6.2, 3.5]].forEach(([x, y, z]) => {
+          const bar = new THREE.Mesh(
+            new THREE.BoxGeometry(3.2, 0.09, 0.45),
+            new THREE.MeshBasicMaterial({ color: 0xe8f6ff })
+          );
+          bar.position.set(x, y, z);
+          g0.add(bar);
+          addGlowSprite(g0, x, y - 0.1, z, 2.4, 'rgba(224,242,254,0.65)', 'rgba(125,211,252,0.18)');
+        });
+        const labFill = new THREE.PointLight(0xe0f2fe, 1.0, 18, 1.6);
+        labFill.position.set(0, 5.2, 0);
+        g0.add(labFill);
+
+        // 녹색 발광 비상구 유도등 + 후광
+        const exitBox = new THREE.Mesh(
+          new THREE.BoxGeometry(1.5, 0.48, 0.16),
+          new THREE.MeshBasicMaterial({ color: 0x10b981 })
+        );
+        exitBox.position.set(6.4, 5.2, -7.25);
+        g0.add(exitBox);
+        addGlowSprite(g0, 6.4, 5.2, -7.0, 2.6, 'rgba(110,231,183,0.9)', 'rgba(16,185,129,0.28)');
+
+        // 흄후드 상부 스테인리스 배기덕트 & 기류 입자
+        const duct = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.28, 0.34, 2.8, 18),
+          new THREE.MeshStandardMaterial({ color: 0xdbe4ee, metalness: 0.88, roughness: 0.22 })
+        );
+        duct.position.set(-6.5, 5.1, -4.6);
+        g0.add(duct);
+
+        const airCount = 110;
+        const airPos = new Float32Array(airCount * 3);
+        const airPhase = new Float32Array(airCount);
+        for (let i = 0; i < airCount; i++) airPhase[i] = Math.random();
+        const airGeo = new THREE.BufferGeometry();
+        airGeo.setAttribute('position', new THREE.BufferAttribute(airPos, 3));
+        const airPts = new THREE.Points(
+          airGeo,
+          new THREE.PointsMaterial({
+            map: makeGlowSpriteTexture('rgba(110,231,183,1)', 'rgba(16,185,129,0.3)'),
+            size: 0.26, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false
+          })
+        );
+        g0.add(airPts);
+        visionFX.labAirGeo = airGeo;
+        visionFX.labAirPos = airPos;
+        visionFX.labAirPhase = airPhase;
+      }
+
+      // 3. [Scene 1] 스콘 스퀘어: 안전펜스 4코너 호박색 점멸 경광등
+      if (sceneGroups[1]) {
+        const g1 = sceneGroups[1];
+        [[-3.6, 1.35, 1.4], [3.6, 1.35, 1.4], [-3.6, 1.35, -3.2], [3.6, 1.35, -3.2]].forEach(([x, y, z]) => {
+          const dome = new THREE.Mesh(
+            new THREE.SphereGeometry(0.14, 14, 10),
+            new THREE.MeshBasicMaterial({ color: 0xf59e0b })
+          );
+          dome.position.set(x, y, z);
+          g1.add(dome);
+          const halo = addGlowSprite(g1, x, y, z, 1.65, 'rgba(254,240,138,0.95)', 'rgba(245,158,11,0.32)');
+          visionFX.beacons.push({ dome, halo, baseScale: 1.65 });
+        });
+      }
+
+      // 4. [Scene 2] 폭풍의 언덕: 우천 3D 빗줄기 입자 + 따뜻한 가로등 3기 + 젖은 노면 반사광
+      if (sceneGroups[2]) {
+        const g2 = sceneGroups[2];
+        // 가로등 3기
+        [-4.2, 0.2, 4.6].forEach((zPos) => {
+          const yBase = getHillSurfaceY(zPos);
+          const pole = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.08, 0.11, 5.2, 12),
+            new THREE.MeshStandardMaterial({ color: 0x475569, metalness: 0.78, roughness: 0.28 })
+          );
+          pole.position.set(-5.2, yBase + 2.6, zPos);
+          g2.add(pole);
+          const arm = new THREE.Mesh(
+            new THREE.BoxGeometry(1.5, 0.09, 0.09),
+            new THREE.MeshStandardMaterial({ color: 0x64748b, metalness: 0.78, roughness: 0.28 })
+          );
+          arm.position.set(-4.5, yBase + 5.15, zPos);
+          g2.add(arm);
+          const bulb = new THREE.Mesh(
+            new THREE.SphereGeometry(0.18, 12, 10),
+            new THREE.MeshBasicMaterial({ color: 0xfef08a })
+          );
+          bulb.position.set(-3.8, yBase + 5.05, zPos);
+          g2.add(bulb);
+          addGlowSprite(g2, -3.8, yBase + 5.05, zPos, 3.2, 'rgba(254,249,195,0.95)', 'rgba(245,158,11,0.28)');
+          const lampLight = new THREE.PointLight(0xfde68a, 1.4, 12, 1.7);
+          lampLight.position.set(-3.6, yBase + 4.6, zPos);
+          g2.add(lampLight);
+        });
+
+        // 380개 빗줄기 입자
+        const rainCount = 380;
+        const rainPos = new Float32Array(rainCount * 3);
+        for (let i = 0; i < rainCount; i++) {
+          rainPos[i * 3] = (Math.random() - 0.5) * 18;
+          rainPos[i * 3 + 1] = Math.random() * 11;
+          rainPos[i * 3 + 2] = (Math.random() - 0.5) * 18;
+        }
+        const rainGeo = new THREE.BufferGeometry();
+        rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+        const rainPts = new THREE.Points(
+          rainGeo,
+          new THREE.PointsMaterial({
+            color: 0xbae6fd, size: 0.14, transparent: true, opacity: 0.62, depthWrite: false
+          })
+        );
+        g2.add(rainPts);
+        visionFX.rainGeo = rainGeo;
+        visionFX.rainPos = rainPos;
+      }
+
+      // 5. [Scene 3] 유담관 회차로: 마을버스 발광 헤드라이트·방향지시등 + 횡단보도 경광등
+      if (sceneGroups[3] && sceneActors[3] && sceneActors[3].busGroup) {
+        const bus = sceneActors[3].busGroup;
+        [-0.75, 0.75].forEach(zOff => {
+          const head = new THREE.Mesh(
+            new THREE.BoxGeometry(0.12, 0.24, 0.34),
+            new THREE.MeshBasicMaterial({ color: 0xffffff })
+          );
+          head.position.set(2.74, 0.78, zOff);
+          bus.add(head);
+          addGlowSprite(bus, 2.95, 0.78, zOff, 2.1, 'rgba(255,255,255,0.95)', 'rgba(186,230,253,0.34)');
+
+          const blink = addGlowSprite(bus, 2.86, 1.08, zOff * 1.15, 1.3, 'rgba(254,240,138,0.95)', 'rgba(245,158,11,0.35)');
+          visionFX.busBlinkers.push(blink);
+        });
+        const busBeam = new THREE.PointLight(0xe0f2fe, 1.6, 10, 1.6);
+        busBeam.position.set(3.6, 1.0, 0);
+        bus.add(busBeam);
+
+        // 횡단보도 상부 가로등 글로우
+        const g3 = sceneGroups[3];
+        addGlowSprite(g3, 0.6, 5.4, -2.5, 3.4, 'rgba(254,243,199,0.9)', 'rgba(251,191,36,0.22)');
+        const crossLight = new THREE.PointLight(0xfde68a, 1.35, 16, 1.6);
+        crossLight.position.set(0.6, 5.0, -1.5);
+        g3.add(crossLight);
+      }
+    }
+
+    function updateVisionFX(dt, t) {
+      // Scene 0: 흄후드 배기 기류 흐름
+      if (visionFX.labAirGeo && (activeCam === 0 || layoutMode === 'quad')) {
+        const pos = visionFX.labAirPos;
+        const ph = visionFX.labAirPhase;
+        for (let i = 0; i < ph.length; i++) {
+          ph[i] = (ph[i] + dt * 0.48) % 1;
+          const u = ph[i];
+          const lane = ((i % 11) / 10 - 0.5) * 1.9;
+          pos[i * 3] = -6.5 + lane * (1 - u * 0.65);
+          pos[i * 3 + 1] = 1.45 + u * 3.4;
+          pos[i * 3 + 2] = -3.4 - u * 1.25;
+        }
+        visionFX.labAirGeo.attributes.position.needsUpdate = true;
+      }
+      // Scene 1: 경광등 점멸
+      const pulse = 0.5 + 0.5 * Math.sin(t * 7.5);
+      visionFX.beacons.forEach(b => {
+        const s = b.baseScale * (0.75 + pulse * 0.55);
+        b.halo.scale.set(s, s, 1);
+      });
+      // Scene 2: 빗줄기 낙하
+      if (visionFX.rainGeo && (activeCam === 2 || layoutMode === 'quad')) {
+        const rp = visionFX.rainPos;
+        for (let i = 0; i < rp.length; i += 3) {
+          rp[i + 1] -= dt * 13.5;
+          rp[i + 2] += dt * 1.6;
+          if (rp[i + 1] < 0) {
+            rp[i + 1] = 10.5;
+            rp[i + 2] = (Math.random() - 0.5) * 18;
+          }
+        }
+        visionFX.rainGeo.attributes.position.needsUpdate = true;
+      }
+      // Scene 3: 마을버스 방향지시등 점멸
+      const blinkOn = Math.sin(t * 9.0) > 0;
+      visionFX.busBlinkers.forEach(sp => { sp.visible = blinkOn; });
+    }
 
     function initThreeEngine() {
       const container = document.getElementById('webgl-container');
       scene3D = new THREE.Scene();
-      scene3D.background = new THREE.Color(0x0f172a);
+      scene3D.background = new THREE.Color(0x0e1929);
 
       camera3D = new THREE.PerspectiveCamera(50, container.clientWidth / container.clientHeight, 0.1, 160);
 
       renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       renderer.setSize(container.clientWidth, container.clientHeight);
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.12;
       renderer.shadowMap.enabled = true;
       renderer.shadowMap.type = THREE.PCFSoftShadowMap;
       container.innerHTML = '';
       container.appendChild(renderer.domElement);
 
-      // 조명
-      const hemiLight = new THREE.HemisphereLight(0xffffff, 0x475569, 0.88);
-      scene3D.add(hemiLight);
+      // PBR 스튜디오/스카이 환경맵 적용
+      scene3D.environment = buildProceduralEnvMap(renderer);
 
-      const dirLight = new THREE.DirectionalLight(0xffffff, 0.85);
-      dirLight.position.set(12, 22, 16);
-      dirLight.castShadow = true;
-      dirLight.shadow.mapSize.width = 1024;
-      dirLight.shadow.mapSize.height = 1024;
-      dirLight.shadow.camera.near = 1;
-      dirLight.shadow.camera.far = 65;
+      // 3점 조명 (Hemisphere + Key Directional + Rim Light)
+      visionHemiLight = new THREE.HemisphereLight(0xe8f3ff, 0x263449, 0.85);
+      scene3D.add(visionHemiLight);
+
+      visionDirLight = new THREE.DirectionalLight(0xf8fbff, 1.18);
+      visionDirLight.position.set(12, 22, 16);
+      visionDirLight.castShadow = true;
+      visionDirLight.shadow.mapSize.width = 2048;
+      visionDirLight.shadow.mapSize.height = 2048;
+      visionDirLight.shadow.bias = -0.0004;
+      visionDirLight.shadow.normalBias = 0.025;
+      visionDirLight.shadow.camera.near = 1;
+      visionDirLight.shadow.camera.far = 65;
       const d = 18;
-      dirLight.shadow.camera.left = -d;
-      dirLight.shadow.camera.right = d;
-      dirLight.shadow.camera.top = d;
-      dirLight.shadow.camera.bottom = -d;
-      scene3D.add(dirLight);
+      visionDirLight.shadow.camera.left = -d;
+      visionDirLight.shadow.camera.right = d;
+      visionDirLight.shadow.camera.top = d;
+      visionDirLight.shadow.camera.bottom = -d;
+      scene3D.add(visionDirLight);
 
-      // 4개 구역 3D 씬 생성
+      visionRimLight = new THREE.DirectionalLight(0x60a5fa, 0.45);
+      visionRimLight.position.set(-14, 12, -10);
+      scene3D.add(visionRimLight);
+
+      // 4개 구역 3D 씬 생성 + PBR/발광/입자 고도화 패스
       sceneGroups[0] = buildLabScene();
       sceneGroups[1] = buildSconSquareScene();
       sceneGroups[2] = buildStormHillScene();
       sceneGroups[3] = buildYudamBusScene();
+      upgradeAllVisionScenes();
+      applySceneAtmosphere(0);
 
       sceneGroups.forEach((g, idx) => {
         g.visible = (idx === 0);
@@ -2223,9 +2544,11 @@
       lastFrameTime = now;
 
       updateSceneAnimations(dt);
+      updateVisionFX(dt, simTime);
       applyCameraPose(activeCam);
 
       if (layoutMode === 'single') {
+        applySceneAtmosphere(activeCam);
         renderer.setViewport(0, 0, renderer.domElement.clientWidth, renderer.domElement.clientHeight);
         renderer.setScissorTest(false);
         renderer.render(scene3D, camera3D);
@@ -2240,6 +2563,7 @@
         for (let i = 0; i < 4; i++) {
           sceneGroups.forEach((g, idx) => { g.visible = (idx === i); });
           activeCam = i;
+          applySceneAtmosphere(i);
           applyCameraPose(i);
           const col = i % 2;
           const row = Math.floor(i / 2);
@@ -2249,6 +2573,7 @@
           renderer.render(scene3D, camera3D);
         }
         activeCam = savedCam;
+        applySceneAtmosphere(savedCam);
         sceneGroups.forEach((g, idx) => { g.visible = (idx === savedCam); });
         renderer.setScissorTest(false);
       }
