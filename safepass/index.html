@@ -18,6 +18,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
   <link rel="stylesheet" href="../assets/base.css" />
+  <script src="../assets/scroll.js" defer></script>
   <style>
     body {
       background:
@@ -255,6 +256,122 @@
       .head-right { width: 100%; justify-content: space-between; }
       .zone-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
+
+    /* ======================================================================
+       v2 REDESIGN — dark neon depth, sticky briefing header, scroll reveal
+       기능(3개 언어·서명·PTW·QR)은 그대로 유지
+       ====================================================================== */
+    body { position: relative; }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, .055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, .055) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(130% 85% at 50% 0%, #000 20%, transparent 78%);
+      -webkit-mask-image: radial-gradient(130% 85% at 50% 0%, #000 20%, transparent 78%);
+    }
+    .subnav, .page-shell, .site-footer { position: relative; z-index: 1; }
+    .subnav { background: rgba(5, 10, 20, .9); box-shadow: 0 10px 30px -24px rgba(0, 0, 0, .9); }
+    .subnav-links a.is-active { background: rgba(34, 211, 238, .14); color: var(--cyan-300); box-shadow: inset 0 0 0 1px rgba(34, 211, 238, .4); }
+
+    .page-shell { padding-top: 20px; }
+    .app-head {
+      position: relative; z-index: 2;
+      margin: 0 -12px 16px; padding: 14px 16px; border-radius: 18px;
+      background: rgba(6, 12, 24, .84);
+      backdrop-filter: saturate(150%) blur(14px);
+      -webkit-backdrop-filter: saturate(150%) blur(14px);
+      border: 1px solid rgba(56, 189, 248, .2);
+      box-shadow: 0 22px 44px -34px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .05);
+    }
+    .app-head::before {
+      content: ""; position: absolute; left: 16px; right: 16px; top: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(34, 211, 238, .8), rgba(16, 185, 129, .8), transparent);
+    }
+    .app-logo {
+      background: linear-gradient(140deg, #22d3ee, #0f766e);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, .4), 0 14px 30px -14px rgba(34, 211, 238, .9);
+    }
+    .app-head h1 { letter-spacing: -0.035em; }
+    .lang-btn.active { background: linear-gradient(135deg, #22d3ee, #34d399); color: #04222b; box-shadow: 0 8px 18px -10px rgba(34, 211, 238, .8); }
+
+    .zone-tabs { margin: 16px 0 18px; }
+    .zone-tab {
+      position: relative; overflow: hidden;
+      background: linear-gradient(170deg, rgba(13, 26, 48, .94), rgba(7, 15, 30, .94));
+      border-radius: 14px; padding: 11px 13px;
+      transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+    }
+    .zone-tab:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -18px rgba(34, 211, 238, .6); }
+    .zone-tab.active {
+      background: linear-gradient(140deg, rgba(8, 145, 178, .32), rgba(6, 78, 59, .3));
+      border-color: rgba(34, 211, 238, .7);
+      box-shadow: 0 0 0 1px rgba(34, 211, 238, .25), 0 16px 34px -20px rgba(34, 211, 238, .65);
+    }
+    .zone-tab.active::after {
+      content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 2px;
+      background: linear-gradient(90deg, #22d3ee, #34d399); box-shadow: 0 0 10px rgba(34, 211, 238, .8);
+    }
+
+    .panel {
+      position: relative; border-radius: 22px;
+      background: linear-gradient(172deg, rgba(14, 28, 52, .94), rgba(7, 15, 31, .95));
+      border: 1px solid rgba(56, 189, 248, .18);
+      box-shadow: 0 28px 54px -38px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .05);
+      transition: border-color .25s ease, box-shadow .25s ease;
+    }
+    .panel:hover { border-color: rgba(56, 189, 248, .32); }
+    .media-card { border-color: rgba(34, 211, 238, .3); box-shadow: 0 30px 60px -36px rgba(8, 145, 178, .55), inset 0 1px 0 rgba(255, 255, 255, .06); }
+    .visual-stage { border-bottom: 1px solid rgba(34, 211, 238, .2); }
+    .visual-stage::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background:
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, .028) 0 1px, transparent 1px 3px),
+        radial-gradient(115% 90% at 50% 45%, transparent 55%, rgba(2, 6, 23, .55) 100%);
+    }
+    .visual-stage::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      box-shadow: inset 0 0 0 1px rgba(34, 211, 238, .12), inset 0 0 80px rgba(34, 211, 238, .12);
+    }
+    .visual-badge { z-index: 3; background: rgba(2, 6, 23, .78); border-color: rgba(34, 211, 238, .3); color: #bae6fd; }
+    .stage-body { border-top: 0; }
+    .zone-title { text-shadow: 0 0 24px rgba(34, 211, 238, .35); }
+    .risk-pill { background: rgba(245, 158, 11, .12); box-shadow: inset 0 0 0 1px rgba(245, 158, 11, .22); }
+    .fact-chip { background: rgba(16, 185, 129, .1); box-shadow: inset 0 0 0 1px rgba(16, 185, 129, .16); }
+
+    .panel-title { position: relative; padding-left: 13px; }
+    .panel-title::before {
+      content: ""; position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+      width: 4px; height: 15px; border-radius: 2px; background: linear-gradient(180deg, #22d3ee, #34d399);
+      box-shadow: 0 0 10px rgba(34, 211, 238, .7);
+    }
+    .progress-track { height: 6px; background: #12213a; }
+    .progress-fill { background: linear-gradient(90deg, #22d3ee, #34d399); box-shadow: 0 0 14px rgba(34, 211, 238, .55); }
+    .ppe-item { background: rgba(9, 19, 37, .85); border-radius: 15px; }
+    .ppe-item:hover { border-color: rgba(34, 211, 238, .55); box-shadow: 0 0 0 1px rgba(34, 211, 238, .16); }
+    .ppe-item.checked { border-color: rgba(52, 211, 153, .55); background: linear-gradient(120deg, rgba(6, 78, 59, .5), rgba(8, 51, 68, .35)); box-shadow: inset 3px 0 0 #34d399; }
+    .ppe-item.checked .check-circle { box-shadow: 0 0 14px rgba(52, 211, 153, .65); }
+    .ptw-title { color: #7df3c9; text-shadow: 0 0 18px rgba(52, 211, 153, .3); }
+    .field input { background: #060e1c; }
+    .sig-canvas { box-shadow: inset 0 0 0 1px rgba(34, 211, 238, .35), 0 14px 30px -20px rgba(34, 211, 238, .5); }
+    .pass-btn.ready { background: linear-gradient(135deg, #22d3ee, #10b981); color: #04241f; box-shadow: 0 16px 32px -16px rgba(34, 211, 238, .85); }
+    .pass-btn.ready:hover { background: linear-gradient(135deg, #67e8f9, #34d399); }
+    .permit-result { background: linear-gradient(140deg, rgba(6, 78, 59, .45), rgba(8, 51, 68, .35)); box-shadow: inset 0 0 0 1px rgba(52, 211, 153, .15); }
+    .qr-box { background: rgba(9, 19, 37, .85); }
+    .qr-frame { box-shadow: 0 0 0 3px rgba(34, 211, 238, .25), 0 0 24px rgba(34, 211, 238, .35); }
+    .log-item { background: rgba(9, 19, 37, .85); }
+
+    @media (max-width: 960px) {
+      .app-head { margin: 0 0 12px; }
+    }
+    @media (min-width: 961px) {
+      /* 좌우 경렬: 브리핑 카드는 스크롤 중에도 현장에 남아 있도록 고정 */
+      .media-card { position: sticky; top: 74px; }
+    }
+    @media (max-width: 640px) {
+      .app-head { padding: 13px; }
+    }
   </style>
 </head>
 <body>
@@ -303,11 +420,11 @@
       </div>
     </header>
 
-    <nav class="zone-tabs" id="zoneTabs" aria-label="위험 구역 선택"></nav>
+    <nav class="zone-tabs" id="zoneTabs" aria-label="위험 구역 선택" data-stagger="55"></nav>
 
     <main class="main-grid">
       <!-- 좌측: 안전 브리핑 다이어그램 -->
-      <section class="panel media-card" aria-label="구역 안전 브리핑">
+      <section class="panel media-card" aria-label="구역 안전 브리핑" data-reveal="zoom">
         <div class="visual-stage">
           <div class="visual-badge no-print"><span class="dot"></span><span id="visualBadgeText">시연용 가상 시나리오</span></div>
           <div id="zoneVisual"></div>
@@ -327,9 +444,9 @@
       </section>
 
       <!-- 우측: 3종 확인 · PTW 발급 · QR · 최근 발급 기록 -->
-      <div class="stack">
+      <div class="stack" data-stagger="90">
 
-        <section class="panel" aria-labelledby="lblTriple">
+        <section class="panel" aria-labelledby="lblTriple" data-reveal>
           <div class="panel-head">
             <div class="panel-title" id="lblTriple">필수 보호구 &amp; 안전조치 3종 확인</div>
             <span class="counter-pill" id="tripleCounter">0 / 3</span>
@@ -339,7 +456,7 @@
           <div class="ppe-cards" id="tripleCards"></div>
         </section>
 
-        <section class="panel" aria-labelledby="lblPtwTitle">
+        <section class="panel" aria-labelledby="lblPtwTitle" data-reveal>
           <div class="ptw-top">
             <div class="ptw-title" id="lblPtwTitle">작업자 서명 및 디지털 작업허가 발급</div>
             <span class="ptw-tag">DIGITAL PTW</span>
@@ -384,7 +501,7 @@
           </div>
         </section>
 
-        <section class="panel" aria-label="현장 QR">
+        <section class="panel" aria-label="현장 QR" data-reveal>
           <div class="qr-box">
             <div class="qr-frame" id="qrContainer" aria-label="현장 접속용 QR 코드"></div>
             <div class="qr-meta">
@@ -399,7 +516,7 @@
           </div>
         </section>
 
-        <section class="panel" aria-label="최근 발급 기록">
+        <section class="panel" aria-label="최근 발급 기록" data-reveal>
           <div class="log-head">
             <div>
               <div class="panel-title" id="lblRecentTitle" style="font-size: 14.5px;">최근 발급 기록</div>
@@ -449,7 +566,7 @@
           <a href="../index.html">포트폴리오 홈</a>
           <a href="../safenet/index.html">SafeNet</a>
           <a href="../vision/index.html">Vision 3D</a>
-          <a href="../lab3d/index.html">Cleanroom Lab 3D</a>
+          <a href="../lab3d/index.html">Lab 3D</a>
         </nav>
       </div>
       <p class="footer-disclaimer">본 포트폴리오의 데이터·시나리오·영상은 취업 포트폴리오 시연용 가상 자료이며, 실제 기관·학교의 공식 안전 기록이 아닙니다.</p>

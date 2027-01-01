@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>장지석 | EHS·안전관리 포트폴리오 — SafeNet · SafePass · Vision 3D · Cleanroom Lab 3D</title>
-  <meta name="description" content="장지석의 EHS·안전관리 포트폴리오. 산업안전보건법 제36조 위험성평가 5단계(SafeNet), 한·영·베 3개 국어 디지털 작업허가(SafePass), 3D 시나리오 & TBM 일지(Vision 3D), 반도체 클린룸·화학 분석실 3D 디지털 트윈(Cleanroom Lab 3D)." />
-  <meta name="theme-color" content="#14171a" />
+  <meta name="description" content="장지석의 EHS·안전관리 포트폴리오. 산업안전보건법 제36조 서식 기반 위험성평가 5단계 & PDCA 대장(SafeNet), 한·영·베 3개 국어 안전 브리핑 & 디지털 작업허가(SafePass), 3D 시나리오 시뮬레이션 & TBM 일지(Vision 3D), 반도체 클린룸·화학 분석실 3D 디지털 트윈(Cleanroom Lab 3D)." />
+  <meta name="theme-color" content="#070d18" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="canonical" href="https://jiseok8250.github.io/safety-portfolio/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="장지석 · EHS Safety Portfolio" />
-  <meta property="og:title" content="장지석 | EHS·안전관리 포트폴리오 — 현장 안전관리 도구 4종" />
-  <meta property="og:description" content="위험성평가 5단계 & PDCA 대장, 한·영·베 3개 국어 디지털 작업허가(PTW), 3D 시나리오 TBM 일지, 반도체 클린룸 3D 디지털 트윈을 직접 기획·구현했습니다." />
+  <meta property="og:title" content="장지석 | EHS·안전관리 포트폴리오 — SafeNet · SafePass · Vision 3D" />
+  <meta property="og:description" content="위험성평가 5단계 & PDCA 대장, 한·영·베 3개 국어 디지털 작업허가(PTW), 3D 시나리오 시뮬레이션 & TBM 일지를 직접 기획·구현했습니다." />
   <meta property="og:url" content="https://jiseok8250.github.io/safety-portfolio/" />
   <meta property="og:image" content="https://jiseok8250.github.io/safety-portfolio/assets/og-image.png" />
   <meta property="og:locale" content="ko_KR" />
@@ -19,1053 +19,1317 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
   <link rel="stylesheet" href="assets/base.css" />
   <style>
+    /* ======================================================================
+       장지석 EHS Portfolio — 홈 v3 (스크롤 스토리텔링 · Field Manual 톤)
+       ====================================================================== */
     :root {
-      --ehs-ground: #f3f4f0;
-      --ehs-paper: #ffffff;
-      --ehs-ink: #14171a;
-      --ehs-muted: #4b5563;
-      --ehs-rule: #14171a;
-      --ehs-hairline: #d4d8d1;
-      --ks-green: #007a52;
-      --ks-green-soft: #e6f4ee;
-      --ks-yellow: #f2b705;
-      --ks-yellow-soft: #fef9e2;
-      --ks-red: #cf222e;
-      --ks-red-soft: #fdecee;
-      --ks-blue: #0b57d0;
-      --ks-blue-soft: #eaf1fe;
-      --mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+      --ink-950: #050a14;
+      --ink-900: #070d18;
+      --ink-850: #0a1322;
+      --ink-800: #0e1a2e;
+      --paper: #f3f1ea;
+      --paper-2: #e9e5d9;
+      --line: rgba(15, 23, 42, .12);
+      --signal: #f5b301;
+      --signal-soft: #ffd166;
+      --mono: var(--font-mono);
     }
+    body { background: var(--paper); color: var(--slate-900); }
+    .mono { font-family: var(--mono); letter-spacing: .02em; }
 
-    body {
-      background: var(--ehs-ground);
-      color: var(--ehs-ink);
-    }
-
-    /* ---------- Top KS Hazard Trim + Header ---------- */
-    .hazard-trim {
-      height: 6px;
-      background: repeating-linear-gradient(
-        -45deg,
-        var(--ks-yellow) 0px,
-        var(--ks-yellow) 12px,
-        var(--ehs-ink) 12px,
-        var(--ehs-ink) 24px
-      );
-    }
-
+    /* ---------- Header ---------- */
     .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 80;
-      background: var(--ehs-ink);
-      color: #f3f4f0;
-      border-bottom: 2px solid var(--ehs-ink);
+      position: sticky; top: 0; z-index: 90;
+      background: rgba(7, 13, 24, .86);
+      backdrop-filter: saturate(150%) blur(14px);
+      -webkit-backdrop-filter: saturate(150%) blur(14px);
+      border-bottom: 1px solid rgba(148, 163, 184, .16);
+    }
+    .site-header::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(16, 185, 129, .55) 20%, rgba(34, 211, 238, .45) 50%, rgba(245, 179, 1, .55) 80%, transparent);
+      opacity: .8;
     }
     .header-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+      max-width: 1280px; margin: 0 auto; padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      color: #fff;
-    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; color: #fff; flex-shrink: 0; }
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1.5px solid var(--ks-yellow);
-      background: #14171a;
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(140deg, var(--emerald-500), #0f766e);
+      box-shadow: 0 10px 22px -12px rgba(16, 185, 129, .9);
     }
-    .brand-name {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
+    .brand-name { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+    .brand-name span { color: var(--emerald-300); }
+    .brand-sub { display: block; font-family: var(--mono); font-size: 9.5px; font-weight: 600; color: var(--slate-400); letter-spacing: .14em; }
+
+    .header-nav { display: flex; align-items: center; gap: 2px; }
+    .header-nav a.nav-sec {
+      position: relative;
+      padding: 8px 11px; border-radius: 8px; font-size: 12.5px; font-weight: 700; color: var(--slate-300);
+      transition: color .15s ease, background-color .15s ease;
     }
-    .brand-sub {
-      display: block;
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 700;
-      color: #9ca3af;
-      letter-spacing: 0.08em;
-      margin-top: 2px;
+    .header-nav a.nav-sec:hover { color: #fff; background: rgba(255, 255, 255, .06); }
+    .header-nav a.nav-sec.is-current { color: #fff; }
+    .header-nav a.nav-sec.is-current::after {
+      content: ""; position: absolute; left: 11px; right: 11px; bottom: 3px; height: 2px; border-radius: 2px;
+      background: var(--signal);
     }
-    .header-nav {
-      display: flex;
-      align-items: center;
-      gap: 4px;
+    .nav-sep { width: 1px; height: 18px; background: rgba(148, 163, 184, .25); margin: 0 6px; }
+    .nav-proj { display: flex; align-items: center; gap: 4px; }
+    .nav-proj a {
+      padding: 6px 10px; border-radius: 8px; font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+      color: var(--slate-300); border: 1px solid rgba(148, 163, 184, .2); background: rgba(255, 255, 255, .03);
+      transition: color .15s ease, border-color .15s ease, background-color .15s ease;
     }
-    .header-nav a {
-      padding: 7px 11px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #d1d5db;
-      border: 1px solid transparent;
-      transition: border-color .15s ease, color .15s ease, background-color .15s ease;
-    }
-    .header-nav a:hover {
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-    .header-nav .nav-gh {
-      margin-left: 6px;
-      border-color: var(--ks-yellow);
-      color: var(--ks-yellow);
-      font-family: var(--mono);
-      font-size: 11.5px;
-    }
-    .header-nav .nav-gh:hover {
-      background: var(--ks-yellow);
-      color: var(--ehs-ink);
-    }
+    .nav-proj a:hover { color: #fff; border-color: rgba(255, 255, 255, .4); }
+    .nav-proj a.p-net:hover { border-color: var(--emerald-400); color: var(--emerald-300); }
+    .nav-proj a.p-pass:hover { border-color: var(--cyan-400); color: var(--cyan-300); }
+    .nav-proj a.p-vision:hover { border-color: #60a5fa; color: #93c5fd; }
+    .nav-proj a.p-lab:hover { border-color: var(--emerald-400); color: var(--emerald-300); }
+    .header-git { margin-left: 4px; }
     .nav-toggle { display: none; }
 
-    /* ---------- Hero: Industrial EHS Control Placard ---------- */
-    .placard-hero {
-      max-width: 1240px;
-      margin: 28px auto 0;
-      padding: 0 20px;
+    /* ---------- Chapter rail ---------- */
+    .chapter-rail {
+      position: fixed; left: 20px; top: 50%; transform: translateY(-50%); z-index: 70;
+      display: flex; flex-direction: column; gap: 12px; align-items: flex-start;
+      font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em;
+      mix-blend-mode: difference; color: rgba(255, 255, 255, .5);
     }
-    .placard-frame {
-      background: var(--ehs-paper);
-      border: 2px solid var(--ehs-rule);
-      display: grid;
-      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+    .chapter-rail a {
+      display: flex; align-items: center; gap: 8px; color: inherit;
+      transition: color .2s ease;
     }
-    .placard-left {
-      padding: 36px 34px 32px;
-      border-right: 2px solid var(--ehs-rule);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
+    .chapter-rail a::before {
+      content: ""; width: 6px; height: 6px; border-radius: 50%; border: 1.5px solid currentColor;
+      transition: background-color .2s ease, transform .2s ease, border-color .2s ease;
     }
-    .placard-meta-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--ehs-hairline);
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--ehs-muted);
-    }
-    .doc-code {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--ehs-ink);
-    }
-    .doc-code .sq {
-      width: 10px;
-      height: 10px;
-      background: var(--ks-green);
-      display: inline-block;
-    }
-    .placard-headline-eyebrow {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--ks-green);
-      letter-spacing: -0.01em;
-      margin-bottom: 10px;
-    }
-    .placard-h1 {
-      font-size: clamp(34px, 4.4vw, 56px);
-      line-height: 1.12;
-      letter-spacing: -0.04em;
-      font-weight: 900;
-      color: var(--ehs-ink);
-    }
-    .placard-h1 .accent-line {
-      display: inline-block;
-      background: var(--ks-yellow);
-      padding: 0 8px 2px;
-      margin-top: 4px;
-    }
-    .placard-lead {
-      margin-top: 20px;
-      max-width: 560px;
-      font-size: 15px;
-      line-height: 1.75;
-      color: #374151;
-    }
-    .placard-lead strong { color: var(--ehs-ink); font-weight: 800; }
+    .chapter-rail a.is-current { color: #fff; }
+    .chapter-rail a.is-current::before { background: #fff; border-color: #fff; transform: scale(1.35); }
+    .chapter-rail a span { opacity: 0; transform: translateX(-4px); transition: opacity .2s ease, transform .2s ease; }
+    .chapter-rail a:hover span, .chapter-rail a.is-current span { opacity: 1; transform: none; }
+    @media (max-width: 1320px) { .chapter-rail { display: none; } }
 
-    .placard-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 24px;
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative; overflow: hidden; color: #fff; isolation: isolate;
+      background:
+        radial-gradient(900px 520px at 8% -12%, rgba(16, 185, 129, .18), transparent 60%),
+        radial-gradient(760px 460px at 96% 4%, rgba(245, 179, 1, .12), transparent 62%),
+        linear-gradient(180deg, #050a14 0%, #070d18 55%, #0b1729 100%);
     }
-    .ehs-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 20px;
-      font-size: 13.5px;
+    .hero-layer { position: absolute; inset: -12% 0; pointer-events: none; z-index: -1; will-change: transform; }
+    .hero-grid {
+      background-image:
+        linear-gradient(rgba(148, 163, 184, .085) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, .085) 1px, transparent 1px),
+        linear-gradient(rgba(148, 163, 184, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, .035) 1px, transparent 1px);
+      background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+      mask-image: radial-gradient(120% 95% at 50% 20%, #000 35%, transparent 88%);
+      -webkit-mask-image: radial-gradient(120% 95% at 50% 20%, #000 35%, transparent 88%);
+    }
+    .hero-orb { position: absolute; border-radius: 50%; filter: blur(10px); opacity: .8; z-index: -1; pointer-events: none; will-change: transform; }
+    .hero-orb.a { width: 420px; height: 420px; left: -120px; top: 80px; background: radial-gradient(circle, rgba(16, 185, 129, .28), transparent 66%); }
+    .hero-orb.b { width: 360px; height: 360px; right: -80px; top: -60px; background: radial-gradient(circle, rgba(245, 179, 1, .2), transparent 66%); }
+    .hero-ribbon {
+      position: absolute; left: -10%; right: -10%; top: 0; height: 7px; z-index: 2;
+      background: repeating-linear-gradient(135deg, var(--signal) 0 14px, #0b1424 14px 28px);
+      opacity: .9;
+    }
+    .hero-inner {
+      position: relative; max-width: 1280px; margin: 0 auto; padding: 92px 24px 78px;
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 56px; align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .2em; color: var(--emerald-300);
+    }
+    .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--emerald-400); }
+    .eyebrow .pulse {
+      width: 6px; height: 6px; border-radius: 50%; background: var(--signal-soft);
+      box-shadow: 0 0 0 0 rgba(245, 179, 1, .5); animation: pulseRing 2.2s infinite;
+    }
+    @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(245, 179, 1, .55); } 70% { box-shadow: 0 0 0 10px rgba(245, 179, 1, 0); } 100% { box-shadow: 0 0 0 0 rgba(245, 179, 1, 0); } }
+    .hero h1 {
+      margin-top: 22px;
+      font-size: clamp(38px, 5.3vw, 72px);
+      line-height: 1.05;
+      letter-spacing: -0.045em;
       font-weight: 800;
-      border: 2px solid var(--ehs-ink);
-      transition: background-color .15s ease, color .15s ease, transform .12s ease;
+      word-break: keep-all;
     }
-    .ehs-btn:active { transform: translateY(1px); }
-    .ehs-btn-primary {
-      background: var(--ks-green);
-      border-color: var(--ks-green);
-      color: #fff;
+    .hero h1 .hl { position: relative; display: inline-block; color: var(--signal-soft); }
+    .hero h1 .hl::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: .04em; height: .16em;
+      background: repeating-linear-gradient(135deg, rgba(245, 179, 1, .55) 0 8px, transparent 8px 16px);
+      z-index: -1;
     }
-    .ehs-btn-primary:hover { background: #005c3d; border-color: #005c3d; }
-    .ehs-btn-dark {
-      background: var(--ehs-ink);
-      color: #fff;
+    .hero h1 .thin { font-weight: 300; color: #cbd5e1; }
+    .hero-lede {
+      margin-top: 24px; max-width: 580px; font-size: 15.5px; line-height: 1.82; color: #c4d0e0; letter-spacing: -0.01em;
+      word-break: keep-all;
     }
-    .ehs-btn-dark:hover { background: #2c3137; }
-    .ehs-btn-outline {
-      background: #fff;
-      color: var(--ehs-ink);
+    .hero-lede strong { color: #f1f5f9; font-weight: 700; }
+    .hero-who {
+      margin-top: 26px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      padding: 12px 16px; border: 1px solid rgba(148, 163, 184, .2); border-radius: 14px;
+      background: rgba(10, 19, 34, .55); width: fit-content; max-width: 100%;
     }
-    .ehs-btn-outline:hover { background: var(--ehs-ground); }
+    .hero-who .who-name { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
+    .hero-who .who-role { font-size: 12px; color: var(--slate-400); margin-top: 1px; }
+    .hero-who .who-div { width: 1px; height: 28px; background: rgba(148, 163, 184, .25); }
+    .hero-who .who-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .who-tag {
+      font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 7px;
+      background: rgba(16, 185, 129, .1); border: 1px solid rgba(16, 185, 129, .28); color: #a7f3d0;
+    }
+    .who-tag.amber { background: rgba(245, 179, 1, .1); border-color: rgba(245, 179, 1, .32); color: var(--signal-soft); }
+    .hero-goal { margin-top: 14px; display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--signal-soft); }
+    .hero-actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .btn-signal { background: var(--signal); color: #1a1200; box-shadow: 0 14px 28px -16px rgba(245, 179, 1, .9); }
+    .btn-signal:hover { background: var(--signal-soft); }
 
-    /* Industrial Qualification Spec Strip */
-    .spec-strip {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      border-top: 2px solid var(--ehs-rule);
-      margin: 8px -34px -32px;
-    }
-    .spec-cell {
-      padding: 14px 16px;
-      border-right: 1px solid var(--ehs-hairline);
-      background: #fafbf9;
-    }
-    .spec-cell:last-child { border-right: 0; }
-    .spec-k {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--ehs-muted);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .spec-v {
-      margin-top: 4px;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--ehs-ink);
-      letter-spacing: -0.02em;
-    }
-
-    /* Right Panel: Interactive 4-Station Field Switchboard */
-    .switchboard {
-      background: #14171a;
-      color: #f3f4f0;
-      padding: 26px 24px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .sb-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #2e343b;
-    }
-    .sb-title {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      color: var(--ks-yellow);
-    }
-    .sb-sub {
-      font-size: 11px;
-      color: #9ca3af;
-      font-weight: 600;
-    }
-    .sb-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .sb-row {
-      display: grid;
-      grid-template-columns: 36px minmax(0, 1fr) auto;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 14px;
-      background: #1c2126;
-      border: 1px solid #2f363e;
-      border-left: 4px solid var(--ks-green);
-      color: #fff;
-      transition: background-color .15s ease, border-color .15s ease, transform .12s ease;
-    }
-    .sb-row.is-yellow { border-left-color: var(--ks-yellow); }
-    .sb-row.is-red { border-left-color: var(--ks-red); }
-    .sb-row.is-blue { border-left-color: #38bdf8; }
-    .sb-row:hover {
-      background: #252b32;
-      border-color: #525d69;
-      transform: translateX(3px);
-    }
-    .sb-num {
-      font-family: var(--mono);
-      font-size: 15px;
-      font-weight: 900;
-      color: #9ca3af;
-    }
-    .sb-info b {
-      display: block;
-      font-size: 14px;
-      font-weight: 800;
-      color: #fff;
-      letter-spacing: -0.02em;
-    }
-    .sb-info small {
-      display: block;
-      font-size: 11.5px;
-      color: #9ca3af;
-      margin-top: 2px;
-    }
-    .sb-code {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      font-weight: 800;
-      padding: 3px 7px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #e5e7eb;
-      white-space: nowrap;
-    }
-    .sb-foot {
-      padding-top: 12px;
-      border-top: 1px solid #2e343b;
-      font-size: 11px;
-      color: #9ca3af;
-      line-height: 1.55;
-    }
-    .sb-foot strong { color: #e5e7eb; }
-
-    /* ---------- Sections ---------- */
-    .section {
-      max-width: 1240px;
-      margin: 0 auto;
-      padding: 56px 20px 0;
-    }
-    .sec-bar {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding-bottom: 14px;
-      border-bottom: 2px solid var(--ehs-rule);
-      margin-bottom: 24px;
-    }
-    .sec-kicker {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      color: var(--ks-green);
-      text-transform: uppercase;
-    }
-    .sec-bar h2 {
-      margin-top: 4px;
-      font-size: clamp(22px, 2.8vw, 30px);
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      color: var(--ehs-ink);
-    }
-    .sec-note {
-      max-width: 480px;
-      font-size: 13px;
-      color: var(--ehs-muted);
-      line-height: 1.6;
-    }
-
-    /* ---------- 4 Flagship Tool Dossiers (2x2 Industrial Grid) ---------- */
-    .tools-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-    .tool-card {
-      background: var(--ehs-paper);
-      border: 2px solid var(--ehs-rule);
-      display: flex;
-      flex-direction: column;
-      transition: transform .15s ease, box-shadow .15s ease;
-    }
-    .tool-card:hover {
-      transform: translate(-2px, -2px);
-      box-shadow: 5px 5px 0 var(--ehs-ink);
-    }
-    .tool-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 18px;
-      background: var(--ehs-ink);
-      color: #fff;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-    }
-    .tool-card.t-green .tool-head { border-bottom: 4px solid var(--ks-green); }
-    .tool-card.t-yellow .tool-head { border-bottom: 4px solid var(--ks-yellow); }
-    .tool-card.t-red .tool-head { border-bottom: 4px solid var(--ks-red); }
-    .tool-card.t-blue .tool-head { border-bottom: 4px solid #0284c7; }
-
-    .tool-tag {
-      padding: 2px 7px;
-      font-size: 10.5px;
-      font-weight: 800;
-      background: rgba(255, 255, 255, 0.14);
-      color: #f3f4f0;
-    }
-    .tool-body {
-      padding: 22px 20px 20px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-    .tool-body h3 {
-      font-size: 20px;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      color: var(--ehs-ink);
-    }
-    .tool-body h3 span {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--ehs-muted);
-      margin-top: 4px;
-    }
-    .tool-desc {
-      margin-top: 12px;
-      font-size: 13.5px;
-      color: #374151;
-      line-height: 1.68;
-    }
-    .tool-list {
-      margin-top: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      padding-top: 12px;
-      border-top: 1px solid var(--ehs-hairline);
-    }
-    .tool-list li {
-      position: relative;
-      padding-left: 15px;
-      font-size: 12.5px;
-      color: #1f2937;
-      line-height: 1.55;
-    }
-    .tool-list li::before {
-      content: "▪";
-      position: absolute;
-      left: 0;
-      top: 0;
-      color: var(--ehs-ink);
-      font-weight: 900;
-    }
-    .tool-foot {
-      margin-top: auto;
-      padding-top: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .tech-row { display: flex; flex-wrap: wrap; gap: 5px; }
-    .tech-chip {
-      font-family: var(--mono);
-      font-size: 10.5px;
-      font-weight: 700;
-      padding: 3px 7px;
-      border: 1px solid var(--ehs-hairline);
-      background: var(--ehs-ground);
-      color: #374151;
-    }
-    .tool-cta {
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--ehs-ink);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .honest-bar {
-      margin-top: 18px;
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      background: var(--ks-yellow-soft);
-      border: 1.5px solid var(--ehs-ink);
-      border-left: 6px solid var(--ks-yellow);
-      padding: 14px 16px;
-      font-size: 12.5px;
-      color: #3f2d00;
-      line-height: 1.65;
-    }
-    .honest-bar b { color: var(--ehs-ink); }
-
-    /* ---------- Competency Ledger Table ---------- */
-    .cap-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 2px solid var(--ehs-rule);
-      border-left: 2px solid var(--ehs-rule);
-      background: var(--ehs-paper);
-    }
-    .cap-cell {
+    /* Hero board (right) */
+    .hero-board {
+      position: relative; border-radius: 22px; overflow: hidden;
+      background: linear-gradient(168deg, rgba(15, 28, 50, .96), rgba(7, 13, 24, .98));
+      border: 1px solid rgba(148, 163, 184, .22);
+      box-shadow: 0 44px 90px -40px rgba(0, 0, 0, .9), inset 0 1px 0 rgba(255, 255, 255, .06);
       padding: 20px;
-      border-right: 2px solid var(--ehs-rule);
-      border-bottom: 2px solid var(--ehs-rule);
     }
-    .cap-code {
-      display: inline-block;
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 900;
-      padding: 3px 8px;
-      background: var(--ehs-ink);
-      color: var(--ks-yellow);
-      margin-bottom: 10px;
+    .hero-board::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 4px);
     }
-    .cap-cell h3 {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--ehs-ink);
-      letter-spacing: -0.02em;
+    .hb-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; position: relative; }
+    .hb-top .mono { font-size: 10px; color: var(--slate-400); letter-spacing: .16em; }
+    .hb-live { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: var(--emerald-300); letter-spacing: .1em; }
+    .hb-live i { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald-400); animation: pulseRing 2s infinite; }
+    .hb-row {
+      position: relative; display: flex; align-items: center; gap: 12px;
+      padding: 12px 13px; border-radius: 13px; margin-bottom: 8px;
+      background: rgba(255, 255, 255, .035); border: 1px solid rgba(148, 163, 184, .13);
     }
-    .cap-cell p {
-      margin-top: 7px;
-      font-size: 12.5px;
-      color: #374151;
-      line-height: 1.65;
+    .hb-row:last-of-type { margin-bottom: 0; }
+    .hb-idx { font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--slate-400); width: 22px; flex-shrink: 0; }
+    .hb-main { flex: 1; min-width: 0; }
+    .hb-main b { display: block; font-size: 13px; font-weight: 800; color: #f1f5f9; letter-spacing: -0.01em; }
+    .hb-main small { display: block; font-size: 10.5px; color: var(--slate-400); margin-top: 2px; line-height: 1.45; }
+    .hb-meter { width: 64px; height: 4px; border-radius: 4px; background: rgba(148, 163, 184, .18); overflow: hidden; flex-shrink: 0; }
+    .hb-meter i { display: block; height: 100%; border-radius: 4px; }
+    .hb-row.r1 .hb-meter i { width: 88%; background: var(--emerald-400); }
+    .hb-row.r2 .hb-meter i { width: 94%; background: var(--cyan-400); }
+    .hb-row.r3 .hb-meter i { width: 76%; background: #60a5fa; }
+    .hb-row.r4 .hb-meter i { width: 96%; background: linear-gradient(90deg, var(--emerald-400), var(--cyan-400)); }
+    .hb-row .go { color: var(--slate-500); font-size: 13px; flex-shrink: 0; transition: transform .18s ease, color .18s ease; }
+    .hb-row:hover { border-color: rgba(148, 163, 184, .32); }
+    .hb-row:hover .go { color: #fff; transform: translateX(3px); }
+    .hb-flow {
+      position: relative; margin-top: 14px; padding-top: 13px; border-top: 1px dashed rgba(148, 163, 184, .2);
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+      font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .06em; color: var(--slate-300);
     }
-    .cap-cell p b { color: var(--ehs-ink); }
+    .hb-flow b { color: var(--signal-soft); font-weight: 700; }
+    .hb-flow .arr { color: var(--slate-500); }
+    .hb-note { position: relative; margin-top: 11px; font-size: 10px; color: var(--slate-500); line-height: 1.55; }
 
-    /* ---------- Experience & Credentials ---------- */
-    .exp-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
-      gap: 20px;
-      align-items: start;
+    .hero-foot {
+      position: relative; max-width: 1280px; margin: 0 auto; padding: 0 24px 82px;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
     }
-    .exp-list {
-      background: var(--ehs-paper);
-      border: 2px solid var(--ehs-rule);
-    }
-    .exp-row {
-      padding: 20px 22px;
-      border-bottom: 1px solid var(--ehs-hairline);
-    }
-    .exp-row:last-child { border-bottom: 0; }
-    .exp-date {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--ks-green);
-    }
-    .exp-row h3 {
-      margin-top: 4px;
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--ehs-ink);
-    }
-    .exp-org {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ehs-muted);
-      margin-top: 2px;
-    }
-    .exp-row p {
-      margin-top: 9px;
-      font-size: 13px;
-      color: #374151;
-      line-height: 1.7;
-    }
+    .hero-foot .scroll-cue { color: var(--slate-400); }
+    .hero-laws { display: flex; flex-wrap: wrap; gap: 6px 8px; font-family: var(--mono); font-size: 9.5px; color: var(--slate-400); letter-spacing: .04em; }
+    .hero-laws span { padding: 3px 8px; border: 1px solid rgba(148, 163, 184, .18); border-radius: 5px; }
 
-    .creds-box {
-      background: var(--ehs-ink);
-      color: #f3f4f0;
-      border: 2px solid var(--ehs-ink);
-      padding: 22px;
-    }
-    .creds-box h3 {
-      font-family: var(--mono);
-      font-size: 11.5px;
-      font-weight: 800;
-      letter-spacing: 0.12em;
-      color: var(--ks-yellow);
-      padding-bottom: 10px;
-      border-bottom: 1px solid #2e343b;
-      margin-bottom: 14px;
-    }
-    .cred-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 0;
-      border-bottom: 1px solid #2a3036;
-    }
-    .cred-item:last-of-type { border-bottom: 0; }
-    .cred-badge {
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1.5px solid var(--ks-green);
-      color: #6ee7b7;
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 900;
-    }
-    .cred-item b { display: block; font-size: 14px; color: #fff; }
-    .cred-item small { display: block; font-size: 11.5px; color: #9ca3af; }
-    .creds-foot {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid #2e343b;
-      font-size: 11px;
-      color: #9ca3af;
-      line-height: 1.55;
-    }
+    /* ---------- Metrics strip ---------- */
+    .metrics { position: relative; z-index: 3; margin-top: -34px; padding-bottom: 8px; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; background: #fff; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px -40px rgba(7, 13, 24, .55); }
+    .metric { position: relative; padding: 24px 24px 22px; border-right: 1px solid var(--line); }
+    .metric:last-child { border-right: 0; }
+    .metric::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: var(--emerald-500); opacity: .9; transform: scaleX(0); transform-origin: 0 50%; transition: transform 1.2s cubic-bezier(.2, .7, .2, 1) .1s; }
+    .metric:nth-child(2)::before { background: var(--signal); transition-delay: .22s; }
+    .metric:nth-child(3)::before { background: var(--cyan-400); transition-delay: .34s; }
+    .metric:nth-child(4)::before { background: var(--blue-600); transition-delay: .46s; }
+    .metric.is-in::before { transform: scaleX(1); }
+    .metric-k { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .14em; color: var(--slate-500); }
+    .metric-fig { margin-top: 10px; font-size: clamp(28px, 2.9vw, 40px); font-weight: 800; letter-spacing: -0.045em; line-height: 1; color: var(--slate-900); font-variant-numeric: tabular-nums; }
+    .metric-fig small { font-size: 13px; font-weight: 700; color: var(--slate-500); letter-spacing: -0.01em; margin-left: 3px; }
+    .metric:nth-child(2) .metric-fig { color: var(--amber-700); }
+    .metric:nth-child(3) .metric-fig { color: var(--cyan-700); }
+    .metric:nth-child(4) .metric-fig { color: var(--blue-700); }
+    .metric-l { margin-top: 9px; font-size: 12.5px; font-weight: 800; color: var(--slate-800); }
+    .metric-c { margin-top: 3px; font-size: 11.5px; color: var(--slate-500); line-height: 1.55; }
 
-    /* ---------- Contact Strip ---------- */
-    .contact-strip {
-      background: var(--ehs-paper);
-      border: 2px solid var(--ehs-rule);
-      padding: 28px 30px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-bottom: 44px;
+    /* ---------- Shared section shell ---------- */
+    .sec { position: relative; padding: 112px 0 96px; }
+    .sec-dark { background: var(--ink-900); color: #e2e8f0; }
+    .sec-dark::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background-image: linear-gradient(rgba(148, 163, 184, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(148, 163, 184, .05) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: linear-gradient(180deg, #000, transparent 72%);
+      -webkit-mask-image: linear-gradient(180deg, #000, transparent 72%);
     }
-    .contact-strip h2 {
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing: -0.03em;
-      color: var(--ehs-ink);
-    }
-    .contact-strip p {
-      margin-top: 6px;
-      font-size: 13.5px;
-      color: #374151;
-      max-width: 600px;
-      line-height: 1.65;
-    }
-    .contact-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .wrap { position: relative; max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .sec-kicker { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .2em; color: var(--emerald-700); text-transform: uppercase; }
+    .sec-kicker .num { color: var(--signal); font-size: 11px; padding: 2px 6px; border: 1px solid currentColor; border-radius: 4px; letter-spacing: .04em; }
+    .sec-kicker::after { content: ""; height: 1px; flex: 1; max-width: 180px; background: currentColor; opacity: .3; }
+    .sec-dark .sec-kicker { color: var(--emerald-300); }
+    .sec-head { max-width: 860px; margin-top: 20px; }
+    .sec-head h2 { font-size: clamp(28px, 3.8vw, 52px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.12; word-break: keep-all; }
+    .sec-head p { margin-top: 16px; max-width: 680px; font-size: 15px; line-height: 1.82; color: var(--slate-600); word-break: keep-all; }
+    .sec-dark .sec-head p { color: var(--slate-400); }
+    .sec-head h2 em { font-style: normal; color: var(--emerald-600); }
+    .sec-dark .sec-head h2 em { color: var(--signal-soft); }
 
-    @media (max-width: 980px) {
-      .placard-frame { grid-template-columns: 1fr; }
-      .placard-left { border-right: 0; border-bottom: 2px solid var(--ehs-rule); }
-      .spec-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .tools-grid { grid-template-columns: 1fr; }
-      .cap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    /* ---------- 01 Problem ---------- */
+    .prob-grid { margin-top: 52px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .prob-card {
+      position: relative; padding: 28px 26px 26px; border-radius: 20px;
+      background: linear-gradient(170deg, rgba(21, 36, 61, .85), rgba(10, 19, 34, .92));
+      border: 1px solid rgba(148, 163, 184, .18); overflow: hidden;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .prob-card:hover { transform: translateY(-4px); border-color: rgba(245, 179, 1, .45); }
+    .prob-card::after { content: ""; position: absolute; right: -50px; top: -50px; width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle, rgba(245, 179, 1, .14), transparent 68%); }
+    .prob-code { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .14em; color: var(--signal-soft); }
+    .prob-card h3 { margin-top: 16px; font-size: 20px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.32; color: #fff; word-break: keep-all; }
+    .prob-card p { margin-top: 12px; font-size: 13px; color: var(--slate-300); line-height: 1.78; word-break: keep-all; }
+    .prob-arrow { margin-top: 22px; padding-top: 14px; border-top: 1px dashed rgba(148, 163, 184, .22); display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .08em; color: var(--slate-400); }
+    .prob-arrow a { color: #fff; display: inline-flex; align-items: center; gap: 5px; }
+    .prob-arrow a:hover { color: var(--signal-soft); }
+    .chain { margin-top: 48px; display: flex; align-items: stretch; gap: 0; border: 1px solid rgba(148, 163, 184, .18); border-radius: 18px; overflow: hidden; background: rgba(10, 19, 34, .55); }
+    .chain-step { flex: 1; padding: 20px 18px; position: relative; }
+    .chain-step + .chain-step { border-left: 1px solid rgba(148, 163, 184, .14); }
+    .chain-step .cs-k { font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em; color: var(--slate-500); }
+    .chain-step b { display: block; margin-top: 8px; font-size: 15px; font-weight: 800; color: #fff; letter-spacing: -0.02em; }
+    .chain-step small { display: block; margin-top: 4px; font-size: 11px; color: var(--slate-400); line-height: 1.5; }
+    .chain-step::after { content: "→"; position: absolute; right: -9px; top: 50%; transform: translateY(-50%); z-index: 2; width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--ink-900); border: 1px solid rgba(148, 163, 184, .25); font-size: 10px; color: var(--signal-soft); }
+    .chain-step:last-child::after { display: none; }
+
+    /* ---------- 02 Projects ---------- */
+    .showcases { margin-top: 44px; display: flex; flex-direction: column; gap: 28px; }
+    .showcase {
+      position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 0;
+      border-radius: 28px; overflow: hidden; border: 1px solid var(--line); background: #fff;
+      box-shadow: 0 36px 70px -52px rgba(7, 13, 24, .5);
+    }
+    .showcase.is-rev .sc-visual { order: 2; }
+    .showcase.is-rev .sc-body { order: 1; }
+    .sc-visual {
+      position: relative; min-height: 430px; padding: 36px 32px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+      background:
+        radial-gradient(520px 320px at 20% 0%, rgba(16, 185, 129, .14), transparent 65%),
+        linear-gradient(160deg, #f8fafc, #e8eef3);
+    }
+    .sc-visual .ghost-num {
+      position: absolute; right: 14px; bottom: -34px; font-family: var(--mono); font-size: 190px; font-weight: 800; line-height: 1;
+      color: rgba(15, 23, 42, .055); letter-spacing: -0.06em; pointer-events: none; user-select: none;
+    }
+    .sc-body { padding: 40px 40px 36px; display: flex; flex-direction: column; justify-content: center; }
+    .sc-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .14em; color: var(--slate-500); }
+    .sc-meta .pill { padding: 3px 8px; border-radius: 999px; font-size: 10px; letter-spacing: .04em; }
+    .sc-meta .pill.green { background: var(--emerald-50); color: var(--emerald-700); border: 1px solid var(--emerald-100); }
+    .sc-meta .pill.amber { background: var(--amber-50); color: var(--amber-800); border: 1px solid var(--amber-100); }
+    .sc-meta .pill.blue { background: var(--blue-50); color: var(--blue-700); border: 1px solid var(--blue-100); }
+    .sc-body h3 { margin-top: 18px; font-size: clamp(26px, 2.8vw, 38px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.1; color: var(--slate-900); }
+    .sc-body h3 span { display: block; margin-top: 8px; font-size: 14px; font-weight: 700; color: var(--slate-500); letter-spacing: -0.02em; }
+    .sc-body > p { margin-top: 16px; font-size: 13.5px; color: var(--slate-600); line-height: 1.8; word-break: keep-all; }
+    .sc-feat { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .sc-feat li { position: relative; padding-left: 22px; font-size: 12.5px; color: var(--slate-700); line-height: 1.62; word-break: keep-all; }
+    .sc-feat li::before { content: ""; position: absolute; left: 0; top: 6px; width: 9px; height: 9px; border-radius: 2px; background: var(--emerald-500); transform: rotate(45deg); }
+    .sc-feat li b { color: var(--slate-900); font-weight: 800; }
+    .sc-tech { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .sc-tech span { font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--slate-600); background: var(--paper); border: 1px solid var(--line); padding: 4px 8px; border-radius: 6px; }
+    .sc-cta { margin-top: 26px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+    /* SafePass — dark neon showcase */
+    .showcase.th-dark { background: #070d18; border-color: rgba(34, 211, 238, .22); box-shadow: 0 40px 90px -50px rgba(8, 51, 68, .9); }
+    .th-dark .sc-body h3 { color: #fff; }
+    .th-dark .sc-body h3 span { color: var(--slate-400); }
+    .th-dark .sc-body > p { color: var(--slate-300); }
+    .th-dark .sc-feat li { color: #cbd5e1; }
+    .th-dark .sc-feat li b { color: #fff; }
+    .th-dark .sc-feat li::before { background: var(--cyan-400); }
+    .th-dark .sc-tech span { background: rgba(255, 255, 255, .04); border-color: rgba(148, 163, 184, .22); color: var(--slate-300); }
+    .th-dark .sc-meta { color: var(--slate-400); }
+    .th-dark .sc-visual {
+      background:
+        radial-gradient(520px 340px at 78% 8%, rgba(34, 211, 238, .2), transparent 62%),
+        radial-gradient(420px 300px at 10% 100%, rgba(16, 185, 129, .16), transparent 64%),
+        linear-gradient(160deg, #06101f, #0a1a2e);
+    }
+    .th-dark .ghost-num { color: rgba(148, 163, 184, .09); }
+
+    /* Vision — ink showcase */
+    .showcase.th-ink { background: #0a1220; border-color: rgba(96, 165, 250, .22); }
+    .th-ink .sc-body h3 { color: #fff; }
+    .th-ink .sc-body h3 span { color: var(--slate-400); }
+    .th-ink .sc-body > p { color: var(--slate-300); }
+    .th-ink .sc-feat li { color: #cbd5e1; }
+    .th-ink .sc-feat li b { color: #fff; }
+    .th-ink .sc-feat li::before { background: #60a5fa; }
+    .th-ink .sc-tech span { background: rgba(255, 255, 255, .04); border-color: rgba(148, 163, 184, .22); color: var(--slate-300); }
+    .th-ink .sc-meta { color: var(--slate-400); }
+    .th-ink .sc-visual {
+      background:
+        radial-gradient(480px 320px at 72% 0%, rgba(56, 189, 248, .2), transparent 64%),
+        radial-gradient(360px 260px at 10% 100%, rgba(245, 179, 1, .12), transparent 62%),
+        linear-gradient(165deg, #060d19, #0c1a30);
+    }
+    .th-ink .ghost-num { color: rgba(148, 163, 184, .08); }
+
+    /* ---- Mock UI: SafeNet (light admin) ---- */
+    .mock { position: relative; width: 100%; max-width: 470px; border-radius: 18px; font-family: var(--font-sans); }
+    .mock-net { background: #fff; border: 1px solid #dbe2ea; box-shadow: 0 30px 60px -34px rgba(15, 23, 42, .45); padding: 14px; transform: rotate(-1.1deg); }
+    .mk-top { display: flex; align-items: center; gap: 8px; padding: 9px 11px; border-radius: 11px; background: #0e1a30; color: #fff; font-size: 11px; font-weight: 800; letter-spacing: -0.01em; }
+    .mk-top .dot { width: 9px; height: 9px; border-radius: 3px; background: var(--emerald-400); }
+    .mk-top .tag { margin-left: auto; font-family: var(--mono); font-size: 8.5px; font-weight: 600; color: var(--emerald-300); border: 1px solid rgba(16, 185, 129, .4); padding: 2px 6px; border-radius: 5px; }
+    .mk-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 9px; }
+    .mk-kpis > div { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 9px; padding: 8px 8px 7px; }
+    .mk-kpis small { display: block; font-size: 8px; font-weight: 700; color: #64748b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mk-kpis b { display: block; margin-top: 3px; font-size: 17px; font-weight: 800; letter-spacing: -0.04em; color: #0f172a; font-variant-numeric: tabular-nums; }
+    .mk-kpis b.r { color: #e11d48; } .mk-kpis b.b { color: #2563eb; } .mk-kpis b.e { color: #059669; }
+    .mk-map { position: relative; margin-top: 9px; height: 168px; border-radius: 11px; background: #33333a; overflow: hidden; }
+    .mk-map::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.06), transparent 70%); }
+    .mk-map .blk { position: absolute; border-radius: 4px; font-size: 7px; font-weight: 800; color: #fff; display: flex; align-items: center; justify-content: center; letter-spacing: -0.02em; }
+    .mk-map .blk.hot { outline: 1.5px solid #fbbf24; box-shadow: 0 0 10px rgba(251, 191, 36, .6); }
+    .mk-map .road { position: absolute; inset: 22px 18px; border: 4px solid #8b8b95; border-radius: 10px; }
+    .mk-map .pin { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #ef4444; color: #fff; font-size: 8px; font-weight: 900; display: flex; align-items: center; justify-content: center; }
+    .mk-rows { margin-top: 9px; display: flex; flex-direction: column; gap: 5px; }
+    .mk-row { display: flex; align-items: center; gap: 8px; font-size: 8.5px; color: #334155; padding: 6px 8px; border: 1px solid #e6ebf1; border-radius: 8px; background: #fff; }
+    .mk-row .t { flex: 1; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mk-row .pillx { font-size: 7.5px; font-weight: 800; padding: 2px 6px; border-radius: 999px; white-space: nowrap; }
+    .pillx.rose { background: #fff1f2; color: #be123c; } .pillx.amber { background: #fffbeb; color: #92400e; } .pillx.green { background: #ecfdf5; color: #047857; }
+
+    /* ---- Mock UI: SafePass (dark neon) ---- */
+    .mock-pass { background: linear-gradient(170deg, #0c1b31, #081222); border: 1px solid rgba(34, 211, 238, .3); box-shadow: 0 0 0 1px rgba(34, 211, 238, .08), 0 34px 70px -30px rgba(8, 145, 178, .45); padding: 14px; transform: rotate(1.1deg); font-family: var(--font-sans); }
+    .mock-pass .mk-top { background: #081120; border: 1px solid rgba(148, 163, 184, .2); }
+    .mock-pass .mk-top .dot { border-radius: 50%; background: var(--cyan-400); box-shadow: 0 0 10px var(--cyan-400); }
+    .mock-pass .mk-top .tag { color: #fca5a5; border-color: rgba(248, 113, 113, .45); background: rgba(127, 29, 29, .35); }
+    .mk-langs { margin-left: auto; display: flex; gap: 3px; }
+    .mk-langs i { font-style: normal; font-size: 8px; font-weight: 800; padding: 3px 6px; border-radius: 5px; color: #94a3b8; }
+    .mk-langs i.on { background: var(--cyan-400); color: #06212b; }
+    .mk-checks { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .mk-check { display: flex; align-items: center; gap: 8px; padding: 8px 9px; border-radius: 9px; background: #101d33; border: 1px solid rgba(148, 163, 184, .18); font-size: 9px; font-weight: 700; color: #e2e8f0; }
+    .mk-check .ico { width: 22px; height: 22px; border-radius: 6px; background: #0a1324; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; flex-shrink: 0; }
+    .mk-check .t { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mk-check .t small { display: block; font-weight: 500; font-size: 7.5px; color: #94a3b8; margin-top: 1px; }
+    .mk-check .chk { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid #475569; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 9px; color: transparent; }
+    .mk-check.on { border-color: rgba(34, 211, 238, .55); background: rgba(8, 51, 68, .45); }
+    .mk-check.on .chk { background: var(--emerald-400); border-color: var(--emerald-400); color: #052e16; }
+    .mk-ptw { margin-top: 10px; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px; background: rgba(6, 78, 59, .38); border: 1px solid rgba(52, 211, 153, .4); }
+    .mk-sig { width: 62px; height: 26px; background: #f8fafc; border-radius: 5px; flex-shrink: 0; }
+    .mk-sig svg { width: 100%; height: 100%; display: block; }
+    .mk-ptw b { display: block; font-family: var(--mono); font-size: 9.5px; color: #6ee7b7; letter-spacing: .02em; }
+    .mk-ptw small { display: block; font-size: 8px; color: #cbd5e1; margin-top: 2px; }
+
+    /* ---- Mock: Vision 3D SVG ---- */
+    .mock-vision { position: relative; width: 100%; max-width: 500px; border-radius: 16px; overflow: hidden; border: 1px solid rgba(56, 189, 248, .28); background: #060d19; box-shadow: 0 34px 70px -34px rgba(2, 132, 199, .55), inset 0 0 60px rgba(8, 47, 73, .6); }
+    .mock-vision svg { display: block; width: 100%; height: auto; }
+    .mv-chip { position: absolute; top: 10px; left: 10px; font-family: var(--mono); font-size: 8px; font-weight: 700; letter-spacing: .08em; color: #a5f3fc; background: rgba(2, 6, 23, .7); border: 1px solid rgba(34, 211, 238, .35); border-radius: 5px; padding: 3px 6px; }
+    .mv-chip.r { left: auto; right: 10px; color: #fda4af; border-color: rgba(244, 63, 94, .4); }
+    .mv-part { animation: mvRise 3.4s linear infinite; opacity: 0; }
+    @keyframes mvRise {
+      0% { transform: translate(0, 0); opacity: 0; }
+      15% { opacity: .95; }
+      80% { opacity: .8; }
+      100% { transform: translate(26px, -110px); opacity: 0; }
+    }
+    .mv-p2 { animation-delay: .5s; } .mv-p3 { animation-delay: 1.1s; } .mv-p4 { animation-delay: 1.7s; } .mv-p5 { animation-delay: 2.3s; } .mv-p6 { animation-delay: 2.9s; }
+    .mv-beacon { animation: mvBlink 1.3s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+    @keyframes mvBlink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+    .mv-ring { animation: mvPulse 2.2s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+    @keyframes mvPulse { 0%, 100% { transform: scale(1); opacity: .85; } 50% { transform: scale(1.07); opacity: .35; } }
+
+    .honest-note {
+      margin-top: 26px; display: flex; gap: 12px; align-items: flex-start;
+      background: #fff8e8; border: 1px solid #f0d9a8; border-radius: 16px;
+      padding: 16px 18px; font-size: 12.5px; color: #6b4a10; line-height: 1.72; word-break: keep-all;
+    }
+    .honest-note .ic { width: 24px; height: 24px; border-radius: 7px; flex-shrink: 0; margin-top: 1px; display: inline-flex; align-items: center; justify-content: center; background: var(--signal); color: #1f1300; font-weight: 900; font-size: 13px; }
+    .honest-note strong { color: #4a3208; }
+
+    /* ---------- 03 Competency matrix ---------- */
+    .matrix-wrap { margin-top: 44px; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -48px rgba(7, 13, 24, .45); }
+    .matrix-scroll { overflow-x: auto; }
+    .matrix { width: 100%; min-width: 860px; border-collapse: collapse; text-align: left; }
+    .matrix thead th { background: #0a1322; color: #e2e8f0; font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .12em; padding: 14px 16px; white-space: nowrap; }
+    .matrix tbody td { padding: 16px 16px; border-top: 1px solid #edf0f4; vertical-align: top; font-size: 12.5px; color: var(--slate-600); line-height: 1.62; }
+    .matrix tbody tr { transition: background-color .18s ease; }
+    .matrix tbody tr:hover { background: #f7faf9; }
+    .matrix td.m-law { width: 22%; }
+    .matrix td.m-law b { display: block; font-size: 13px; font-weight: 800; color: var(--slate-900); letter-spacing: -0.02em; }
+    .matrix td.m-law span { display: inline-block; margin-top: 5px; font-family: var(--mono); font-size: 9.5px; font-weight: 700; padding: 2px 6px; border-radius: 4px; background: var(--slate-100); color: var(--slate-600); }
+    .matrix td.m-req { width: 22%; color: var(--slate-700); font-weight: 600; }
+    .matrix td.m-tool { width: 34%; }
+    .matrix td.m-proj { width: 22%; white-space: nowrap; }
+    .m-proj .tag { display: inline-flex; align-items: center; gap: 5px; font-family: var(--mono); font-size: 9.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; margin: 0 4px 5px 0; }
+    .m-proj .tag.net { background: var(--emerald-50); color: var(--emerald-700); border: 1px solid var(--emerald-100); }
+    .m-proj .tag.pass { background: #ecfeff; color: #0e7490; border: 1px solid #cffafe; }
+    .m-proj .tag.vis { background: var(--blue-50); color: var(--blue-700); border: 1px solid var(--blue-100); }
+    .m-proj .tag.lab { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .m-proj .tag.work { background: var(--amber-50); color: var(--amber-800); border: 1px solid var(--amber-100); }
+    .skill-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .skill-tile { padding: 20px 18px; border-radius: 16px; background: #fff; border: 1px solid var(--line); transition: transform .2s ease, box-shadow .2s ease; }
+    .skill-tile:hover { transform: translateY(-3px); box-shadow: 0 20px 36px -28px rgba(7, 13, 24, .5); }
+    .skill-tile .st-ic { display: inline-flex; width: 34px; height: 34px; border-radius: 9px; align-items: center; justify-content: center; font-family: var(--mono); font-size: 10px; font-weight: 800; background: #0a1322; color: var(--emerald-300); }
+    .skill-tile:nth-child(2) .st-ic { background: #3b2a05; color: var(--signal-soft); }
+    .skill-tile:nth-child(3) .st-ic { background: #0e3a4a; color: var(--cyan-300); }
+    .skill-tile:nth-child(4) .st-ic { background: #1e3a8a; color: #bfdbfe; }
+    .skill-tile h4 { margin-top: 12px; font-size: 14px; font-weight: 800; letter-spacing: -0.02em; color: var(--slate-900); }
+    .skill-tile p { margin-top: 6px; font-size: 12px; color: var(--slate-600); line-height: 1.65; word-break: keep-all; }
+
+    /* ---------- 04 Timeline ---------- */
+    .exp-grid { margin-top: 48px; display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); gap: 24px; align-items: start; }
+    .hours-card {
+      position: relative; overflow: hidden; padding: 30px 28px; border-radius: 22px;
+      background: linear-gradient(165deg, rgba(16, 185, 129, .16), rgba(10, 19, 34, .9) 58%);
+      border: 1px solid rgba(16, 185, 129, .34);
+    }
+    .hours-card::after { content: ""; position: absolute; right: -80px; bottom: -110px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(245, 179, 1, .16), transparent 66%); }
+    .hours-k { font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .16em; color: var(--emerald-300); }
+    .hours-fig { margin-top: 14px; display: flex; align-items: baseline; gap: 8px; }
+    .hours-fig b { font-size: clamp(52px, 6.4vw, 84px); font-weight: 800; letter-spacing: -0.06em; line-height: .95; color: #fff; font-variant-numeric: tabular-nums; }
+    .hours-fig span { font-size: 17px; font-weight: 800; color: var(--emerald-300); }
+    .hours-org { margin-top: 12px; font-size: 14.5px; font-weight: 800; color: #fff; letter-spacing: -0.02em; line-height: 1.45; word-break: keep-all; }
+    .hours-role { margin-top: 3px; font-size: 11.5px; color: var(--slate-400); }
+    .hours-period { margin-top: 18px; display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--slate-300); }
+    .hours-period i { flex: 1; height: 1px; background: linear-gradient(90deg, var(--emerald-400), var(--signal)); position: relative; }
+    .hours-period i::before, .hours-period i::after { content: ""; position: absolute; top: -3px; width: 7px; height: 7px; border-radius: 50%; }
+    .hours-period i::before { left: 0; background: var(--emerald-400); }
+    .hours-period i::after { right: 0; background: var(--signal); }
+    .hours-list { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+    .hours-list li { position: relative; padding-left: 16px; font-size: 12px; color: #cbd5e1; line-height: 1.62; word-break: keep-all; }
+    .hours-list li::before { content: ""; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 1px; background: var(--signal); transform: rotate(45deg); }
+
+    .tl { position: relative; padding-left: 30px; }
+    .tl::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 8px; width: 1px; background: linear-gradient(180deg, var(--emerald-400), rgba(148, 163, 184, .25) 70%, transparent); }
+    .tl-item { position: relative; padding-bottom: 30px; }
+    .tl-item:last-child { padding-bottom: 4px; }
+    .tl-item::before { content: ""; position: absolute; left: -29px; top: 5px; width: 13px; height: 13px; border-radius: 50%; background: var(--ink-900); border: 2px solid var(--emerald-400); box-shadow: 0 0 0 4px rgba(16, 185, 129, .12); }
+    .tl-item:last-child::before { border-color: var(--signal); box-shadow: 0 0 0 4px rgba(245, 179, 1, .14); }
+    .tl-date { font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: .08em; color: var(--emerald-300); }
+    .tl-item h3 { margin-top: 6px; font-size: 19px; font-weight: 800; letter-spacing: -0.03em; color: #fff; line-height: 1.36; word-break: keep-all; }
+    .tl-org { margin-top: 3px; font-size: 12px; font-weight: 700; color: var(--slate-400); }
+    .tl-item p { margin-top: 9px; font-size: 13px; color: var(--slate-300); line-height: 1.8; max-width: 640px; word-break: keep-all; }
+
+    .creds { margin-top: 30px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .cred { display: flex; align-items: center; gap: 12px; padding: 15px 16px; border-radius: 15px; background: rgba(255, 255, 255, .04); border: 1px solid rgba(148, 163, 184, .18); }
+    .cred .mk { width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; background: rgba(16, 185, 129, .14); color: var(--emerald-300); font-family: var(--mono); font-size: 10px; font-weight: 800; }
+    .cred:nth-child(2) .mk { background: rgba(245, 179, 1, .14); color: var(--signal-soft); }
+    .cred b { display: block; font-size: 13px; font-weight: 800; color: #fff; letter-spacing: -0.01em; }
+    .cred small { display: block; font-size: 10.5px; color: var(--slate-400); margin-top: 2px; }
+    .creds-note { margin-top: 14px; font-size: 10.5px; color: var(--slate-500); line-height: 1.6; }
+
+    /* ---------- 05 Contact ---------- */
+    .contact-sec { padding: 96px 0 110px; background: var(--paper); }
+    .contact-card {
+      position: relative; overflow: hidden; border-radius: 28px; padding: 56px 52px; color: #fff;
+      background: linear-gradient(140deg, #070d18 0%, #10233f 62%, #0d3b34 140%);
+      border: 1px solid rgba(148, 163, 184, .22);
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 36px; align-items: center;
+    }
+    .contact-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: repeating-linear-gradient(135deg, var(--signal) 0 12px, transparent 12px 24px); opacity: .85; }
+    .contact-card::after { content: ""; position: absolute; right: -90px; bottom: -140px; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(16, 185, 129, .26), transparent 66%); pointer-events: none; }
+    .contact-card .sec-kicker { color: var(--signal-soft); }
+    .contact-card h2 { margin-top: 18px; font-size: clamp(28px, 3.4vw, 46px); font-weight: 800; letter-spacing: -0.045em; line-height: 1.16; word-break: keep-all; }
+    .contact-card p { margin-top: 16px; font-size: 14px; color: #cbd5e1; line-height: 1.82; max-width: 560px; word-break: keep-all; }
+    .contact-mail { margin-top: 20px; font-family: var(--mono); font-size: 12px; color: var(--slate-400); }
+    .contact-mail code { font-family: inherit; color: var(--emerald-300); font-weight: 700; }
+    .contact-actions { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 10px; }
+    .contact-actions .btn { justify-content: space-between; padding: 15px 18px; border-radius: 14px; font-size: 13.5px; }
+    .contact-actions .btn .arr { font-family: var(--mono); font-size: 11px; opacity: .8; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1080px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 72px 24px 58px; gap: 40px; }
+      .hero-board { max-width: 640px; }
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metric:nth-child(2) { border-right: 0; }
+      .metric:nth-child(1), .metric:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .prob-grid { grid-template-columns: 1fr; }
+      .showcase, .showcase.is-rev { grid-template-columns: 1fr; }
+      .showcase.is-rev .sc-visual { order: 0; }
+      .showcase.is-rev .sc-body { order: 0; }
+      .sc-visual { min-height: 340px; }
       .exp-grid { grid-template-columns: 1fr; }
+      .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .contact-card { grid-template-columns: 1fr; padding: 40px 28px; }
+      .contact-actions { flex-direction: row; flex-wrap: wrap; }
     }
-    @media (max-width: 720px) {
+    @media (max-width: 980px) {
       .header-nav { display: none; }
       .header-nav.open {
-        display: flex;
-        position: absolute;
-        left: 12px; right: 12px; top: 58px;
+        display: flex; position: absolute; left: 12px; right: 12px; top: 58px;
         flex-direction: column; align-items: stretch; gap: 4px;
-        background: var(--ehs-ink);
-        border: 2px solid var(--ks-yellow);
-        padding: 10px;
+        background: var(--navy-900); border: 1px solid rgba(148, 163, 184, .24);
+        border-radius: 16px; padding: 10px; box-shadow: var(--shadow-lg);
       }
-      .nav-toggle {
-        display: inline-flex; align-items: center; justify-content: center;
-        width: 38px; height: 38px;
-        background: #252b32; border: 1px solid #4b5563; color: #fff;
-      }
+      .header-nav.open a.nav-sec { padding: 11px 12px; }
+      .header-nav.open .nav-sep { display: none; }
+      .header-nav.open .nav-proj { flex-direction: column; align-items: stretch; gap: 6px; padding: 6px 0 2px; }
+      .header-nav.open .nav-proj a { padding: 10px 12px; font-size: 11.5px; }
+      .header-nav.open .header-git { margin: 4px 0 0; }
+      .nav-toggle { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 11px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .16); color: #fff; }
       .header-inner { position: relative; }
-      .placard-left { padding: 24px 20px 24px; }
-      .spec-strip { margin: 8px -20px -24px; }
-      .cap-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .sec { padding: 76px 0 64px; }
+      .hero h1 { font-size: clamp(34px, 10vw, 46px); }
+      .metrics-grid { grid-template-columns: 1fr; }
+      .metric { border-right: 0 !important; border-bottom: 1px solid var(--line); }
+      .metric:last-child { border-bottom: 0; }
+      .chain { flex-direction: column; }
+      .chain-step + .chain-step { border-left: 0; border-top: 1px solid rgba(148, 163, 184, .14); }
+      .chain-step::after { content: "↓"; right: 50%; top: auto; bottom: -10px; transform: translateX(50%); }
+      .sc-body { padding: 28px 22px 26px; }
+      .sc-visual { padding: 24px 16px; min-height: 280px; }
+      .mock-net, .mock-pass { transform: none; }
+      .mk-kpis { grid-template-columns: repeat(2, 1fr); }
+      .skill-grid { grid-template-columns: 1fr; }
+      .creds { grid-template-columns: 1fr; }
+      .contact-card { padding: 34px 22px; }
+      .contact-actions { flex-direction: column; }
+      .wrap { padding: 0 18px; }
+      .hero-inner, .hero-foot { padding-left: 18px; padding-right: 18px; }
     }
   </style>
 </head>
-<body>
-  <div class="hazard-trim" aria-hidden="true"></div>
+<body class="home">
 
   <header class="site-header">
     <div class="header-inner">
       <a class="brand" href="./index.html" aria-label="장지석 EHS 포트폴리오 홈">
         <span class="brand-mark" aria-hidden="true">
-          <img src="assets/favicon.svg" alt="" width="24" height="24" />
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.6-3 8.5-7 10-4-1.5-7-5.4-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
         </span>
         <span>
-          <span class="brand-name">장지석 · EHS 현장 안전 포트폴리오</span>
-          <span class="brand-sub">SEMICONDUCTOR · CHEMICAL LAB · SHE</span>
+          <span class="brand-name">장지석 <span>·</span> EHS Portfolio</span>
+          <span class="brand-sub">SAFETY · HEALTH · ENVIRONMENT</span>
         </span>
       </a>
 
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="headerNav">☰</button>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="headerNav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
 
-      <nav class="header-nav" id="headerNav" aria-label="주요 메뉴">
-        <a href="#projects">안전도구 4종</a>
-        <a href="#capabilities">법령·직무</a>
-        <a href="#experience">실무·자격</a>
-        <a href="#contact">연락처</a>
-        <a class="nav-gh" href="https://github.com/jiseok8250" target="_blank" rel="noopener">GITHUB ↗</a>
+      <nav class="header-nav" id="headerNav" aria-label="주요 메뉴" data-spy-nav>
+        <a class="nav-sec" href="#problem">문제 인식</a>
+        <a class="nav-sec" href="#projects">프로젝트</a>
+        <a class="nav-sec" href="#competency">법령·역량</a>
+        <a class="nav-sec" href="#timeline">경력·자격</a>
+        <a class="nav-sec" href="#contact">연락처</a>
+        <span class="nav-sep" aria-hidden="true"></span>
+        <span class="nav-proj" aria-label="프로젝트 바로가기">
+          <a class="p-net" href="./safenet/index.html">SafeNet</a>
+          <a class="p-pass" href="./safepass/index.html">SafePass</a>
+          <a class="p-vision" href="./vision/index.html">Vision 3D</a>
+          <a class="p-lab" href="./lab3d/index.html">Lab 3D</a>
+        </span>
+        <a class="btn btn-ghost btn-sm header-git" href="https://github.com/jiseok8250" target="_blank" rel="noopener">GitHub ↗</a>
       </nav>
     </div>
   </header>
 
+  <aside class="chapter-rail" data-chapter-rail aria-label="섹션 이동">
+    <a href="#problem" data-target="problem"><span>01 문제 인식</span></a>
+    <a href="#projects" data-target="projects"><span>02 프로젝트</span></a>
+    <a href="#competency" data-target="competency"><span>03 법령·역량</span></a>
+    <a href="#timeline" data-target="timeline"><span>04 경력·자격</span></a>
+    <a href="#contact" data-target="contact"><span>05 연락처</span></a>
+  </aside>
+
   <main>
-    <!-- ======================== HERO: INDUSTRIAL EHS CONTROL PLACARD ======================== -->
-    <section class="placard-hero" aria-labelledby="heroTitle">
-      <div class="placard-frame">
-        <div class="placard-left">
-          <div>
-            <div class="placard-meta-top">
-              <span class="doc-code"><span class="sq" aria-hidden="true"></span>DOC-EHS-2027 · FIELD SAFETY DOSSIER</span>
-              <span>반도체·연구실 안전관리 / SHE</span>
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" id="top" aria-labelledby="heroTitle">
+      <div class="hero-ribbon" aria-hidden="true"></div>
+      <div class="hero-layer hero-grid" data-parallax="0.08" aria-hidden="true"></div>
+      <div class="hero-orb a" data-parallax="-0.16" aria-hidden="true"></div>
+      <div class="hero-orb b" data-parallax="0.22" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow"><span class="pulse" aria-hidden="true"></span>EHS · SHE PORTFOLIO — 2027</span>
+          <h1 id="heroTitle">안전을, 기록이 아니라<br /><span class="hl">시스템</span><span class="thin">으로.</span></h1>
+
+          <p class="hero-lede">
+            현장의 유해·위험요인을 발굴해 <strong>5단계 위험성평가와 PDCA 대장</strong>으로 추적하고,
+            그 결과를 <strong>TBM · 디지털 작업허가(PTW) · 3개 국어 브리핑 · 클린룸 3D 디지털 트윈</strong>으로
+            현장에 전달하는 업무 도구 4종을 직접 기획하고 구현했습니다.
+          </p>
+
+          <div class="hero-who">
+            <div>
+              <div class="who-name">장지석</div>
+              <div class="who-role">서경대학교 나노화학생명공학과 졸업예정</div>
             </div>
-
-            <div style="margin-top:22px;">
-              <div class="placard-headline-eyebrow">서경대학교 나노화학생명공학과 졸업예정 · 장지석</div>
-              <h1 class="placard-h1" id="heroTitle">
-                현장의 위험을<br />
-                <span class="accent-line">도면과 절차로</span> 묶습니다.
-              </h1>
-              <p class="placard-lead">
-                Intertek 무기팀에서 <strong>XRF 시료 분석과 산·알칼리 시약 안전관리</strong>를 수행하며,
-                서류에만 머무는 안전기준을 현장이 바로 누르는 도구로 바꾸는 데 집중했습니다.
-                <strong>위험성평가(산안법 제36조)·3개 국어 작업허가(PTW)·3D TBM·클린룸 디지털 트윈</strong> 4종을 직접 설계·구현했습니다.
-              </p>
-
-              <div class="placard-actions">
-                <a class="ehs-btn ehs-btn-primary" href="./lab3d/index.html">Cleanroom Lab 3D 열기 →</a>
-                <a class="ehs-btn ehs-btn-dark" href="./safenet/index.html">SafeNet 위험성평가</a>
-                <a class="ehs-btn ehs-btn-outline" href="#projects">4종 상세 비교</a>
-              </div>
+            <span class="who-div" aria-hidden="true"></span>
+            <div class="who-tags">
+              <span class="who-tag">산업안전기사</span>
+              <span class="who-tag">위험물산업기사</span>
+              <span class="who-tag amber">Intertek 무기팀</span>
             </div>
           </div>
 
-          <div class="spec-strip">
-            <div class="spec-cell">
-              <div class="spec-k">FIELD INTERN</div>
-              <div class="spec-v">Intertek 무기팀</div>
-            </div>
-            <div class="spec-cell">
-              <div class="spec-k">LICENSE 01</div>
-              <div class="spec-v">산업안전기사</div>
-            </div>
-            <div class="spec-cell">
-              <div class="spec-k">LICENSE 02</div>
-              <div class="spec-v">위험물산업기사</div>
-            </div>
-            <div class="spec-cell">
-              <div class="spec-k">CORE TOOLS</div>
-              <div class="spec-v">EHS 웹·3D 4종</div>
-            </div>
+          <div class="hero-goal">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".6" fill="currentColor"/></svg>
+            목표 직무 · 반도체·연구실 안전관리 / SHE
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-signal btn-lg" href="./lab3d/index.html">
+              Cleanroom Lab 3D 체험
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost btn-lg" href="#projects">4개 프로젝트 미리보기</a>
           </div>
         </div>
 
-        <aside class="switchboard" aria-label="4개 안전관리 도구 바로 실행 제어판">
-          <div>
-            <div class="sb-head">
-              <span class="sb-title">LIVE FIELD SWITCHBOARD</span>
-              <span class="sb-sub">클릭하면 바로 실행</span>
-            </div>
-
-            <div class="sb-list" style="margin-top:14px;">
-              <a class="sb-row" href="./safenet/index.html">
-                <span class="sb-num">01</span>
-                <span class="sb-info">
-                  <b>SafeNet 위험성평가</b>
-                  <small>13개 구역 안전맵 · 5단계 위자드 · PDCA 대장</small>
-                </span>
-                <span class="sb-code">§36 PDCA</span>
-              </a>
-
-              <a class="sb-row is-yellow" href="./safepass/index.html">
-                <span class="sb-num">02</span>
-                <span class="sb-info">
-                  <b>SafePass 다국어 PTW</b>
-                  <small>한·영·베 3개 국어 브리핑 · 서명 · QR 허가서</small>
-                </span>
-                <span class="sb-code">KO·EN·VI</span>
-              </a>
-
-              <a class="sb-row is-red" href="./vision/index.html">
-                <span class="sb-num">03</span>
-                <span class="sb-info">
-                  <b>Vision 3D · TBM 일지</b>
-                  <small>4대 취약구역 3D 시나리오 · A4 교육일지 출력</small>
-                </span>
-                <span class="sb-code">4-ZONE 3D</span>
-              </a>
-
-              <a class="sb-row is-blue" href="./lab3d/index.html">
-                <span class="sb-num">04</span>
-                <span class="sb-info">
-                  <b>Cleanroom Lab 3D</b>
-                  <small>반도체 클린룸·XRF 분석실 · 기류/누출/소화 · MSDS</small>
-                </span>
-                <span class="sb-code">8-STEP TWIN</span>
-              </a>
-            </div>
+        <aside class="hero-board" aria-label="프로젝트 한눈에 보기">
+          <div class="hb-top">
+            <span class="mono">FIELD CONTROL · 4 TOOLS</span>
+            <span class="hb-live"><i aria-hidden="true"></i>DEMO READY</span>
           </div>
 
-          <div class="sb-foot">
-            <strong>안내:</strong> 위 4개 도구는 실시간 공장·CCTV 관제가 아닌 취업 포트폴리오 시연용 가상 시뮬레이션입니다. 브라우저에서 바로 클릭·점검·인쇄까지 테스트할 수 있습니다.
+          <a class="hb-row r1" href="./safenet/index.html">
+            <span class="hb-idx">01</span>
+            <span class="hb-main">
+              <b>SafeNet — 위험성평가 5단계 &amp; PDCA</b>
+              <small>13개 구역 공간 안전 맵 · 빈도·강도법 · 산안법 §36 서식 출력</small>
+            </span>
+            <span class="hb-meter" aria-hidden="true"><i></i></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="hb-row r2" href="./safepass/index.html">
+            <span class="hb-idx">02</span>
+            <span class="hb-main">
+              <b>SafePass — 3개 국어 브리핑 &amp; PTW</b>
+              <small>한·영·베 · 3종 확인 · 서명 패드 · 발급번호 · QR 딥링크</small>
+            </span>
+            <span class="hb-meter" aria-hidden="true"><i></i></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="hb-row r3" href="./vision/index.html">
+            <span class="hb-idx">03</span>
+            <span class="hb-main">
+              <b>Vision 3D — 3D 시나리오 &amp; TBM 일지</b>
+              <small>4개 구역 3D 시뮬레이션 · 입자·발광·MSDS 점검 팝업 · A4 일지</small>
+            </span>
+            <span class="hb-meter" aria-hidden="true"><i></i></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="hb-row r4" href="./lab3d/index.html">
+            <span class="hb-idx">04</span>
+            <span class="hb-main">
+              <b>Cleanroom Lab 3D — 반도체·화학 디지털 트윈</b>
+              <small>8단계 PBR·반사·Bloom · 기류/가스누출/소화 입자 · 36항목 MSDS 점검</small>
+            </span>
+            <span class="hb-meter" aria-hidden="true"><i></i></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+
+          <div class="hb-flow">
+            <span>발굴</span><span class="arr">→</span><span>평가</span><span class="arr">→</span><span>대책</span><span class="arr">→</span><b>공유 · 허가</b>
           </div>
+          <p class="hb-note">※ 수치·시나리오는 취업 포트폴리오 시연용 가상 자료입니다. 실시간 AI 영상 분석·CCTV 관제가 아닌 시뮬레이션입니다.</p>
         </aside>
       </div>
-    </section>
 
-    <!-- ======================== PROJECTS ======================== -->
-    <section class="section" id="projects">
-      <div class="sec-bar">
-        <div>
-          <div class="sec-kicker">01 / FIELD TOOLS</div>
-          <h2>직접 설계하고 구현한 안전관리 도구 4종</h2>
-        </div>
-        <p class="sec-note">위험성평가 기록이 현장의 TBM·작업허가(PTW)·다국어 브리핑·3D 설비 점검으로 이어지도록 구성했습니다.</p>
-      </div>
-
-      <div class="tools-grid">
-        <a class="tool-card t-green" href="./safenet/index.html">
-          <div class="tool-head">
-            <span>TOOL 01 · SAFENET</span>
-            <span class="tool-tag">산안법 제36조 · PDCA</span>
-          </div>
-          <div class="tool-body">
-            <h3>SafeNet<span>공간 기반 위험성평가 5단계 &amp; PDCA 대장</span></h3>
-            <p class="tool-desc">산업안전보건법 제36조 서식 흐름을 캠퍼스 13개 구역 안전 맵과 대장에 그대로 옮긴 위험성평가 포털입니다.</p>
-            <ul class="tool-list">
-              <li>13개 구역 SVG 공간 안전 맵과 사고·아차사고 PDCA 추적 대장</li>
-              <li>빈도·강도법(5×4)·3단계 판단법·체크리스트법 위자드 및 공학적→관리적→보호구 3순위 대책</li>
-              <li>A4 위험성평가표 인쇄 서식, TBM 전파 문구, JSON/CSV 백업·복원</li>
-            </ul>
-            <div class="tool-foot">
-              <div class="tech-row">
-                <span class="tech-chip">SVG MAP</span>
-                <span class="tech-chip">localStorage</span>
-                <span class="tech-chip">A4 PRINT</span>
-              </div>
-              <span class="tool-cta">실행하기 →</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="tool-card t-yellow" href="./safepass/index.html">
-          <div class="tool-head">
-            <span>TOOL 02 · SAFEPASS</span>
-            <span class="tool-tag">한·영·베 3개 국어 · PTW</span>
-          </div>
-          <div class="tool-body">
-            <h3>SafePass<span>3개 국어 안전 브리핑 &amp; 디지털 작업허가(PTW) QR</span></h3>
-            <p class="tool-desc">언어가 다른 작업자에게 동일한 안전수칙을 전달하고, 서명과 발급번호가 남는 디지털 작업허가서를 발급합니다.</p>
-            <ul class="tool-list">
-              <li>6개 작업구역 × 한국어·영어·베트남어 완전 번역 브리핑 및 3종 보호구 확인</li>
-              <li>캔버스 전자서명 → PTW 발급번호(PTW-YYYYMMDD-XXXX)·유효기간·이력 저장</li>
-              <li>구역별 QR 딥링크(?zone=)와 A4 작업허가서 인쇄·PDF 저장</li>
-            </ul>
-            <div class="tool-foot">
-              <div class="tech-row">
-                <span class="tech-chip">i18n KO/EN/VI</span>
-                <span class="tech-chip">CANVAS SIGN</span>
-                <span class="tech-chip">QR LINK</span>
-              </div>
-              <span class="tool-cta">실행하기 →</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="tool-card t-red" href="./vision/index.html">
-          <div class="tool-head">
-            <span>TOOL 03 · VISION 3D</span>
-            <span class="tool-tag">4대 취약구역 · TBM 일지</span>
-          </div>
-          <div class="tool-body">
-            <h3>Vision 3D<span>3D 시나리오 시뮬레이션 &amp; TBM 5분 안전교육 일지</span></h3>
-            <p class="tool-desc">은주관 실험실·스콘 스퀘어·폭풍의 언덕·유담관 회차로 4곳을 PBR·발광·입자 효과로 시각화하고 TBM 일지로 출력합니다.</p>
-            <ul class="tool-list">
-              <li>ACES 색보정, 환경 반사맵, 우천 3D 빗줄기, 흄후드 기류, 버스 헤드라이트·경광등 시각화</li>
-              <li>보기 전용 안전 개선 미리보기와 실제 조치 완료 기록(KPI) 분리 관리</li>
-              <li>3D 스냅샷·핵심 안전수칙 3가지·참석자 서명부 포함 A4 TBM 일지 출력</li>
-            </ul>
-            <div class="tool-foot">
-              <div class="tech-row">
-                <span class="tech-chip">THREE.JS</span>
-                <span class="tech-chip">PBR &amp; ACES</span>
-                <span class="tech-chip">TBM A4</span>
-              </div>
-              <span class="tool-cta">실행하기 →</span>
-            </div>
-          </div>
-        </a>
-
-        <a class="tool-card t-blue" href="./lab3d/index.html">
-          <div class="tool-head">
-            <span>TOOL 04 · CLEANROOM LAB 3D</span>
-            <span class="tool-tag">NEW · 8단계 고도화</span>
-          </div>
-          <div class="tool-body">
-            <h3>Cleanroom Lab 3D<span>반도체 클린룸 · 화학 분석실 3D 디지털 트윈</span></h3>
-            <p class="tool-desc">흄후드·스테인리스 시약장·특수가스 캐비닛·XRF 분석대·비상샤워기·비상구를 한 공간에 통합한 8단계 Three.js 디지털 트윈입니다.</p>
-            <ul class="tool-list">
-              <li>PBR 금속·유리, 에폭시 바닥 평면 반사(Reflector), 발광 유도등·경보(Bloom), 1단계 색 상자 비교 모드</li>
-              <li>정상 배기 기류 · 특수가스 누출 경보(연무·적색 점멸) · 화재/소화기 분사 3종 입자 시뮬레이션</li>
-              <li>9개 설비 클릭 시 적용 법규·MSDS 주의사항·일상 점검 체크리스트(36항목 저장 연동)</li>
-            </ul>
-            <div class="tool-foot">
-              <div class="tech-row">
-                <span class="tech-chip">THREE r170</span>
-                <span class="tech-chip">REFLECTOR</span>
-                <span class="tech-chip">BLOOM</span>
-                <span class="tech-chip">MSDS</span>
-              </div>
-              <span class="tool-cta">실행하기 →</span>
-            </div>
-          </div>
-        </a>
-      </div>
-
-      <div class="honest-bar">
-        <div><b>정직한 안내 —</b> 네 프로젝트의 데이터·시나리오·3D 모델은 모두 취업 포트폴리오 시연용 가상 자료이며, 실제 기관·사업장·학교의 공식 안전 기록이 아닙니다. 실시간 AI 영상 분석·IoT 센서 관제는 연동되어 있지 않습니다.</div>
-      </div>
-    </section>
-
-    <!-- ======================== CAPABILITIES ======================== -->
-    <section class="section" id="capabilities">
-      <div class="sec-bar">
-        <div>
-          <div class="sec-kicker">02 / LAW &amp; TECHNICAL SPEC</div>
-          <h2>법령 · 현장 직무 역량</h2>
-        </div>
-        <p class="sec-note">자격 취득, 화학 분석실 근로 경험, 안전관리 도구 구현 과정에서 직접 적용한 기준입니다.</p>
-      </div>
-
-      <div class="cap-grid">
-        <div class="cap-cell">
-          <span class="cap-code">§36 KOSHA</span>
-          <h3>산업안전보건법</h3>
-          <p><b>위험성평가(제36조)</b> · 도급 안전조치(제64조) · 정전작업 LOTO(제322조) · 흄후드 제어풍속 0.4m/s(제422조) · 밀폐공간 산소 18~23.5%(제619조)</p>
-        </div>
-        <div class="cap-cell">
-          <span class="cap-code">HAZMAT</span>
-          <h3>위험물안전관리법</h3>
-          <p><b>위험물산업기사</b> 자격을 바탕으로 위험물 유별 성상·혼재 금지·지정수량·보관 및 소화 기준을 설비 점검표에 반영합니다.</p>
-        </div>
-        <div class="cap-cell">
-          <span class="cap-code">LAB SAFETY</span>
-          <h3>연구실안전법</h3>
-          <p>시약·유기용제·폐액·고압가스 등 연구실 유해·위험요인 발굴과 일상 점검, 작업 전 TBM 교육 연계를 다룹니다.</p>
-        </div>
-        <div class="cap-cell">
-          <span class="cap-code">MSDS / GHS</span>
-          <h3>화학물질관리법 · MSDS</h3>
-          <p>유해화학물질 취급기준(제13조 · <b>방유제 110%</b>) · <b>MSDS 비치·확인</b> · GHS 경고표지 · 성상별 폐액 분리보관</p>
-        </div>
-        <div class="cap-cell">
-          <span class="cap-code">XRF / LAB</span>
-          <h3>시료 분석 · 장비 점검</h3>
-          <p><b>한국인터텍테스팅서비스(주) 무기팀</b> — 시료 전처리·XRF 분석, 산·알칼리 시약 MSDS 확인 및 보호구·폐기물 관리</p>
-        </div>
-        <div class="cap-cell">
-          <span class="cap-code">PROTOTYPE</span>
-          <h3>Python · 웹 3D 프로토타이핑</h3>
-          <p>HTML/CSS/JS·Three.js·Python으로 현장 점검표, 다국어 PTW, 3D 안전 시뮬레이션을 기획부터 배포까지 직접 구현합니다.</p>
+      <div class="hero-foot">
+        <a class="scroll-cue" href="#problem" aria-label="아래로 스크롤"><i aria-hidden="true"></i>SCROLL TO EXPLORE</a>
+        <div class="hero-laws" aria-label="적용 법령">
+          <span>산업안전보건법 §36</span>
+          <span>기준규칙 §322 · §422 · §619</span>
+          <span>화학물질관리법 §13</span>
+          <span>위험물안전관리법</span>
+          <span>연구실안전법</span>
         </div>
       </div>
     </section>
 
-    <!-- ======================== EXPERIENCE ======================== -->
-    <section class="section" id="experience">
-      <div class="sec-bar">
-        <div>
-          <div class="sec-kicker">03 / FIELD LOG &amp; CREDENTIALS</div>
-          <h2>실무 경험 · 자격 · 학력</h2>
+    <!-- ============================== METRICS ============================== -->
+    <section class="metrics" aria-label="핵심 지표">
+      <div class="wrap">
+        <div class="metrics-grid" data-stagger="110">
+          <div class="metric" data-reveal="fade">
+            <div class="metric-k">FIELD TOOLS · 01</div>
+            <div class="metric-fig"><span data-countup="4">4</span><small>종</small></div>
+            <div class="metric-l">직접 구현한 EHS 안전도구</div>
+            <div class="metric-c">SafeNet 위험성평가 · SafePass 3개국어 PTW · Vision 3D · Cleanroom Lab 3D 디지털 트윈</div>
+          </div>
+          <div class="metric" data-reveal="fade">
+            <div class="metric-k">CREDENTIALS · 02</div>
+            <div class="metric-fig"><span data-countup="2">2</span><small>종</small></div>
+            <div class="metric-l">산업안전기사 · 위험물산업기사</div>
+            <div class="metric-c">산업안전보건법·위험물안전관리법 기반 안전관리 실무 지식</div>
+          </div>
+          <div class="metric" data-reveal="fade">
+            <div class="metric-k">CAMPUS MAP · 03</div>
+            <div class="metric-fig"><span data-countup="13">13</span><small>개 구역</small></div>
+            <div class="metric-l">공간 기반 위험성평가</div>
+            <div class="metric-c">서경대 정릉 캠퍼스 공간 안전 맵 · 사고/아차사고 PDCA 대장 (시연 데이터)</div>
+          </div>
+          <div class="metric" data-reveal="fade">
+            <div class="metric-k">LANGUAGE · 04</div>
+            <div class="metric-fig"><span data-countup="3">3</span><small>개 국어</small></div>
+            <div class="metric-l">현장 안전 브리핑 &amp; PTW</div>
+            <div class="metric-c">한국어·영어·베트남어 6개 작업구역 브리핑 · 3종 확인 · 디지털 작업허가 QR</div>
+          </div>
         </div>
-      </div>
-
-      <div class="exp-grid">
-        <div class="exp-list">
-          <div class="exp-row">
-            <div class="exp-date">2026.06.22 – 2026.08.21</div>
-            <h3>한국인터텍테스팅서비스(주)(Intertek) 무기팀 취업연계 근로</h3>
-            <div class="exp-org">국가근로장학금 취업연계 근로 (근로내역증명서 기준)</div>
-            <p>시료 전처리와 XRF 분석장비 점검을 지원하며, 유해화학물질 취급 구역의 MSDS 비치 상태와 작업자 보호구 착용 여부를 매일 점검했습니다. 산·알칼리 폐기물 분리 보관 기준을 확인하며 현장 유해·위험요인을 사전에 제거하는 실무를 익혔습니다.</p>
-          </div>
-          <div class="exp-row">
-            <div class="exp-date">단과대학 학생회</div>
-            <h3>기획국장 — 체육대회·축제 안전관리 총괄</h3>
-            <div class="exp-org">행사 동선 설계 및 인파 통제</div>
-            <p>병목 구간과 인파 밀집 지점을 사전 점검해 일방통행 동선을 설계하고 안전펜스·구간별 안내 인력을 배치했습니다. 수백 명 규모 행사를 안전사고 없이 마쳤습니다.</p>
-          </div>
-          <div class="exp-row">
-            <div class="exp-date">2027.01</div>
-            <h3>EHS 안전관리 업무 도구 4종 기획·구현</h3>
-            <div class="exp-org">SafeNet · SafePass · Vision 3D · Cleanroom Lab 3D</div>
-            <p>위험성평가 5단계 대장, 3개 국어 디지털 작업허가(PTW), 3D TBM 일지, 반도체 클린룸·화학 분석실 3D 디지털 트윈까지 현장의 안전관리 흐름을 웹 도구로 구현했습니다.</p>
-          </div>
-        </div>
-
-        <aside class="creds-box">
-          <h3>VERIFIED CREDENTIALS</h3>
-          <div class="cred-item">
-            <span class="cred-badge">01</span>
-            <div><b>산업안전기사</b><small>국가기술자격 (2026.09.11 취득)</small></div>
-          </div>
-          <div class="cred-item">
-            <span class="cred-badge">02</span>
-            <div><b>위험물산업기사</b><small>국가기술자격 (2025.09.12 취득)</small></div>
-          </div>
-          <div class="cred-item">
-            <span class="cred-badge">ED</span>
-            <div><b>서경대학교 나노화학생명공학과</b><small>2021학번 · 졸업예정</small></div>
-          </div>
-          <p class="creds-foot">※ 자격 및 근로 이력은 국가기술자격증과 한국장학재단 근로내역증명서 기준입니다.</p>
-        </aside>
       </div>
     </section>
 
-    <!-- ======================== CONTACT ======================== -->
-    <section class="section" id="contact">
-      <div class="contact-strip">
-        <div>
-          <h2>채용 및 포트폴리오 문의</h2>
-          <p>반도체·연구실 안전관리, SHE 직무 신입·인턴 지원자 장지석입니다. 이력서·포트폴리오 PDF나 프로젝트 관련 문의는 이메일로 연락 부탁드립니다.</p>
+    <!-- ============================== 01 PROBLEM ============================== -->
+    <section class="sec sec-dark" id="problem">
+      <div class="wrap">
+        <div data-reveal>
+          <div class="sec-kicker"><span class="num">01</span>PROBLEM</div>
         </div>
-        <div class="contact-actions">
-          <a class="ehs-btn ehs-btn-primary" href="mailto:wkdwltjr4@gmail.com">wkdwltjr4@gmail.com</a>
-          <a class="ehs-btn ehs-btn-dark" href="https://github.com/jiseok8250" target="_blank" rel="noopener">GitHub @jiseok8250 ↗</a>
+        <div class="sec-head" data-reveal>
+          <h2>현장의 안전은,<br />문서 속에서 <em>멈춰 있었다.</em></h2>
+          <p>위험성평가표는 있는데 개선조치가 어디까지 갔는지 한눈에 보이지 않고, 같은 위험이 언어가 다른 작업자에게는 닿지 않으며, 설비 안전수칙은 문서 안에만 남습니다. 이 끊어진 지점을 네 개의 현장 도구로 이어 보았습니다.</p>
+        </div>
+
+        <div class="prob-grid" data-stagger="120">
+          <article class="prob-card" data-reveal>
+            <div class="prob-code">P-01 · TRACKING GAP</div>
+            <h3>기록에서 끝나는 위험성평가</h3>
+            <p>평가표는 있어도 감소대책이 공학적 → 관리적 → 보호구 순서로 어디까지 이행되었는지 흩어져 있었습니다. 아차사고를 선제적으로 발굴해 PDCA로 추적하는 화면이 필요했습니다.</p>
+            <div class="prob-arrow">
+              <span>해법</span>
+              <a href="#p-safenet">SafeNet ↗</a>
+            </div>
+          </article>
+          <article class="prob-card" data-reveal>
+            <div class="prob-code">P-02 · LANGUAGE GAP</div>
+            <h3>같은 위험, 다른 언어</h3>
+            <p>외국인 작업자에게 안전기준이 한국어로만 전달되고, 확인과 서명은 종이에 머물렀습니다. 누가·어떤 구역에·언제까지 유효한 작업허가를 받았는지 남지 않았습니다.</p>
+            <div class="prob-arrow">
+              <span>해법</span>
+              <a href="#p-safepass">SafePass ↗</a>
+            </div>
+          </article>
+          <article class="prob-card" data-reveal>
+            <div class="prob-code">P-03 · PREVIEW GAP</div>
+            <h3>머릿속에만 있는 위험</h3>
+            <p>글자로만 읽는 TBM은 암기가 됩니다. 실험실·행사장·경사로·회차로의 위험 순간을 공간으로 미리 겪어보고, 그 장면을 5분 안전교육 일지로 남기는 방법이 필요했습니다.</p>
+            <div class="prob-arrow">
+              <span>해법</span>
+              <a href="#p-vision">Vision 3D ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="chain" data-reveal>
+          <div class="chain-step">
+            <div class="cs-k">STEP 01 · 발굴</div>
+            <b>아차사고 선제 발굴</b>
+            <small>하인리히 법칙 기반 선제 지표 · 캠퍼스 13개 구역</small>
+          </div>
+          <div class="chain-step">
+            <div class="cs-k">STEP 02 · 평가</div>
+            <b>5단계 위험성평가</b>
+            <small>빈도·강도법(5×4) · 3단계 판단법 · 체크리스트법</small>
+          </div>
+          <div class="chain-step">
+            <div class="cs-k">STEP 03 · 대책</div>
+            <b>3순위 감소대책</b>
+            <small>공학적 → 관리적 → 개인보호구 · 법령 조문 연결</small>
+          </div>
+          <div class="chain-step">
+            <div class="cs-k">STEP 04 · 공유</div>
+            <b>TBM · 3개 국어 브리핑</b>
+            <small>현장 전파 문구 · 5분 안전교육 일지 · 다국어 전환</small>
+          </div>
+          <div class="chain-step">
+            <div class="cs-k">STEP 05 · 허가</div>
+            <b>PTW · QR</b>
+            <small>3종 확인 · 서명 · 발급번호 · 유효 8시간 · A4 허가서</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 02 PROJECTS ============================== -->
+    <section class="sec" id="projects">
+      <div class="wrap">
+        <div data-reveal>
+          <div class="sec-kicker"><span class="num">02</span>PROJECTS</div>
+        </div>
+        <div class="sec-head" data-reveal>
+          <h2>네 개의 도구, <em>하나의 안전 흐름.</em></h2>
+          <p>위험성평가 결과를 기록에서 끝내지 않고, 현장 교육(TBM)과 작업허가(PTW), 다국어 브리핑, 3D 시나리오까지 이어지는 하나의 흐름으로 만들었습니다. 카드의 버튼을 눌러 각 프로젝트를 바로 체험할 수 있습니다.</p>
+        </div>
+
+        <div class="showcases">
+          <!-- ---------- SafeNet ---------- -->
+          <article class="showcase" id="p-safenet" data-reveal="zoom">
+            <div class="sc-visual">
+              <span class="ghost-num" aria-hidden="true">01</span>
+              <div class="mock mock-net" aria-hidden="true">
+                <div class="mk-top"><span class="dot"></span>SKU-SafeNet<span class="tag">산안법 §36</span></div>
+                <div class="mk-kpis">
+                  <div><small>실제 사고</small><b class="r">1건</b></div>
+                  <div><small>아차사고</small><b class="b">7건</b></div>
+                  <div><small>PDCA 이행</small><b class="e">63%</b></div>
+                  <div><small>위험도 감소</small><b>79%</b></div>
+                </div>
+                <div class="mk-map">
+                  <span class="road"></span>
+                  <span class="blk" style="left:10%;top:14%;width:17%;height:15%;background:#0284c7;">북악관</span>
+                  <span class="blk" style="left:30%;top:11%;width:13%;height:17%;background:#d97706;">문예관</span>
+                  <span class="blk" style="left:46%;top:13%;width:17%;height:15%;background:#e11d48;">대일관</span>
+                  <span class="blk" style="left:66%;top:12%;width:18%;height:16%;background:#0ea5e9;">청운관</span>
+                  <span class="blk" style="left:5%;top:40%;width:13%;height:22%;background:#2563eb;">유담관</span>
+                  <span class="blk" style="left:23%;top:40%;width:15%;height:15%;background:#059669;">본관</span>
+                  <span class="blk" style="left:41%;top:39%;width:12%;height:17%;background:#0d9488;">한림관</span>
+                  <span class="blk" style="left:56%;top:37%;width:15%;height:19%;background:#ca8a04;">은주1관</span>
+                  <span class="blk" style="left:74%;top:36%;width:19%;height:21%;background:#eab308;">스콘 스퀘어</span>
+                  <span class="blk hot" style="left:64%;top:70%;width:24%;height:17%;background:#7c3aed;">은주2관 ★</span>
+                  <span class="blk" style="left:38%;top:72%;width:20%;height:14%;background:#4f46e5;">수인관</span>
+                  <span class="pin" style="left:82%;top:66%;">!</span>
+                  <span class="pin" style="left:58%;top:30%;">!</span>
+                </div>
+                <div class="mk-rows">
+                  <div class="mk-row"><span class="pillx rose">실제 사고</span><span class="t">은주2관 · 흄후드 새시 과다 개방</span><span class="pillx green">개선완료</span></div>
+                  <div class="mk-row"><span class="pillx amber">아차사고</span><span class="t">스콘 스퀘어 · 야간 인파 병목</span><span class="pillx amber">진행중</span></div>
+                  <div class="mk-row"><span class="pillx amber">아차사고</span><span class="t">유담관 · BUS 1164 사각지대</span><span class="pillx rose">긴급조치</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="sc-body">
+              <div class="sc-meta"><span>PROJECT 01</span><span class="pill green">FLAGSHIP</span><span>산안법 제36조</span></div>
+              <h3>SafeNet<span>공간 기반 위험성평가 5단계 &amp; PDCA 대장</span></h3>
+              <p>산업안전보건법 제36조 서식 기반의 위험성평가표를 실제 업무 흐름대로 돌려보는 캠퍼스 안전관리 포털입니다. 건물을 클릭하면 브리핑과 대장이 즉시 연동됩니다.</p>
+              <ul class="sc-feat">
+                <li><b>캠퍼스 13개 구역 공간 안전 맵</b> + 실제 사고·아차사고 대시보드 KPI</li>
+                <li><b>고용노동부 5단계 위자드</b>(빈도·강도법, 3단계 판단법, 체크리스트법)와 공학적→관리적→보호구 3순위 감소대책</li>
+                <li><b>산안법 제36조 서식 기반 위험성평가표</b> 출력·TBM 전파 문구·JSON/CSV 내보내기·불러오기·모바일 카드형 대장</li>
+              </ul>
+              <div class="sc-tech"><span>HTML / CSS / JS</span><span>SVG 안전 맵</span><span>localStorage</span><span>A4 인쇄 서식</span></div>
+              <div class="sc-cta">
+                <a class="btn btn-primary" href="./safenet/index.html">대시보드 체험하기 →</a>
+                <span style="font-family: var(--mono); font-size: 10.5px; color: var(--slate-500);">SAFENET / INDEX.HTML</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ---------- SafePass ---------- -->
+          <article class="showcase th-dark is-rev" id="p-safepass" data-reveal="zoom">
+            <div class="sc-visual">
+              <span class="ghost-num" aria-hidden="true">02</span>
+              <div class="mock mock-pass" aria-hidden="true">
+                <div class="mk-top"><span class="dot"></span>SafePass<span class="mk-langs"><i>한국어</i><i class="on">EN</i><i>Tiếng Việt</i></span></div>
+                <div class="mk-kpis" style="margin-top:9px;">
+                  <div style="background:#0a1626;border-color:rgba(148,163,184,.2);"><small style="color:#94a3b8;">검증 항목</small><b style="color:#67e8f9;">3 / 3</b></div>
+                  <div style="background:#0a1626;border-color:rgba(148,163,184,.2);"><small style="color:#94a3b8;">유효기간</small><b style="color:#6ee7b7;">8 h</b></div>
+                  <div style="background:#0a1626;border-color:rgba(148,163,184,.2);"><small style="color:#94a3b8;">언어</small><b style="color:#fbbf24;">KO · EN · VI</b></div>
+                  <div style="background:#0a1626;border-color:rgba(148,163,184,.2);"><small style="color:#94a3b8;">구역</small><b style="color:#e2e8f0;">6</b></div>
+                </div>
+                <div class="mk-checks">
+                  <div class="mk-check on"><span class="ico">🥽</span><span class="t">화학물질용 보안경 &amp; 내화학 보호구<small>MSDS 확인 · 니트릴/네오프렌 장갑 · 실험복</small></span><span class="chk">✓</span></div>
+                  <div class="mk-check on"><span class="ico">🧪</span><span class="t">흄후드 · 시약/폐액 분리 · 봉폐 고정<small>SASH 30cm 이하 · 흄후드 풍속 0.4 m/s</small></span><span class="chk">✓</span></div>
+                  <div class="mk-check on"><span class="ico">🔥</span><span class="t">가열기기 · 전기 배선 &amp; 환기/라벨링<small>핫플레이트 · 분전함 차단기 · GHS 경고표지</small></span><span class="chk">✓</span></div>
+                </div>
+                <div class="mk-ptw">
+                  <span class="mk-sig"><svg viewBox="0 0 62 26" aria-hidden="true"><path d="M6 17 C12 4, 16 22, 22 12 S32 5, 36 15 S46 20, 56 9" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/></svg></span>
+                  <div><b>PTW-20270101-0042</b><small>유효 8시간 · 승인자 안전관리자 · A4 인쇄</small></div>
+                </div>
+              </div>
+            </div>
+            <div class="sc-body">
+              <div class="sc-meta"><span>PROJECT 02</span><span class="pill amber" style="background: rgba(245,179,1,.12); color: #fcd34d; border-color: rgba(245,179,1,.3);">한·영·베 3개 국어</span><span>DIGITAL PTW</span></div>
+              <h3>SafePass<span>3개 국어 현장 안전 브리핑 &amp; 디지털 작업허가(PTW) QR</span></h3>
+              <p>언어가 다른 작업자에게도 같은 안전기준을 같은 언어로 전달하고, 서명·발급번호·유효기간이 있는 작업허가서를 발급합니다. 다크 네온 톤의 현장 브리핑 화면으로 설계했습니다.</p>
+              <ul class="sc-feat">
+                <li><b>6개 작업구역 × 한국어·영어·베트남어 완전 번역</b> 브리핑과 3종 보호구·안전조치 확인</li>
+                <li><b>캔버스 서명 패드 → PTW 발급번호</b>(PTW-YYYYMMDD-XXXX)·발급 시각·유효기간 8시간·최근 발급 기록</li>
+                <li><b>구역별 QR 딥링크(?zone=)</b>와 A4 작업허가서 인쇄·PDF 저장 — 24MB 영상 대신 경량 SVG 브리핑</li>
+              </ul>
+              <div class="sc-tech"><span>Canvas 서명</span><span>QR 딥링크</span><span>i18n KO/EN/VI</span><span>localStorage</span></div>
+              <div class="sc-cta">
+                <a class="btn btn-signal" href="./safepass/index.html">SafePass 체험하기 →</a>
+                <span style="font-family: var(--mono); font-size: 10.5px; color: var(--slate-500);">SAFEPASS / INDEX.HTML</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ---------- Vision 3D ---------- -->
+          <article class="showcase th-ink" id="p-vision" data-reveal="zoom">
+            <div class="sc-visual">
+              <span class="ghost-num" aria-hidden="true">03</span>
+              <div class="mock-vision" aria-hidden="true">
+                <span class="mv-chip">3D SIMULATION · FUME HOOD</span>
+                <span class="mv-chip r">● 시나리오 위험</span>
+                <svg viewBox="0 0 500 330" role="img" aria-label="3D 실험실 미리보기 그래픽">
+                  <defs>
+                    <linearGradient id="mvBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a33"/><stop offset="1" stop-color="#050b16"/></linearGradient>
+                    <linearGradient id="mvHood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
+                    <linearGradient id="mvGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67e8f9" stop-opacity=".55"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".12"/></linearGradient>
+                    <radialGradient id="mvGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#34d399" stop-opacity=".5"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+                    <radialGradient id="mvWarn" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fb7185" stop-opacity=".55"/><stop offset="1" stop-color="#fb7185" stop-opacity="0"/></radialGradient>
+                  </defs>
+                  <rect width="500" height="330" fill="url(#mvBg)"/>
+                  <!-- perspective floor grid -->
+                  <g stroke="#38bdf8" stroke-opacity=".16" stroke-width="1">
+                    <path d="M0 330 L190 185 M70 330 L215 185 M150 330 L240 185 M230 330 L265 185 M310 330 L290 185 M390 330 L315 185 M470 330 L340 185"/>
+                    <path d="M30 300 H470 M85 268 H425 M135 240 H380 M180 205 H345"/>
+                  </g>
+                  <!-- glow pools -->
+                  <ellipse cx="140" cy="285" rx="120" ry="42" fill="url(#mvGlow)"/>
+                  <ellipse cx="345" cy="262" rx="100" ry="34" fill="url(#mvWarn)"/>
+                  <!-- fume hood -->
+                  <g>
+                    <!-- duct -->
+                    <rect x="130" y="44" width="34" height="84" fill="#64748b"/>
+                    <rect x="126" y="44" width="42" height="9" fill="#94a3b8"/>
+                    <rect x="126" y="86" width="42" height="7" fill="#94a3b8"/>
+                    <!-- hood upper -->
+                    <rect x="70" y="118" width="158" height="56" rx="3" fill="url(#mvHood)"/>
+                    <rect x="70" y="118" width="158" height="12" fill="#f8fafc"/>
+                    <rect x="86" y="140" width="78" height="18" rx="2" fill="#0ea5e9" fill-opacity=".9"/>
+                    <text x="90" y="153" font-size="9" font-weight="800" fill="#fff" font-family="monospace">FUME HOOD 0.48 m/s</text>
+                    <!-- chamber -->
+                    <rect x="76" y="174" width="146" height="86" fill="#0f2338"/>
+                    <rect x="84" y="182" width="130" height="66" fill="#cfe8f5" fill-opacity=".14"/>
+                    <!-- interior flasks -->
+                    <path d="M110 236 v-16 h12 v16 l10 16 h-32 z" fill="#a3e635" fill-opacity=".8"/>
+                    <rect x="150" y="216" width="14" height="36" fill="#22d3ee" fill-opacity=".65"/>
+                    <!-- sash glass -->
+                    <rect x="84" y="186" width="130" height="52" fill="url(#mvGlass)" stroke="#67e8f9" stroke-opacity=".7"/>
+                    <rect x="146" y="208" width="6" height="24" rx="2" fill="#e2e8f0"/>
+                    <!-- base cabinet -->
+                    <rect x="70" y="260" width="158" height="44" fill="#1e293b"/>
+                    <rect x="78" y="268" width="66" height="28" fill="#334155"/>
+                    <rect x="154" y="268" width="66" height="28" fill="#334155"/>
+                    <rect x="104" y="280" width="14" height="3" fill="#cbd5e1"/><rect x="180" y="280" width="14" height="3" fill="#cbd5e1"/>
+                    <!-- status LED -->
+                    <circle cx="216" cy="131" r="4" fill="#34d399" class="mv-beacon"/>
+                    <!-- airflow particles -->
+                    <g fill="#5eead4">
+                      <circle cx="132" cy="232" r="2.4" class="mv-part"/>
+                      <circle cx="144" cy="236" r="2" class="mv-part mv-p2"/>
+                      <circle cx="152" cy="228" r="2.2" class="mv-part mv-p3"/>
+                      <circle cx="138" cy="222" r="1.8" class="mv-part mv-p4"/>
+                      <circle cx="148" cy="214" r="2.3" class="mv-part mv-p5"/>
+                      <circle cx="140" cy="206" r="2" class="mv-part mv-p6"/>
+                    </g>
+                  </g>
+                  <!-- island bench -->
+                  <g>
+                    <polygon points="262,224 404,224 432,246 282,246" fill="#334155"/>
+                    <rect x="282" y="246" width="150" height="58" fill="#1e293b"/>
+                    <rect x="290" y="254" width="64" height="40" fill="#0f172a"/><rect x="360" y="254" width="64" height="40" fill="#0f172a"/>
+                    <rect x="318" y="272" width="12" height="3" fill="#94a3b8"/><rect x="388" y="272" width="12" height="3" fill="#94a3b8"/>
+                    <rect x="296" y="196" width="16" height="30" rx="2" fill="#f8fafc" fill-opacity=".85"/>
+                    <rect x="322" y="206" width="11" height="20" fill="#22d3ee" fill-opacity=".8"/>
+                    <rect x="342" y="200" width="13" height="26" fill="#a3e635" fill-opacity=".85"/>
+                  </g>
+                  <!-- hazard ring -->
+                  <ellipse cx="352" cy="292" rx="62" ry="17" fill="none" stroke="#f43f5e" stroke-width="2.5" class="mv-ring"/>
+                  <ellipse cx="352" cy="292" rx="62" ry="17" fill="none" stroke="#f43f5e" stroke-width="1" stroke-opacity=".4"/>
+                  <!-- beacon glow -->
+                  <circle cx="446" cy="92" r="26" fill="url(#mvWarn)"/>
+                  <circle cx="446" cy="92" r="5" fill="#fb7185" class="mv-beacon"/>
+                  <!-- tiny chibi researcher -->
+                  <g transform="translate(306 262)">
+                    <circle cx="0" cy="-26" r="11" fill="#ffe4c4"/><rect x="-10" y="-36" width="20" height="8" rx="4" fill="#1e293b"/>
+                    <rect x="-9" y="-15" width="18" height="18" rx="4" fill="#f8fafc"/><rect x="-7" y="3" width="6" height="10" fill="#1e293b"/><rect x="1" y="3" width="6" height="10" fill="#1e293b"/>
+                  </g>
+                </svg>
+              </div>
+            </div>
+            <div class="sc-body">
+              <div class="sc-meta"><span>PROJECT 03</span><span class="pill blue">3D 시뮬레이션</span><span>THREE.JS R128</span></div>
+              <h3>Vision 3D<span>3D 공간 시나리오 시뮬레이션 &amp; TBM 5분 안전교육 일지</span></h3>
+              <p>4개 취약구역을 three.js 3D 공간으로 구성해 가상 시나리오를 재생하고, 설비를 누르면 MSDS·관련 법규·점검 체크리스트가 열립니다. 포착 장면은 5분 안전교육 일지로 출력합니다.</p>
+              <ul class="sc-feat">
+                <li><b>은주관 실험실·스콘 스퀘어·폭풍의 언덕·유담관 회차로</b> 4개 구역 — 프레임·배관·투명 패널까지 디테일 모델링</li>
+                <li><b>발광 표시등·입자 시스템·ACES 톤 매핑</b> — 배기 기류 / 화학물질 비산 연무 / 소화기·세안기 분사가 시뮬레이션 토글과 연동</li>
+                <li><b>설비 클릭 → MSDS·법규·점검 체크리스트 팝업</b> + 3D 스냅샷이 들어간 TBM 일지(A4) 출력</li>
+              </ul>
+              <div class="sc-tech"><span>three.js r128</span><span>WebGL</span><span>Canvas 텍스처</span><span>Particle System</span><span>localStorage</span></div>
+              <div class="sc-cta">
+                <a class="btn btn-blue" href="./vision/index.html">Vision 3D 체험하기 →</a>
+                <span style="font-family: var(--mono); font-size: 10.5px; color: var(--slate-500);">VISION / INDEX.HTML</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- 04 Cleanroom Lab 3D -->
+          <article class="showcase th-dark is-rev" id="p-lab3d" data-reveal="zoom">
+            <div class="sc-visual">
+              <span class="ghost-num" aria-hidden="true">04</span>
+              <div class="mock-vision" aria-hidden="true" style="border-color: rgba(16, 185, 129, .32);">
+                <span class="mv-chip" style="border-color: rgba(16, 185, 129, .4); color: #6ee7b7;">8-STEP DIGITAL TWIN · REFLECTOR</span>
+                <span class="mv-chip r" style="background: rgba(6, 78, 59, .85); border-color: rgba(52, 211, 153, .55); color: #a7f3d0;">● 0.0 ppm NORMAL</span>
+                <svg viewBox="0 0 500 330" role="img" aria-label="반도체 클린룸 3D 디지털 트윈 미리보기">
+                  <defs>
+                    <linearGradient id="clBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071324"/><stop offset="1" stop-color="#050b14"/></linearGradient>
+                    <linearGradient id="clFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cbd5e1" stop-opacity=".22"/><stop offset="1" stop-color="#64748b" stop-opacity=".08"/></linearGradient>
+                    <radialGradient id="clGreen" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#10b981" stop-opacity=".55"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
+                  </defs>
+                  <rect width="500" height="330" fill="url(#clBg)"/>
+                  <polygon points="48,90 452,90 452,205 48,205" fill="#1e293b" fill-opacity=".55"/>
+                  <rect x="64" y="58" width="372" height="18" rx="9" fill="#94a3b8"/>
+                  <rect x="64" y="61" width="372" height="5" rx="2" fill="#e2e8f0" fill-opacity=".7"/>
+                  <line x1="60" y1="84" x2="440" y2="84" stroke="#3b82f6" stroke-width="3"/>
+                  <line x1="60" y1="90" x2="440" y2="90" stroke="#10b981" stroke-width="3"/>
+                  <line x1="60" y1="96" x2="440" y2="96" stroke="#f59e0b" stroke-width="3"/>
+                  <polygon points="48,205 452,205 490,322 10,322" fill="url(#clFloor)"/>
+                  <line x1="48" y1="224" x2="405" y2="224" stroke="#f59e0b" stroke-width="3" stroke-dasharray="10 6"/>
+                  <polygon points="402,205 452,205 482,322 418,322" fill="#10b981" fill-opacity=".18"/>
+                  <rect x="74" y="114" width="96" height="92" rx="2" fill="#cbd5e1"/>
+                  <rect x="74" y="114" width="96" height="18" fill="#1d4ed8"/>
+                  <rect x="82" y="138" width="80" height="40" fill="#38bdf8" fill-opacity=".35" stroke="#7dd3fc"/>
+                  <g fill="#6ee7b7">
+                    <circle cx="108" cy="172" r="2.2" class="mv-part"/>
+                    <circle cx="122" cy="166" r="2.4" class="mv-part mv-p2"/>
+                    <circle cx="136" cy="170" r="2.1" class="mv-part mv-p4"/>
+                  </g>
+                  <rect x="184" y="122" width="70" height="84" rx="2" fill="#94a3b8"/>
+                  <rect x="190" y="128" width="58" height="12" fill="#d97706"/>
+                  <rect x="190" y="144" width="58" height="56" fill="#0f172a" fill-opacity=".55" stroke="#cbd5e1"/>
+                  <rect x="196" y="156" width="9" height="14" fill="#f59e0b"/><rect x="210" y="156" width="9" height="14" fill="#38bdf8"/><rect x="224" y="156" width="9" height="14" fill="#f59e0b"/>
+                  <rect x="196" y="180" width="9" height="14" fill="#38bdf8"/><rect x="210" y="180" width="9" height="14" fill="#f59e0b"/><rect x="224" y="180" width="9" height="14" fill="#ef4444"/>
+                  <rect x="270" y="112" width="96" height="94" rx="2" fill="#1e293b" stroke="#64748b"/>
+                  <rect x="270" y="112" width="96" height="10" fill="#f59e0b"/>
+                  <rect x="278" y="128" width="36" height="72" fill="#e2e8f0" fill-opacity=".18" stroke="#94a3b8"/>
+                  <rect x="322" y="128" width="36" height="72" fill="#e2e8f0" fill-opacity=".18" stroke="#94a3b8"/>
+                  <rect x="286" y="144" width="20" height="50" rx="8" fill="#ef4444"/>
+                  <rect x="330" y="144" width="20" height="50" rx="8" fill="#2563eb"/>
+                  <line x1="282" y1="162" x2="310" y2="162" stroke="#facc15" stroke-width="2.5"/>
+                  <line x1="326" y1="162" x2="354" y2="162" stroke="#facc15" stroke-width="2.5"/>
+                  <circle cx="318" cy="100" r="14" fill="url(#clGreen)"/>
+                  <circle cx="318" cy="100" r="4" fill="#34d399" class="mv-beacon"/>
+                  <rect x="148" y="236" width="166" height="44" rx="3" fill="#1e293b" stroke="#475569"/>
+                  <rect x="164" y="210" width="52" height="28" rx="2" fill="#e2e8f0"/>
+                  <rect x="196" y="216" width="14" height="5" fill="#f59e0b" class="mv-beacon"/>
+                  <rect x="234" y="212" width="46" height="24" rx="2" fill="#07111f" stroke="#38bdf8"/>
+                  <polyline points="238,232 246,230 252,219 258,230 266,222 276,231" fill="none" stroke="#38bdf8" stroke-width="2"/>
+                  <line x1="422" y1="146" x2="422" y2="236" stroke="#10b981" stroke-width="5"/>
+                  <polygon points="402,154 422,146 426,154" fill="#facc15"/>
+                  <rect x="404" y="246" width="60" height="20" rx="2" fill="#059669" stroke="#6ee7b7"/>
+                  <text x="411" y="260" font-size="9" font-weight="800" fill="#fff" font-family="monospace">비상구 EXIT</text>
+                </svg>
+              </div>
+            </div>
+            <div class="sc-body">
+              <div class="sc-meta"><span>PROJECT 04</span><span class="pill green" style="background: rgba(16,185,129,.16); color: #6ee7b7;">NEW · 8단계 고도화</span><span>THREE.JS R170</span></div>
+              <h3>Cleanroom Lab 3D<span>반도체 클린룸 · 화학 분석실 3D 디지털 트윈</span></h3>
+              <p>화학 흄후드·스테인리스 시약장·특수가스 캐비닛·XRF 분석대·비상샤워기·소화기·비상구 등 9개 설비를 12m × 9m 통합 공간에 배치하고 8단계 Three.js 파이프라인으로 구현했습니다.</p>
+              <ul class="sc-feat">
+                <li><b>PBR 금속·유리 + 에폭시 바닥 평면 반사(Reflector) + 발광 경보(Bloom)</b> — 상단 버튼으로 <b>STEP 1 색 상자 ↔ STEP 8 완성</b> 비교 가능</li>
+                <li><b>3종 입자 시뮬레이션</b> — 정상 배기 기류 · 특수가스 누출 경보(연무·18.4 ppm 적색 점멸) · 화재/소화기 분사</li>
+                <li><b>9개 설비 클릭 → 적용 법규 · MSDS 주의사항 · 일상 점검 체크리스트(36항목)</b> 실시간 진행률 저장</li>
+              </ul>
+              <div class="sc-tech"><span>three.js r170</span><span>Reflector</span><span>UnrealBloomPass</span><span>ACES Grading</span><span>MSDS 36항목</span></div>
+              <div class="sc-cta">
+                <a class="btn btn-primary" href="./lab3d/index.html">Cleanroom Lab 3D 체험하기 →</a>
+                <span style="font-family: var(--mono); font-size: 10.5px; color: var(--slate-500);">LAB3D / INDEX.HTML</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="honest-note">
+          <span class="ic" aria-hidden="true">i</span>
+          <div><strong>정직한 안내 —</strong> 네 프로젝트의 데이터·시나리오·3D 모델은 모두 취업 포트폴리오 시연용 가상 자료이며, 실제 기관·사업장·학교의 공식 안전 기록이 아닙니다. 실시간 AI 영상 분석·CCTV·IoT 관제는 구현되어 있지 않으며, 3D 화면은 미리 정의된 가상 시나리오를 재생하는 시뮬레이션입니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 03 COMPETENCY ============================== -->
+    <section class="sec" id="competency" style="background: var(--paper-2); padding-top: 96px;">
+      <div class="wrap">
+        <div data-reveal>
+          <div class="sec-kicker"><span class="num">03</span>LAW × PRACTICE</div>
+        </div>
+        <div class="sec-head" data-reveal>
+          <h2>법령을 읽고, <em>도구로 점검한다.</em></h2>
+          <p>자격 취득과 현장 인턴 경험, 그리고 위험성평가 도구 구현을 통해 익힌 EHS 실무 역량을 법령·기준별로 정리했습니다. 각 기준이 어느 도구의 어떤 점검 항목으로 이어졌는지 함께 봅니다.</p>
+        </div>
+
+        <div class="matrix-wrap" data-reveal>
+          <div class="matrix-scroll">
+            <table class="matrix">
+              <thead>
+                <tr>
+                  <th>법령 · 기준</th>
+                  <th>핵심 요구</th>
+                  <th>구현한 점검 도구 · 화면</th>
+                  <th>연결</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="m-law"><b>산업안전보건법 제36조</b><span>위험성평가</span></td>
+                  <td class="m-req">유해·위험요인 발굴 → 위험성 결정 → 감소대책 → 기록·공유</td>
+                  <td class="m-tool">빈도·강도법(5×4)·3단계 판단법·체크리스트법 5단계 위자드, PDCA 대장, 산안법 제36조 서식 기반 위험성평가표 출력</td>
+                  <td class="m-proj"><span class="tag net">SafeNet</span></td>
+                </tr>
+                <tr>
+                  <td class="m-law"><b>산업안전보건법 제64조</b><span>도급 안전조치</span></td>
+                  <td class="m-req">도급사업장의 안전·보건 조치와 작업 전 정보 공유</td>
+                  <td class="m-tool">구역별 정밀 안전 브리핑, 현장 TBM 전파 문구 자동 생성, 작업허가서(PTW) 승인자 확인</td>
+                  <td class="m-proj"><span class="tag net">SafeNet</span><span class="tag pass">SafePass</span></td>
+                </tr>
+                <tr>
+                  <td class="m-law"><b>산업안전보건기준에 관한 규칙 제322조</b><span>정전작업 · LOTO</span></td>
+                  <td class="m-req">정전·잠금·표찰(LOTO) 등 전기 위험 작업 전 조치</td>
+                  <td class="m-tool">제조·설비 LOTO 구역 3종 확인 항목, 서명 기반 작업 개시 승인(PASS)과 유효 8시간 관리</td>
+                  <td class="m-proj"><span class="tag pass">SafePass</span></td>
+                </tr>
+                <tr>
+                  <td class="m-law"><b>산업안전보건기준에 관한 규칙 제422조</b><span>흄후드</span></td>
+                  <td class="m-req">흄후드 제어풍속 0.4 m/s 이상 확보, 새시 개방 제한</td>
+                  <td class="m-tool">실험실 3D 흄후드 모델·상태 표시등·풍속 표시, 설비 팝업의 MSDS·법규·점검 체크리스트</td>
+                  <td class="m-proj"><span class="tag vis">Vision 3D</span></td>
+                </tr>
+                <tr>
+                  <td class="m-law"><b>산업안전보건기준에 관한 규칙 제619조</b><span>밀폐공간</span></td>
+                  <td class="m-req">산소농도 18~23.5% 등 작업 전 환경 측정</td>
+                  <td class="m-tool">밀폐공간 구역 브리핑과 3종 확인 항목(산소·유해가스 측정, 환기, 감시인)</td>
+                  <td class="m-proj"><span class="tag pass">SafePass</span></td>
+                </tr>
+                <tr>
+                  <td class="m-law"><b>화학물질관리법 제13조</b><span>유해화학물질 취급</span></td>
+                  <td class="m-req">취급시설 기준 · 방유제 용량 110% · MSDS 비치·확인</td>
+                  <td class="m-tool">가연성 시약장·특수가스 캐비닛 3D 모델, GHS 경고표지·성상별 분리 점검 팝업, Intertek 무기팀 MSDS·보호구·폐기물 관리</td>
+                  <td class="m-proj"><span class="tag vis">Vision 3D</span><span class="tag lab">Lab 3D</span><span class="tag work">Intertek</span></td>
+                </tr>
+                <tr>
+                  <td class="m-law"><b>위험물안전관리법</b><span>위험물산업기사</span></td>
+                  <td class="m-req">위험물의 종류·성질에 따른 취급·보관·소화 기준</td>
+                  <td class="m-tool">가연성 시약장·소화기·비상샤워기 점검 카드와 소화 설비 위치 안내, 위험물 분류 기반 체크리스트</td>
+                  <td class="m-proj"><span class="tag vis">Vision 3D</span><span class="tag lab">Lab 3D</span><span class="tag work">자격</span></td>
+                </tr>
+                <tr>
+                  <td class="m-law"><b>연구실 안전환경 조성에 관한 법률</b><span>연구실 안전</span></td>
+                  <td class="m-req">연구실 안전점검·교육, 실험 전 안전수칙 확인</td>
+                  <td class="m-tool">은주관·클린룸 분석실 3D 시나리오, 작업 전 5분 안전교육(TBM) 일지 A4 출력, 설비별 36항목 점검표</td>
+                  <td class="m-proj"><span class="tag vis">Vision 3D</span><span class="tag lab">Lab 3D</span><span class="tag net">SafeNet</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="skill-grid" data-stagger="90">
+          <div class="skill-tile" data-reveal>
+            <span class="st-ic">MSDS</span>
+            <h4>유해화학물질 · MSDS/GHS</h4>
+            <p>산·알칼리·유기용제 취급 시 MSDS 확인, GHS 경고표지 9종, 성상별 폐액 분리보관과 보호구 착용 점검</p>
+          </div>
+          <div class="skill-tile" data-reveal>
+            <span class="st-ic">XRF</span>
+            <h4>시료 분석 · 장비 점검</h4>
+            <p>한국인터텍테스팅서비스(주) 무기팀 — 시료 전처리·XRF 분석, 분석장비 점검, 폐기물 안전관리</p>
+          </div>
+          <div class="skill-tile" data-reveal>
+            <span class="st-ic">SAFE</span>
+            <h4>위험성평가 · TBM · PTW · LOTO</h4>
+            <p>5단계 위험성평가 방법론, 공학적→관리적→보호구 3순위 대책, TBM 전파, 작업허가와 정전작업 절차</p>
+          </div>
+          <div class="skill-tile" data-reveal>
+            <span class="st-ic">WEB</span>
+            <h4>Python · 웹 프로토타이핑</h4>
+            <p>HTML/CSS/JavaScript와 Python으로 업무 도구를 직접 프로토타이핑 — 화면·데이터 저장·출력 서식까지 구현</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 04 TIMELINE ============================== -->
+    <section class="sec sec-dark" id="timeline">
+      <div class="wrap">
+        <div data-reveal>
+          <div class="sec-kicker"><span class="num">04</span>EXPERIENCE &amp; CREDENTIALS</div>
+        </div>
+        <div class="sec-head" data-reveal>
+          <h2>현장에서 쌓은 <em>실무 경험</em>,<br />그리고 자격.</h2>
+        </div>
+
+        <div class="exp-grid">
+          <div class="hours-card" data-reveal="left">
+            <div class="hours-k">INTERTEK TESTING SERVICES · INORGANIC TEAM</div>
+            <div class="hours-fig" style="margin-top:16px;"><b style="font-size: clamp(32px, 3.6vw, 46px); letter-spacing: -0.03em;">XRF · MSDS</b></div>
+            <div class="hours-org">한국인터텍테스팅서비스(주) 무기팀</div>
+            <div class="hours-role">취업연계 국가근로장학생 · 무기 시료 분석 및 실험실 안전관리</div>
+            <div class="hours-period"><span>2026.06.22</span><i aria-hidden="true"></i><span>2026.08.21</span></div>
+            <ul class="hours-list">
+              <li>시료 전처리와 XRF 분석 업무 지원 및 분석장비 일상 점검</li>
+              <li>유해화학물질 취급 구역 MSDS 비치 상태 · 작업자 보호구 착용 매일 점검</li>
+              <li>산·알칼리 폐기물 보관 기준 준수 확인, 유해·위험요인 사전 제거</li>
+            </ul>
+          </div>
+
+          <div class="tl" data-stagger="120">
+            <div class="tl-item" data-reveal="right">
+              <div class="tl-date">2026.06.22 – 2026.08.21</div>
+              <h3>한국인터텍테스팅서비스(주)(Intertek) 무기팀 인턴</h3>
+              <div class="tl-org">취업연계 국가근로장학생</div>
+              <p>시료 전처리와 XRF 분석 업무를 지원하며, 유해화학물질 취급 구역의 MSDS 비치 상태와 작업자 보호구 착용 여부를 매일 점검했습니다. 산·알칼리 폐기물 보관 기준 준수 여부를 확인하며 유해·위험요인을 사전에 제거하는 실무를 익혔습니다.</p>
+            </div>
+            <div class="tl-item" data-reveal="right">
+              <div class="tl-date">단과대학 학생회</div>
+              <h3>기획국장 — 대규모 행사 안전관리 총괄</h3>
+              <div class="tl-org">체육대회 · 축제</div>
+              <p>병목 구간과 인파 밀집 위험을 사전에 분석해 일방통행 동선을 설계하고 안전펜스·구간별 안내 인력을 배치했습니다. 이동 기준을 명확히 설명해 자발적 질서를 이끌어 수백 명 규모 행사를 사고 없이 마쳤습니다.</p>
+            </div>
+            <div class="tl-item" data-reveal="right">
+              <div class="tl-date">2027.01</div>
+              <h3>EHS 안전관리 업무 도구 4종 기획·구현</h3>
+              <div class="tl-org">SafeNet · SafePass · Vision 3D · Cleanroom Lab 3D</div>
+              <p>위험성평가 5단계와 PDCA 추적, 다국어 안전 브리핑 및 디지털 작업허가(PTW), 3D 시나리오 기반 TBM 일지, 반도체 클린룸·화학 분석실 3D 디지털 트윈까지 현장의 안전관리 흐름을 웹 도구로 직접 만들었습니다.</p>
+            </div>
+
+            <div class="creds" data-stagger="100">
+              <div class="cred" data-reveal>
+                <span class="mk">Ⅰ</span>
+                <div><b>산업안전기사</b><small>국가기술자격</small></div>
+              </div>
+              <div class="cred" data-reveal>
+                <span class="mk">Ⅱ</span>
+                <div><b>위험물산업기사</b><small>국가기술자격</small></div>
+              </div>
+              <div class="cred" data-reveal>
+                <span class="mk">🎓</span>
+                <div><b>서경대학교 나노화학생명공학과</b><small>2021학번 · 졸업예정</small></div>
+              </div>
+            </div>
+            <p class="creds-note">※ 자격·근로 이력은 자격증 및 국가근로장학금 근로내역증명서(한국장학재단, 2026.11.18) 기준입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== 05 CONTACT ============================== -->
+    <section class="contact-sec" id="contact">
+      <div class="wrap">
+        <div class="contact-card" data-reveal="zoom">
+          <div>
+            <div class="sec-kicker"><span class="num">05</span>CONTACT</div>
+            <h2>함께 안전한 현장을<br />만들고 싶습니다.</h2>
+            <p>반도체·연구실 안전관리, SHE 직무에서 위험성평가와 현장 안전관리 업무를 시작으로 역량을 쌓아가고 싶습니다. 포트폴리오에 대한 피드백이나 채용 관련 연락은 아래로 부탁드립니다.</p>
+            <div class="contact-mail">이메일 <code>wkdwltjr4@gmail.com</code> · 이력서·포트폴리오 PDF는 요청 시 제공</div>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-signal" href="mailto:wkdwltjr4@gmail.com">
+              <span>이메일 보내기</span><span class="arr">wkdwltjr4@gmail.com</span>
+            </a>
+            <a class="btn btn-ghost" href="https://github.com/jiseok8250" target="_blank" rel="noopener">
+              <span>GitHub</span><span class="arr">@jiseok8250 ↗</span>
+            </a>
+            <a class="btn btn-ghost" href="./lab3d/index.html">
+              <span>Cleanroom Lab 3D 보기</span><span class="arr">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -1082,26 +1346,35 @@
           </div>
         </div>
         <nav class="footer-nav" aria-label="프로젝트 바로가기">
+          <a href="./index.html">홈</a>
           <a href="./safenet/index.html">SafeNet</a>
           <a href="./safepass/index.html">SafePass</a>
           <a href="./vision/index.html">Vision 3D</a>
-          <a href="./lab3d/index.html">Cleanroom Lab 3D</a>
+          <a href="./lab3d/index.html">Lab 3D</a>
         </nav>
       </div>
-      <p class="footer-disclaimer">본 포트폴리오의 데이터·시나리오·3D 모델은 취업 포트폴리오 시연용 가상 자료이며, 실제 기관·사업장의 공식 안전 기록이 아닙니다.</p>
-      <div class="footer-copy">ⓒ 2027 장지석 (산업안전기사 · 위험물산업기사). All rights reserved.</div>
+      <p class="footer-disclaimer">본 포트폴리오의 데이터·시나리오·영상은 취업 포트폴리오 시연용 가상 자료이며, 실제 기관·학교의 공식 안전 기록이 아닙니다.</p>
+      <div class="footer-copy">ⓒ 2027 장지석. All rights reserved.</div>
     </div>
   </footer>
 
+  <script src="assets/scroll.js" defer></script>
   <script>
-    const navToggle = document.getElementById('navToggle');
-    const headerNav = document.getElementById('headerNav');
-    if (navToggle && headerNav) {
-      navToggle.addEventListener('click', () => {
-        const open = headerNav.classList.toggle('open');
-        navToggle.setAttribute('aria-expanded', String(open));
+    (function () {
+      var toggle = document.getElementById('navToggle');
+      var nav = document.getElementById('headerNav');
+      if (!toggle || !nav) return;
+      toggle.addEventListener('click', function () {
+        var open = nav.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(open));
       });
-    }
+      nav.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          nav.classList.remove('open');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    })();
   </script>
 </body>
 </html>

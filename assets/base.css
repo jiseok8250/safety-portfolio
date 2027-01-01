@@ -57,12 +57,21 @@
   --shadow-md: 0 8px 24px -12px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.05);
   --shadow-lg: 0 24px 60px -24px rgba(2, 6, 23, 0.45), 0 8px 20px -12px rgba(2, 6, 23, 0.25);
 
+  --cyan-400: #22d3ee;
+  --cyan-300: #67e8f9;
+  --cyan-700: #0e7490;
+  --amber-300: #fcd34d;
+  --paper: #f4f2ec;
+  --paper-2: #ebe7dc;
+  --ink: #0a1220;
+
   --font-sans: 'Pretendard', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 76px; }
 
 body {
   margin: 0;
@@ -349,10 +358,73 @@ table { border-collapse: collapse; }
 .footer-copy { font-size: 11px; color: var(--slate-500); }
 
 /* --------------------------------------------------------------------------
+   Scroll experience — shared (scroll-progress · reveal · count-up)
+   v2 redesign: activated by assets/scroll.js. Without JS everything stays visible.
+   -------------------------------------------------------------------------- */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 320;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, #10b981 0%, #22d3ee 45%, #fbbf24 100%);
+  box-shadow: 0 0 14px rgba(34, 211, 238, .55), 0 0 4px rgba(16, 185, 129, .7);
+  pointer-events: none;
+  will-change: transform;
+}
+html.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 30px, 0);
+  transition: opacity .78s cubic-bezier(.2, .7, .2, 1), transform .78s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: var(--d, 0ms);
+}
+html.js-reveal [data-reveal="left"] { transform: translate3d(-34px, 0, 0); }
+html.js-reveal [data-reveal="right"] { transform: translate3d(34px, 0, 0); }
+html.js-reveal [data-reveal="zoom"] { transform: scale(.93); }
+html.js-reveal [data-reveal="fade"] { transform: none; }
+html.js-reveal [data-reveal="clip"] { opacity: 1; clip-path: inset(0 0 100% 0); transform: none; transition: clip-path .9s cubic-bezier(.2, .7, .2, 1), opacity .4s ease; }
+html.js-reveal [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+html.js-reveal [data-reveal].is-in[data-reveal="clip"] { clip-path: inset(0 0 0 0); }
+
+/* Thin scroll cue used in hero sections */
+.scroll-cue {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: .18em;
+  text-transform: uppercase; opacity: .72;
+}
+.scroll-cue i {
+  display: inline-block; width: 1px; height: 26px; background: currentColor; opacity: .5;
+  animation: cueDrop 1.9s ease-in-out infinite; transform-origin: top;
+}
+@keyframes cueDrop { 0%, 100% { transform: scaleY(.25); opacity: .25; } 50% { transform: scaleY(1); opacity: .85; } }
+
+/* Reduced motion: silence everything decorative */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.js-reveal [data-reveal] {
+    opacity: 1 !important; transform: none !important; clip-path: none !important;
+    transition: none !important;
+  }
+  .scroll-progress { transition: none !important; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
    Print helpers
    -------------------------------------------------------------------------- */
 @media print {
-  .no-print { display: none !important; }
+  .no-print, .scroll-progress { display: none !important; }
 }
 
 @media (max-width: 640px) {
@@ -365,4 +437,14 @@ table { border-collapse: collapse; }
   .modal-body { padding: 16px; }
   .card-pad { padding: 16px; }
   .toast { right: 12px; bottom: 12px; }
+}
+
+/* Small phones: keep brand + project links on one row */
+@media (max-width: 560px) {
+  .subnav-inner { padding: 8px 11px; gap: 6px; flex-wrap: nowrap; }
+  .subnav-brand { font-size: 12px; gap: 9px; min-width: 0; }
+  .subnav-brand > span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .subnav-brand .brand-mark { width: 24px; height: 24px; border-radius: 8px; }
+  .subnav-links { gap: 1px; flex-wrap: nowrap; }
+  .subnav-links a { padding: 6px 6px; font-size: 10.5px; }
 }
