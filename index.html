@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>장지석 | EHS·안전관리 포트폴리오 — SafeNet · SafePass · Vision 3D</title>
+  <title>장지석 | EHS·안전관리 포트폴리오 — SafeNet · SafePass · Vision 3D · Cleanroom Lab 3D</title>
   <meta name="description" content="장지석의 EHS·안전관리 포트폴리오. 산업안전보건법 제36조 서식 기반 위험성평가 5단계 & PDCA 대장(SafeNet), 한·영·베 3개 국어 안전 브리핑 & 디지털 작업허가(SafePass), 3D 시나리오 시뮬레이션 & TBM 일지(Vision 3D)." />
   <meta name="theme-color" content="#0b1424" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
@@ -188,7 +188,7 @@
     .section-head p { margin-top: 10px; font-size: 14.5px; color: var(--slate-600); line-height: 1.7; }
 
     /* ---------- Project cards ---------- */
-    .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .project-card {
       position: relative;
       display: flex; flex-direction: column;
@@ -204,6 +204,7 @@
     }
     .project-card.is-pass::before { background: var(--amber-500); }
     .project-card.is-vision::before { background: var(--blue-600); }
+    .project-card.is-lab::before { background: linear-gradient(90deg, #06b6d4, #10b981); }
     .project-card:hover { transform: translateY(-4px); box-shadow: 0 26px 50px -26px rgba(15, 23, 42, .35); border-color: var(--slate-300); }
     .project-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
     .project-num { font-size: 12px; font-weight: 800; letter-spacing: .1em; color: var(--slate-400); }
@@ -219,6 +220,7 @@
     }
     .project-card.is-pass .project-features li::before { background: var(--amber-500); }
     .project-card.is-vision .project-features li::before { background: var(--blue-600); }
+    .project-card.is-lab .project-features li::before { background: #0891b2; }
     .project-tech { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px; }
     .tech-chip { font-size: 10.5px; font-weight: 700; color: var(--slate-600); background: var(--slate-100); border: 1px solid var(--slate-200); padding: 3px 8px; border-radius: 6px; }
     .project-link {
@@ -228,6 +230,7 @@
     }
     .project-card.is-pass .project-link { color: var(--amber-700); }
     .project-card.is-vision .project-link { color: var(--blue-700); }
+    .project-card.is-lab .project-link { color: #0e7490; }
     .project-link .arrow { transition: transform .18s ease; display: inline-block; }
     .project-card:hover .project-link .arrow { transform: translateX(4px); }
 
@@ -387,16 +390,17 @@
 
           <p class="hero-desc">
             현장의 유해·위험요인을 발굴해 <strong style="color:#e2e8f0">5단계 위험성평가와 PDCA 대장</strong>으로 추적하고,
-            그 결과를 <strong style="color:#e2e8f0">TBM·디지털 작업허가(PTW)·3개 국어 안전 브리핑</strong>으로
-            현장에 전달하는 업무 도구 3종을 직접 기획하고 구현했습니다.
+            그 결과를 <strong style="color:#e2e8f0">TBM·디지털 작업허가(PTW)·3개 국어 브리핑·클린룸 3D 디지털 트윈</strong>으로
+            구현한 안전관리 도구 4종을 직접 기획하고 제작했습니다.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary btn-lg" href="./safenet/index.html">
-              SafeNet 대시보드 체험
+            <a class="btn btn-primary btn-lg" href="./lab3d/index.html">
+              Cleanroom Lab 3D 체험
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
-            <a class="btn btn-ghost btn-lg" href="#projects">3개 프로젝트 살펴보기</a>
+            <a class="btn btn-ghost btn-lg" href="./safenet/index.html">SafeNet 대시보드</a>
+            <a class="btn btn-ghost btn-lg" href="#projects">4개 프로젝트 보기</a>
           </div>
         </div>
 
@@ -474,8 +478,8 @@
       <div class="container">
         <div class="section-head">
           <div class="kicker">Flagship Projects</div>
-          <h2>직접 기획하고 구현한 안전관리 도구 3종</h2>
-          <p>위험성평가 결과를 기록에서 끝내지 않고, 현장 교육(TBM)과 작업허가(PTW), 다국어 브리핑까지 이어지는 하나의 흐름으로 만들었습니다. 카드를 눌러 각 프로젝트를 바로 체험할 수 있습니다.</p>
+          <h2>직접 기획하고 구현한 안전관리 도구 4종</h2>
+          <p>위험성평가 결과를 기록에서 끝내지 않고, 현장 교육(TBM)·작업허가(PTW)·다국어 브리핑·반도체 클린룸 3D 디지털 트윈까지 하나의 흐름으로 연결했습니다. 카드를 눌러 각 프로젝트를 바로 체험할 수 있습니다.</p>
         </div>
 
         <div class="projects-grid">
@@ -548,11 +552,35 @@
             </div>
             <div class="project-link"><span>Vision 3D 체험하기</span><span class="arrow" aria-hidden="true">→</span></div>
           </a>
+
+          <a class="project-card is-lab" href="./lab3d/index.html">
+            <div class="project-top">
+              <span class="project-num">PROJECT 04</span>
+              <div class="project-tags">
+                <span class="badge badge-emerald">NEW · 8단계 고도화</span>
+                <span class="badge badge-blue">반도체·연구실</span>
+              </div>
+            </div>
+            <h3>Cleanroom Lab 3D<span>반도체 클린룸 · 화학 분석실 3D 디지털 트윈</span></h3>
+            <p class="project-desc">흄후드·스테인리스 시약장·특수가스 캐비닛·XRF 분석대·비상샤워기·비상구를 한 공간에 통합해 8단계 Three.js 파이프라인으로 구현했습니다.</p>
+            <ul class="project-features">
+              <li>PBR 금속·유리 재질, 에폭시 바닥 평면 반사(Reflector), 발광 경고등·유도등(Bloom) 및 1단계 색 상자 비교 모드</li>
+              <li>정상 배기 기류 · 특수가스 누출 경보(연무·적색 점멸) · 화재/소화기 분사 3종 입자 시뮬레이션</li>
+              <li>9개 설비 클릭 시 법규 기준·MSDS 주의사항·일상 점검 체크리스트(저장 연동) 팝업</li>
+            </ul>
+            <div class="project-tech">
+              <span class="tech-chip">three.js r170</span>
+              <span class="tech-chip">PBR &amp; Reflector</span>
+              <span class="tech-chip">UnrealBloomPass</span>
+              <span class="tech-chip">MSDS 체크리스트</span>
+            </div>
+            <div class="project-link"><span>Cleanroom Lab 3D 체험하기</span><span class="arrow" aria-hidden="true">→</span></div>
+          </a>
         </div>
 
         <div class="honest-note">
           <span class="ic" aria-hidden="true">i</span>
-          <div><strong>정직한 안내 —</strong> 세 프로젝트의 데이터·시나리오·영상은 모두 취업 포트폴리오 시연용 가상 자료이며, 실제 기관·학교의 공식 안전 기록이 아닙니다. 실시간 AI 영상 분석·CCTV 관제는 구현되어 있지 않으며, 3D 화면은 미리 정의된 가상 시나리오를 재생하는 시뮬레이션입니다.</div>
+          <div><strong>정직한 안내 —</strong> 네 프로젝트의 데이터·시나리오·3D 모델은 모두 취업 포트폴리오 시연용 가상 자료이며, 실제 기관·학교의 공식 안전 기록이 아닙니다. 실시간 AI 영상 분석·CCTV 관제는 구현되어 있지 않으며, 3D 화면은 미리 정의된 가상 시나리오를 재생하는 시뮬레이션입니다.</div>
         </div>
       </div>
     </section>
